@@ -1,0 +1,122 @@
+==============================================================================
+K3.sa2 / H3.1-H3.2: Berry phase in a rotating field; Aharonov-Anandan split of the 2pi rotation
+==============================================================================
+
+[a] Discrete gauge-invariant Berry phase, spin 1/2, aligned state m=+1/2, cone of polar angle beta
+    prediction: gamma = -Omega/2 (mod 2pi), Omega = 2pi(1-cos beta); error ~ 1/N^2
+    beta=0.5236  Omega/2pi=0.1340  -Omega/2 (wrapped) = -0.4208936072
+        N=    8  gamma = -0.3862206339   |gamma + Omega/2| mod 2pi = 3.47e-02
+        N=   32  gamma = -0.4187094260   |gamma + Omega/2| mod 2pi = 2.18e-03
+        N=  128  gamma = -0.4207570339   |gamma + Omega/2| mod 2pi = 1.37e-04
+        N=  512  gamma = -0.4208850712   |gamma + Omega/2| mod 2pi = 8.54e-06
+        N= 2048  gamma = -0.4208930737   |gamma + Omega/2| mod 2pi = 5.34e-07
+        fitted error exponent (N=128..2048): -2.000
+    beta=1.0472  Omega/2pi=0.5000  -Omega/2 (wrapped) = -1.5707963268
+        N=    8  gamma = -1.5078360862   |gamma + Omega/2| mod 2pi = 6.30e-02
+        N=   32  gamma = -1.5670022447   |gamma + Omega/2| mod 2pi = 3.79e-03
+        N=  128  gamma = -1.5705597320   |gamma + Omega/2| mod 2pi = 2.37e-04
+        N=  512  gamma = -1.5707815417   |gamma + Omega/2| mod 2pi = 1.48e-05
+        N= 2048  gamma = -1.5707954027   |gamma + Omega/2| mod 2pi = 9.24e-07
+        fitted error exponent (N=128..2048): -2.000
+    beta=1.5708  Omega/2pi=1.0000  -Omega/2 (wrapped) = +3.1415926536
+        N=    8  gamma = -3.1415926536   |gamma + Omega/2| mod 2pi = 4.44e-16
+        N=   32  gamma = -3.1415926536   |gamma + Omega/2| mod 2pi = 0.00e+00
+        N=  128  gamma = -3.1415926536   |gamma + Omega/2| mod 2pi = 4.44e-16
+        N=  512  gamma = +3.1415926536   |gamma + Omega/2| mod 2pi = 0.00e+00
+        N= 2048  gamma = -3.1415926536   |gamma + Omega/2| mod 2pi = 4.88e-15
+        error at machine precision for every N (no fit)
+    beta=2.0944  Omega/2pi=1.5000  -Omega/2 (wrapped) = +1.5707963268
+        N=    8  gamma = +1.5078360862   |gamma + Omega/2| mod 2pi = 6.30e-02
+        N=   32  gamma = +1.5670022447   |gamma + Omega/2| mod 2pi = 3.79e-03
+        N=  128  gamma = +1.5705597320   |gamma + Omega/2| mod 2pi = 2.37e-04
+        N=  512  gamma = +1.5707815417   |gamma + Omega/2| mod 2pi = 1.48e-05
+        N= 2048  gamma = +1.5707954027   |gamma + Omega/2| mod 2pi = 9.24e-07
+        fitted error exponent (N=128..2048): -2.000
+    great circle (beta=pi/2), N=4096: gamma = -3.141592653590, |gamma| - pi = +0.00e+00   (a polygon of great-circle arcs on the equator IS the equator -> exact for any N)
+
+[b] Time-dependent simulation (qutip sesolve), H(t) = -omega0 n(t).S, n(t) rotates once about z
+    at rate nu = omega0/ratio.  Reference arm: same |B|, static along n(0), same time T = 2pi/nu.
+    relative phase arg<psi_ref(T)|psi(T)> -> -Omega/2 as nu/omega0 -> 0 (prediction: error ~ nu/omega0)
+    beta=0.5236  target -Omega/2 (wrapped) = -0.420894
+      omega0/nu=   2  rel.phase = -0.280884  dev = +1.40e-01  visibility |<ref|psi>| = 0.998833   [<H>-subtracted: -0.089824, dev +3.31e-01]   |sesolve - exact| = 5.9e-11
+      omega0/nu=   5  rel.phase = -0.352895  dev = +6.80e-02  visibility |<ref|psi>| = 0.999566   [<H>-subtracted: -0.237603, dev +1.83e-01]   |sesolve - exact| = 5.5e-11
+      omega0/nu=  10  rel.phase = -0.384405  dev = +3.65e-02  visibility |<ref|psi>| = 0.999851   [<H>-subtracted: -0.317350, dev +1.04e-01]   |sesolve - exact| = 1.3e-09
+      omega0/nu=  20  rel.phase = -0.401973  dev = +1.89e-02  visibility |<ref|psi>| = 0.999956   [<H>-subtracted: -0.365718, dev +5.52e-02]   |sesolve - exact| = 5.6e-10
+      omega0/nu=  50  rel.phase = -0.413156  dev = +7.74e-03  visibility |<ref|psi>| = 0.999992   [<H>-subtracted: -0.397945, dev +2.29e-02]   |sesolve - exact| = 1.6e-09
+      omega0/nu= 100  rel.phase = -0.416996  dev = +3.90e-03  visibility |<ref|psi>| = 0.999998   [<H>-subtracted: -0.409267, dev +1.16e-02]   |sesolve - exact| = 3.1e-09
+      omega0/nu= 200  rel.phase = -0.418937  dev = +1.96e-03  visibility |<ref|psi>| = 0.999999   [<H>-subtracted: -0.415042, dev +5.85e-03]   |sesolve - exact| = 6.6e-09
+      fit |dev| ~ C (nu/omega0)^p over ratio 10..200: p = 0.978, C = 0.351   [first-order rotating-frame formula: C = (pi/2) sin^2 beta = 0.393]
+    beta=1.0472  target -Omega/2 (wrapped) = -1.570796
+      omega0/nu=   2  rel.phase = -1.090052  dev = +4.81e-01  visibility |<ref|psi>| = 0.955926   [<H>-subtracted: -0.384739, dev +1.19e+00]   |sesolve - exact| = 1.1e-10
+      omega0/nu=   5  rel.phase = -1.355365  dev = +2.15e-01  visibility |<ref|psi>| = 0.988376   [<H>-subtracted: -0.970847, dev +6.00e-01]   |sesolve - exact| = 1.6e-10
+      omega0/nu=  10  rel.phase = -1.458410  dev = +1.12e-01  visibility |<ref|psi>| = 0.996658   [<H>-subtracted: -1.245428, dev +3.25e-01]   |sesolve - exact| = 1.2e-09
+      omega0/nu=  20  rel.phase = -1.513303  dev = +5.75e-02  visibility |<ref|psi>| = 0.999112   [<H>-subtracted: -1.401270, dev +1.70e-01]   |sesolve - exact| = 6.6e-10
+      omega0/nu=  50  rel.phase = -1.547466  dev = +2.33e-02  visibility |<ref|psi>| = 0.999853   [<H>-subtracted: -1.501277, dev +6.95e-02]   |sesolve - exact| = 1.4e-09
+      omega0/nu= 100  rel.phase = -1.559074  dev = +1.17e-02  visibility |<ref|psi>| = 0.999963   [<H>-subtracted: -1.535747, dev +3.50e-02]   |sesolve - exact| = 2.9e-09
+      omega0/nu= 200  rel.phase = -1.564920  dev = +5.88e-03  visibility |<ref|psi>| = 0.999991   [<H>-subtracted: -1.553198, dev +1.76e-02]   |sesolve - exact| = 6.0e-09
+      fit |dev| ~ C (nu/omega0)^p over ratio 10..200: p = 0.986, C = 1.096   [first-order rotating-frame formula: C = (pi/2) sin^2 beta = 1.178]
+    beta=1.5708  target -Omega/2 (wrapped) = +3.141593
+      omega0/nu=   2  rel.phase = -2.455153  dev = +6.86e-01  visibility |<ref|psi>| = 0.953280   [<H>-subtracted: -1.287616, dev +1.85e+00]   |sesolve - exact| = 9.6e-11
+      omega0/nu=   5  rel.phase = -2.836183  dev = +3.05e-01  visibility |<ref|psi>| = 0.998197   [<H>-subtracted: -2.243020, dev +8.99e-01]   |sesolve - exact| = 2.0e-10
+      omega0/nu=  10  rel.phase = -2.985669  dev = +1.56e-01  visibility |<ref|psi>| = 0.999879   [<H>-subtracted: -2.676139, dev +4.65e-01]   |sesolve - exact| = 1.3e-09
+      omega0/nu=  20  rel.phase = -3.063199  dev = +7.84e-02  visibility |<ref|psi>| = 0.999992   [<H>-subtracted: -2.906706, dev +2.35e-01]   |sesolve - exact| = 5.4e-10
+      omega0/nu=  50  rel.phase = -3.110186  dev = +3.14e-02  visibility |<ref|psi>| = 1.000000   [<H>-subtracted: -3.047392, dev +9.42e-02]   |sesolve - exact| = 1.4e-09
+      omega0/nu= 100  rel.phase = -3.125886  dev = +1.57e-02  visibility |<ref|psi>| = 1.000000   [<H>-subtracted: -3.094475, dev +4.71e-02]   |sesolve - exact| = 2.8e-09
+      omega0/nu= 200  rel.phase = -3.133739  dev = +7.85e-03  visibility |<ref|psi>| = 1.000000   [<H>-subtracted: -3.118031, dev +2.36e-02]   |sesolve - exact| = 5.8e-09
+      fit |dev| ~ C (nu/omega0)^p over ratio 10..200: p = 0.998, C = 1.555   [first-order rotating-frame formula: C = (pi/2) sin^2 beta = 1.571]
+    beta=2.0944  target -Omega/2 (wrapped) = +1.570796
+      omega0/nu=   2  rel.phase = +2.371604  dev = +8.01e-01  visibility |<ref|psi>| = 0.927865   [<H>-subtracted: -2.197365, dev +2.52e+00]   |sesolve - exact| = 1.3e-10
+      omega0/nu=   5  rel.phase = +1.834760  dev = +2.64e-01  visibility |<ref|psi>| = 0.983176   [<H>-subtracted: +2.405420, dev +8.35e-01]   |sesolve - exact| = 7.3e-10
+      omega0/nu=  10  rel.phase = +1.695058  dev = +1.24e-01  visibility |<ref|psi>| = 0.995934   [<H>-subtracted: +1.955039, dev +3.84e-01]   |sesolve - exact| = 1.5e-09
+      omega0/nu=  20  rel.phase = +1.631241  dev = +6.04e-02  visibility |<ref|psi>| = 0.999019   [<H>-subtracted: +1.755047, dev +1.84e-01]   |sesolve - exact| = 6.0e-10
+      omega0/nu=  50  rel.phase = +1.594598  dev = +2.38e-02  visibility |<ref|psi>| = 0.999847   [<H>-subtracted: +1.642671, dev +7.19e-02]   |sesolve - exact| = 1.5e-09
+      omega0/nu= 100  rel.phase = +1.582637  dev = +1.18e-02  visibility |<ref|psi>| = 0.999962   [<H>-subtracted: +1.606435, dev +3.56e-02]   |sesolve - exact| = 3.1e-09
+      omega0/nu= 200  rel.phase = +1.576702  dev = +5.91e-03  visibility |<ref|psi>| = 0.999991   [<H>-subtracted: +1.588542, dev +1.77e-02]   |sesolve - exact| = 6.2e-09
+      fit |dev| ~ C (nu/omega0)^p over ratio 10..200: p = 1.016, C = 1.278   [first-order rotating-frame formula: C = (pi/2) sin^2 beta = 1.178]
+    -> converges linearly in nu/omega0 to -Omega/2; at beta = pi/2 the relative phase -> pi
+       (interferometer output with the reference spin goes dark).
+    Rotating-frame reading (derived AFTER seeing the fitted C, so not a blind prediction):
+       psi(T) = R_z(2pi) exp(-i(H0 - nu S_z)T) psi0, R_z(2pi) = -1 for spin 1/2.  The effective field
+       omega0 n0 + nu z has |.| = omega0 + nu cos(beta) + nu^2 sin^2(beta)/(2 omega0) + ...  Hence
+       relative phase = pi [frame turn, H2 sign] + pi cos(beta) [Coriolis shift] + (pi/2) sin^2(beta) nu/omega0
+       and pi + pi cos(beta) == -pi(1 - cos beta) = -Omega/2.  For the great circle (cos beta = 0) the
+       entire Berry phase pi IS the spinor sign of the 2pi frame rotation.
+
+[c] Spin 1, discrete Berry phase (N=2048), prediction gamma_m = -m*Omega
+    beta=1.0472  m=+1  gamma = -3.14159081   -m*Omega wrapped = -3.14159265   dev = 1.8e-06
+    beta=1.0472  m=+0  gamma = +0.00000000   -m*Omega wrapped = +0.00000000   dev = 1.3e-15
+    beta=1.0472  m=-1  gamma = +3.14159081   -m*Omega wrapped = +3.14159265   dev = 1.8e-06
+    beta=1.5708  m=+1  gamma = +0.00000000   -m*Omega wrapped = +0.00000000   dev = 8.9e-16
+    beta=1.5708  m=+0  gamma = +0.00000000   -m*Omega wrapped = +0.00000000   dev = 5.8e-15
+    beta=1.5708  m=-1  gamma = +0.00000000   -m*Omega wrapped = -0.00000000   dev = 7.1e-15
+    beta=2.0944  m=+1  gamma = +3.14159081   -m*Omega wrapped = -3.14159265   dev = 1.8e-06
+    beta=2.0944  m=+0  gamma = -0.00000000   -m*Omega wrapped = +0.00000000   dev = 2.2e-15
+    beta=2.0944  m=-1  gamma = -3.14159081   -m*Omega wrapped = +3.14159265   dev = 1.8e-06
+    -> great circle: m=+1 gives -2pi == 0 (invisible), m=0 gives 0. Only half-integer m give pi there.
+    great circle, s=1.5: gamma_m for m=s..-s = +3.1416, +3.1416, +3.1416, +3.1416
+    great circle, s=2.0: gamma_m for m=s..-s = +0.0000, -0.0000, -0.0000, -0.0000, -0.0000
+    great circle, s=2.5: gamma_m for m=s..-s = -3.1416, -3.1416, +3.1416, -3.1416, +3.1416, +3.1416
+
+    scan beta in [0, pi] (61 points, N=512), unwrapped along beta from gamma(0) = 0:
+      spin 1/2 m=+1/2: max|gamma + Omega/2| = 1.52e-05
+      spin 1   m=+1  : max|gamma + Omega|   = 3.03e-05
+      spin 1   m=0   : max|gamma|           = 3.56e-15
+
+[d] Aharonov-Anandan split of a 2pi rotation, spin 1/2 at angle beta from the rotation axis z
+    H = omega S_z, T = 2pi/omega.  Reference arm: untouched spin (no field).
+    total     = arg<chi|psi(T)>                          (interferometer with the untouched arm)
+    dynamical = -int <H> dt                              (prediction -pi cos beta)
+    geometric = -arg Bargmann product of the path states (prediction -Omega/2 = -pi(1-cos beta))
+    max| |total| - pi |                   = 4.05e-12   (all beta)
+    max|dynamical + pi cos beta|          = 2.22e-15
+    max|geometric + pi(1 - cos beta)|     = 9.94e-07   (unwrapped along beta)
+    max|wrap(dyn + geo - total)|          = 9.94e-07
+      beta=0.0000  total=-3.141593  dyn=-3.141593  geo=-0.000000  dyn+geo=-3.141593
+      beta=0.5236  total=-3.141593  dyn=-2.720699  geo=-0.420893  dyn+geo=-3.141592
+      beta=1.0472  total=-3.141593  dyn=-1.570796  geo=-1.570795  dyn+geo=-3.141592
+      beta=1.5708  total=-3.141593  dyn=-0.000000  geo=-3.141593  dyn+geo=-3.141593
+      beta=2.0944  total=+3.141593  dyn=+1.570796  geo=-4.712390  dyn+geo=-3.141594
+      beta=2.6180  total=+3.141593  dyn=+2.720699  geo=-5.862292  dyn+geo=-3.141593
+      beta=3.1416  total=+3.141593  dyn=+3.141593  geo=-6.283185  dyn+geo=-3.141593
+    -> dyn + geo = -pi for every beta: the sign at 2pi is topological; the split between
+       'dynamical' (Zeeman energy x time) and 'geometric' (half the solid angle) depends on beta.

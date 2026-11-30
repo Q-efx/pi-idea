@@ -1,0 +1,53 @@
+==============================================================================
+K3.sa2 / H2: spin-s Mach-Zehnder interferometer, arm 1 precesses by phi about z
+reference arm = arm 2 (no field).  hbar = 1.
+==============================================================================
+
+[1] Larmor precession with qutip.sesolve, H = omega*J_z, omega = 1, t in [0, 4pi]
+  s=0.5 along z (beta=0)               max|psi_sesolve - R_z(wt)chi| = 5.8e-12   <chi|psi(2pi)> = -1.000000000-3.0e-12i   <chi|psi(4pi)> = +1.000000000+5.6e-12i
+  s=0.5 perpendicular (x, beta=pi/2)   max|psi_sesolve - R_z(wt)chi| = 7.4e-12   <chi|psi(2pi)> = -1.000000000-1.4e-16i   <chi|psi(4pi)> = +1.000000000+1.6e-16i
+  s=0.5 tilted (beta=pi/3, phi0=0.7)   max|psi_sesolve - R_z(wt)chi| = 7.6e-12   <chi|psi(2pi)> = -1.000000000-2.3e-12i   <chi|psi(4pi)> = +1.000000000+3.8e-12i
+  s=1.0 along z (beta=0)               max|psi_sesolve - R_z(wt)chi| = 7.3e-11   <chi|psi(2pi)> = +1.000000000+3.3e-11i   <chi|psi(4pi)> = +1.000000000+7.3e-11i
+  s=1.0 perpendicular (x, beta=pi/2)   max|psi_sesolve - R_z(wt)chi| = 3.3e-10   <chi|psi(2pi)> = +1.000000000-3.1e-16i   <chi|psi(4pi)> = +1.000000000-5.8e-16i
+  s=1.0 tilted (beta=pi/3, phi0=0.7)   max|psi_sesolve - R_z(wt)chi| = 3.1e-10   <chi|psi(2pi)> = +1.000000000+2.1e-11i   <chi|psi(4pi)> = +1.000000000+4.6e-11i
+  -> spin 1/2: overlap with the start state is -1 after one turn (2pi) and +1 after 4pi,
+     for every direction.  spin 1: +1 already after 2pi.
+
+[2] Spin 1/2 interferometer, pure initial states.  Prediction: I = (1+cos(phi/2))/2 for ALL directions
+  along z (beta=0)               beta=0.000  max|I - (1+cos(phi/2))/2| = 5.6e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=1.0000
+  perpendicular (x, beta=pi/2)   beta=1.571  max|I - (1+cos(phi/2))/2| = 5.6e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.0000
+  tilted (beta=pi/3, phi0=0.7)   beta=1.047  max|I - (1+cos(phi/2))/2| = 6.7e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.5000
+  random #0                      beta=1.547  max|I - (1+cos(phi/2))/2| = 6.7e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.0236
+  random #1                      beta=2.363  max|I - (1+cos(phi/2))/2| = 4.4e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.7117
+  random #2                      beta=1.957  max|I - (1+cos(phi/2))/2| = 6.7e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.3763
+  random #3                      beta=0.856  max|I - (1+cos(phi/2))/2| = 5.6e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.6554
+  random #4                      beta=1.471  max|I - (1+cos(phi/2))/2| = 5.6e-16   I(2pi) = 0.00e+00  I(4pi) = 1.000000000000   at phi=pi: I=0.5000, |<chi|R chi>|=0.0992
+  -> the whole curve is direction-independent (Re<chi|R_z|chi> = cos(phi/2) for any chi).
+     At phi = pi: along z the arms differ by a pure phase (|overlap| = 1, relative phase pi/2);
+     perpendicular the arms are orthogonal (|overlap| = 0, which-path information) -- same I = 1/2.
+
+[3] Unpolarised beam rho = 1/(2s+1): I = 1/2 (1 + chi_s(phi)/(2s+1)), chi_s = sum_m exp(-i m phi)
+  s=0.5  max|I - character formula| = 5.6e-16   I(pi)=0.500000  I(2pi)=0.000000  I(3pi)=0.500000  I(4pi)=1.000000   max|I(phi+2pi)-I(phi)| = 1.00e+00  -> period 4pi
+  s=1.0  max|I - character formula| = 6.7e-16   I(pi)=0.333333  I(2pi)=1.000000  I(3pi)=0.333333  I(4pi)=1.000000   max|I(phi+2pi)-I(phi)| = 4.44e-16  -> period 2pi
+  s=1.5  max|I - character formula| = 5.6e-16   I(pi)=0.500000  I(2pi)=0.000000  I(3pi)=0.500000  I(4pi)=1.000000   max|I(phi+2pi)-I(phi)| = 1.00e+00  -> period 4pi
+  s=2.0  max|I - character formula| = 5.6e-16   I(pi)=0.600000  I(2pi)=1.000000  I(3pi)=0.600000  I(4pi)=1.000000   max|I(phi+2pi)-I(phi)| = 8.88e-16  -> period 2pi
+  -> integer s: period 2pi, I(2pi) = 1 (no sign);  half-integer s: period 4pi, I(2pi) = 0 (full sign flip).
+
+    pure random states (Haar), I(2pi) for each s (expect 0 for half-integer, 1 for integer):
+    s=0.5  I(2pi) over 20 random states: min 0.00e+00  max 0.00e+00
+    s=1.0  I(2pi) over 20 random states: min 1.00e+00  max 1.00e+00
+    s=1.5  I(2pi) over 20 random states: min 0.00e+00  max 0.00e+00
+    s=2.0  I(2pi) over 20 random states: min 1.00e+00  max 1.00e+00
+    s=2.5  I(2pi) over 20 random states: min 0.00e+00  max 0.00e+00
+    s=3.0  I(2pi) over 20 random states: min 1.00e+00  max 1.00e+00
+
+[4] General rule: R_n(2pi) = exp(-i 2pi n.J) = (-1)^(2s) * identity, any axis n
+    (scipy.linalg.expm on qutip.jmat matrices; 50 random axes per s)
+    s=0.5  max|R(2pi) - (-1)^(2s) 1| = 8.5e-16   (-1)^(2s) = -1   phase per full turn 2pi*s mod 2pi = 3.141593 (= pi)
+    s=1.0  max|R(2pi) - (-1)^(2s) 1| = 1.4e-15   (-1)^(2s) = +1   phase per full turn 2pi*s mod 2pi = 0.000000 (= 0)
+    s=1.5  max|R(2pi) - (-1)^(2s) 1| = 1.6e-15   (-1)^(2s) = -1   phase per full turn 2pi*s mod 2pi = 3.141593 (= pi)
+    s=2.0  max|R(2pi) - (-1)^(2s) 1| = 2.1e-15   (-1)^(2s) = +1   phase per full turn 2pi*s mod 2pi = 0.000000 (= 0)
+    s=2.5  max|R(2pi) - (-1)^(2s) 1| = 3.0e-15   (-1)^(2s) = -1   phase per full turn 2pi*s mod 2pi = 3.141593 (= pi)
+    s=3.0  max|R(2pi) - (-1)^(2s) 1| = 3.1e-15   (-1)^(2s) = +1   phase per full turn 2pi*s mod 2pi = 0.000000 (= 0)
+    eigenvalues of R_z(2pi) are exp(-i 2pi m), m = -s..s; m - s is an integer, so all equal exp(-i 2pi s).
+    -> phase per full turn = 2pi*s (mod 2pi): exactly pi iff s is half-integer, 0 iff integer.

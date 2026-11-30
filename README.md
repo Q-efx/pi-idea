@@ -10,6 +10,15 @@ The starting point is the conversation in `Energieerhaltung Erklärt.pdf`:
 
 All numbers below come from the scripts in `experiments/`, run with `.venv/bin/python experiments/run_all.py`. The full output is in `results.txt`.
 
+## Research round 1 (five parallel tracks)
+
+A deeper program followed these first experiments; see `research/`.
+- The synthesis is in **`research/RESULTS.md`**.
+- Per-track results are in `research/results/K1…K5_results.md`.
+- The kickoff briefs are in `research/kickoff/`, and the shared notes in `research/SCRATCHPAD.md`.
+
+**Headline:** π is not an amount of energy. In the simplest (two-level) case it is the half-turn of a phase difference that makes a state 100% different. That case sets a proven, measured speed limit for every system: energy spread × time ≥ h/4 = πħ/2.
+
 ## Verdict
 
 The idea is not new physics, and there is no hidden law in "energy = π". The intuitions behind it are good, though, and each of them has an exact counterpart in physics:

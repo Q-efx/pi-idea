@@ -1,0 +1,88 @@
+==============================================================================
+K2.sa3  FDTD (2D TMz Yee) Poynting ledger for the 1 m 'cube'  -  SI units
+==============================================================================
+grid: 500 x 300 cells, dx = 1.0 cm, box 5.0 m x 3.0 m, PEC walls
+dt = 0.99 * dx/(c sqrt2) = 23.351 ps;  c dt/dx = 0.7000
+cube: Ez nodes i=200..300, j=100..200  (x 2..3 m, y 1..2 m)
+pulse: lambda0 = 0.2 m (20 cells), f0 = 1.499 GHz, envelope sx = 0.2 m, sy = 0.25 m, E0 = 1000 V/m
+sigma = 2.0e-03 S/m inside the cube;  sigma/(omega0 eps0) = 0.0240 (low loss)
+omega0 dt = 0.2199 rad  -> (omega0 dt)^2/4 = 0.0121
+  run 'lossless': 17131 steps in 11.9 s
+  run 'lossy': 17131 steps in 8.7 s
+
+--- 1. the pulse (physical numbers, per metre of depth) ---
+  discrete pulse energy W(0) = 6.8981e-07 J/m   (continuum estimate eps0 E0^2 pi sx sy/2 = 6.9541e-07 J/m)
+  energy inside the cube at t=0: 1.3e-12 of W(0)
+  Yee dispersion along x at lambda0: v_phase = 0.99789 c, v_group = 0.99364 c
+  [lossless, all faces          ] energy-weighted mean entry 3.359 ns, exit 6.674 ns, transit 3.314 ns  (1 m / c = 3.336 ns, 1 m / v_group = 3.357 ns)
+  [lossless, left in / right out] energy-weighted mean entry 3.351 ns, exit 6.735 ns, transit 3.384 ns  (1 m / c = 3.336 ns, 1 m / v_group = 3.357 ns)
+  [lossless] net outflow per face over 0-16 ns (% of W(0)): left -98.835, right +94.943, bottom +1.946, top +1.946
+  [lossy, all faces          ] energy-weighted mean entry 3.356 ns, exit 6.643 ns, transit 3.287 ns  (1 m / c = 3.336 ns, 1 m / v_group = 3.357 ns)
+  [lossy, left in / right out] energy-weighted mean entry 3.351 ns, exit 6.734 ns, transit 3.384 ns  (1 m / c = 3.336 ns, 1 m / v_group = 3.357 ns)
+  [lossy] net outflow per face over 0-16 ns (% of W(0)): left -98.830, right +44.550, bottom +1.168, top +1.168
+
+--- 2. ledger residuals, |W(t)-W(0) + heat + net outflow| / W(0) (worst over the window) ---
+                                                            lossless      lossy      lossy
+                                                             0-16 ns    0-16 ns   0-400 ns
+  cube, consistent (product H, ebar, staggered face)        1.03e-14   9.06e-15   2.04e-14
+  cube, consistent, flux split into gross in/out            9.67e-15   9.06e-15   2.58e-14
+  cube, naive energy: |H^{n-1/2}|^2 (own time level)        1.58e-02   1.06e-02   1.06e-02
+  cube, naive energy: |(H^{n-1/2}+H^{n+1/2})/2|^2           6.05e-03   4.86e-03   4.86e-03
+  cube, naive flux: Ez^n instead of ebar                    3.97e-02   2.76e-02   4.13e-02
+  cube, naive Joule: sigma (Ez^n)^2                         1.03e-14   6.45e-03   1.24e-02
+  cube, all naive + collocated face at boundary nodes       3.54e-02   3.53e-02   3.53e-02
+  whole box, consistent                                     6.17e-14   4.84e-14   5.42e-14
+  whole box, naive energy |H^{n-1/2}|^2                     7.27e-02   3.77e-02   3.77e-02
+  whole box, naive energy |H avg|^2                         3.99e-03   5.02e-03   6.16e-03
+  whole box, naive Joule sigma (Ez^n)^2                     6.17e-14   6.45e-03   1.24e-02
+  whole box, all naive                                      3.99e-03   5.05e-03   6.21e-03
+  final value (t=400 ns, signed), whole box lossy: consistent +3.16e-14, naive Joule +1.236e-02, naive A -1.23e-02
+  after the first pass (t = 10 ns, lossless): naive flux +3.974e-02, collocated +1.850e-03, naive A +2.7e-09, naive B +9.9e-09
+  post-hoc estimate for the naive flux: Ez^n and H^(n+1/2) half a cell apart -> per-face bias +-tan(w dt/2) tan(k dx/2); in + out = 3.505e-02 of the throughput
+  naive Joule over-count of the heat at 400 ns: 1.239 %  (prediction sin^2(omega0 dt/2) = 1.204 %)
+
+--- 3. 'forms change, total stays': the lossy cube, first pass (% of the energy that entered) ---
+  energy that entered the cube by 16 ns: 6.8425e-07 J/m = 99.19 % of the pulse
+   t (ns)  field in     heat     left  not yet in                sum
+     0.00     0.000    0.000    0.000     100.000   100.000000000000
+     2.99    20.698    1.185    0.047      78.070   100.000000000000
+     3.99    76.940   12.993    0.476       9.591   100.000000000000
+     5.00    68.554   30.035    1.227       0.184   100.000000000000
+     6.00    51.442   43.744    4.746       0.068   100.000000000000
+     7.01    14.303   51.455   34.229       0.013   100.000000000000
+     8.01     0.196   52.361   47.443       0.000    99.999999999999
+     9.99     0.001   52.367   47.632       0.000    99.999999999999
+    16.00     0.000   52.367   47.633       0.000    99.999999999999
+  first-pass absorbed fraction: heat/pulse = 51.94 %,  heat/entered = 52.37 %
+  heat deposited: 3.5832e-07 J/m;  field energy left in the cube at 16 ns: 9.1e-07 of W(0)
+  plane-wave slab (Airy formula, spectrum-averaged): absorbed 52.92 %, reflected 0.0046 %, 1-exp(-sigma eta0 L) = 52.93 %
+  paraxial Gaussian beam: waist 0.354 m, Rayleigh 1.96 m, width at cube centre 0.445 m, share inside |y-1.5|<0.5: 97.5 %  -> rough estimate 51.6 %
+
+--- 4. whole closed box ('microwave oven'), lossy ---
+  t=   0.0 ns  field in cube   0.000 %  field elsewhere 100.000 %  heat   0.000 %  sum 100.000000000000 %
+  t=  16.0 ns  field in cube   0.000 %  field elsewhere  48.055 %  heat  51.945 %  sum 100.000000000004 %
+  t=  50.0 ns  field in cube   0.001 %  field elsewhere  28.416 %  heat  71.584 %  sum 100.000000000004 %
+  t= 100.0 ns  field in cube   0.001 %  field elsewhere  18.023 %  heat  81.976 %  sum 100.000000000003 %
+  t= 200.0 ns  field in cube   0.004 %  field elsewhere   2.620 %  heat  97.376 %  sum 100.000000000003 %
+  t= 300.0 ns  field in cube   0.006 %  field elsewhere   0.722 %  heat  99.272 %  sum 100.000000000003 %
+  t= 399.0 ns  field in cube   0.004 %  field elsewhere   0.175 %  heat  99.821 %  sum 100.000000000003 %
+  fitted decay of total field energy (t > 50 ns): tau = 66.6 ns (mode-averaged estimate (eps0/sigma)(A_box/A_cube) = 66.4 ns)
+  lossless box: total W drift over 17131 steps = 3.0e-13;  min over time of cube W = +1.3e-12 W(0)
+
+--- 5. resolution: the ledger is exact at every resolution, the physics converges ---
+  dx =  2.0 cm (  10 cells/lambda0,   343 steps,   0.1 s): absorbed 52.491 %   cube ledger 3.0e-15   box ledger 1.2e-14
+      naive-flux residual at 10 ns +1.10e-01 of W(0) = 7.470e-02 of (in+out) throughput; per-face tan(w dt/2) tan(k dx/2) = 7.331e-02
+  dx =  1.0 cm (  20 cells/lambda0,   686 steps,   0.3 s): absorbed 51.945 %   cube ledger 9.1e-15   box ledger 4.8e-14
+      naive-flux residual at 10 ns +2.76e-02 of W(0) = 1.884e-02 of (in+out) throughput; per-face tan(w dt/2) tan(k dx/2) = 1.752e-02
+  dx =  0.5 cm (  40 cells/lambda0,  1371 steps,   2.7 s): absorbed 51.812 %   cube ledger 2.4e-14   box ledger 1.9e-13
+      naive-flux residual at 10 ns +7.33e-03 of W(0) = 5.007e-03 of (in+out) throughput; per-face tan(w dt/2) tan(k dx/2) = 4.334e-03
+  observed convergence order 2.03; Richardson extrapolation (order 2): 51.767 %
+
+--- 6. lesson: an exactly conserved ledger quantity must also be POSITIVE ---
+  c dt = 0.99 x dx/sqrt2: after 128 steps  max|Ez|/max|Ez(0)| = 8.20e-01,  sum of squares/initial = 1.00e+00,  product-form W/W(0) - 1 = +6.2e-15
+  c dt = 1.02 x dx/sqrt2: after 128 steps  max|Ez|/max|Ez(0)| = 3.75e+04,  sum of squares/initial = 2.98e+09,  product-form W/W(0) - 1 = -7.3e-05
+  (S=1.02: max|Ez| passes 1e3 x initial at step 118, where W/W(0) - 1 = -5.5e-08)
+  (continuing S=1.02 to 240 steps: W/W(0) - 1 = +1.1e+34: once the terms are ~1e16 x W(0) the identity W = (huge) - (huge) is lost to floating-point cancellation)
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa3_ledger.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa3_residuals.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa3_oven_courant.png

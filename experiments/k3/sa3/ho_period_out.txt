@@ -1,0 +1,61 @@
+==============================================================================
+B1  harmonic oscillator, one classical period T = 2 pi  (hbar = m = omega = 1)
+    phases below are of psi(t) relative to psi(0) of the SAME oscillator (a global phase!)
+==============================================================================
+  sinc-DVR grid: N=513, x in [-16.0,16.0], dx=0.0625;  max|E_n-(n+1/2)| for n<=60: 9.95e-14
+  per state (DVR exact diagonalisation; [split-op FFT, 4000 steps/T] in brackets):
+  [random Fock superposition n<=15]
+    <psi0|psi(T)> = -1.000000000000-2.5e-14i   ||psi(T)+psi0|| = 1.0e-13 [5.5e-06]
+    ||psi(2T)-psi0|| = 2.0e-13 [1.1e-05]   max| |psi(T)|^2-|psi0|^2 | = 4.6e-14
+    ||psi(T/2) - e^(-i pi/2) psi0(-x)|| = 8.1e-14   ||psi(T/4) - e^(-i pi/4) F[psi0]|| = 5.8e-14
+    two arms, traps w and 2w for time T: <arm_2w|arm_w> = -1.0000000000+0.0000000000j   (vs free arm: |<free|arm_w>| = 0.382, state dependent)
+  [displaced squeezed Gaussian]
+    <psi0|psi(T)> = -1.000000000000-1.1e-13i   ||psi(T)+psi0|| = 2.1e-12 [3.2e-06]
+    ||psi(2T)-psi0|| = 3.3e-12 [6.4e-06]   max| |psi(T)|^2-|psi0|^2 | = 1.5e-12
+    ||psi(T/2) - e^(-i pi/2) psi0(-x)|| = 1.3e-12   ||psi(T/4) - e^(-i pi/4) F[psi0]|| = 6.4e-13
+    two arms, traps w and 2w for time T: <arm_2w|arm_w> = -1.0000000000+0.0000000000j   (vs free arm: |<free|arm_w>| = 0.160, state dependent)
+  [non-Gaussian (super-Gauss x ripple x chirp)]
+    <psi0|psi(T)> = -1.000000000000+4.7e-14i   ||psi(T)+psi0|| = 3.8e-08 [1.5e-06]
+    ||psi(2T)-psi0|| = 4.7e-08 [3.0e-06]   max| |psi(T)|^2-|psi0|^2 | = 5.9e-09
+    ||psi(T/2) - e^(-i pi/2) psi0(-x)|| = 3.0e-08   ||psi(T/4) - e^(-i pi/4) F[psi0]|| = 2.8e-08
+    two arms, traps w and 2w for time T: <arm_2w|arm_w> = -1.0000000000+0.0000000000j   (vs free arm: |<free|arm_w>| = 0.493, state dependent)
+  [even cat |a>+|-a>, a=2.5]
+    <psi0|psi(T)> = -1.000000000000+8.1e-15i   ||psi(T)+psi0|| = 1.1e-13 [4.6e-06]
+    ||psi(2T)-psi0|| = 2.2e-13 [9.3e-06]   max| |psi(T)|^2-|psi0|^2 | = 1.2e-15
+    ||psi(T/2) - e^(-i pi/2) psi0(-x)|| = 9.3e-14   ||psi(T/4) - e^(-i pi/4) F[psi0]|| = 6.1e-14
+    two arms, traps w and 2w for time T: <arm_2w|arm_w> = -1.0000000000+0.0000000000j   (vs free arm: |<free|arm_w>| = 0.403, state dependent)
+  Wigner (qutip, Fock n<=120, captured norm 1.000000000000) for [displaced squeezed Gaussian] on 121x121 grid, |W| max 0.318:
+    max|W(T) - W(0)| = 6.6e-14;  max|W(T/2)(x,p) - W(0)(-x,-p)| = 4.8e-14;  max|W(2T)... (= W(0) trivially)
+    max|W(T/4)(x,p) - W(0)(-p,x)| = 3.3e-14  (classical rotation by 90 deg)
+    -> every observable returns after T; only the amplitude carries the -1 (and only relative to a reference).
+==============================================================================
+B2 (i)  classical oscillator (E2 energy circle / LC circuit), q'' = -q
+==============================================================================
+  (q,p)(0) = (1.0, 0.3);  (q,p)(T/2) = (-1.0000000000, -0.3000000000);  (q,p)(T) = (+1.0000000000, +0.3000000000)
+  energy share f(t) = q^2/(q^2+p^2): max|f(t+T/2)-f(t)| = 2.1e-13;  max|f(t+T/4)-(1-f(t))| = 1.2e-13
+  Fourier content of f(t) at harmonics 0..4 of omega: [0.5, 0.0, 0.25, 0.0, 0.0]  -> only DC and 2 omega: the split repeats after T/2 (pi in phase angle)
+  Quantum lift of these classical facts: U(T/2) = e^{-i pi/2} P (parity) implements (q,p)->(-q,-p);
+  U(T) = -1 implements the identity map. Three levels: quadratic observables period T/2 (angle pi),
+  linear observables / Wigner function period T (2 pi), amplitude psi period 2T (4 pi).
+==============================================================================
+B2 (ii)  slightly anharmonic oscillator H = p^2/2 + x^2/2 + lambda x^4, U(T) at T = 2 pi
+    eigenphase deviation d_n = wrap(-E_n T + pi): 0 for all n iff U(T) = -1
+    first-order prediction (written before running): d_n = -2 pi lambda (3/4)(2n^2+2n+1)
+==============================================================================
+  lambda = 0.001:
+    d_n (n=0..10)   = [-0.0047, -0.0234, -0.0608, -0.1166, -0.1907, -0.283, -0.3933, -0.5215, -0.6674, -0.8309, -1.0119]
+    1st-order pred  = [-0.0047, -0.0236, -0.0613, -0.1178, -0.1932, -0.2875, -0.4006, -0.5325, -0.6833, -0.8529, -1.0414]
+    spread max-min (n<=10) = 1.0073 rad (unwrapped 1.007 rad)
+    |<-psi0|U(T)psi0>|: random Fock 0.818343, displaced squeezed 0.959684;  best return over T' in [0.5,1.5]T: 0.989171 at 0.9780T, 0.994662 at 0.9820T
+  lambda = 0.01:
+    d_n (n=0..10)   = [-0.0456, -0.224, -0.5708, -1.075, -1.7273, -2.5197, 2.8379, 1.7854, 0.6114, -0.6793, -2.0823]
+    1st-order pred  = [-0.0471, -0.2356, -0.6126, -1.1781, -1.9321, -2.8746, 2.2777, 0.9582, -0.5498, -2.2462, 2.152]
+    spread max-min (n<=10) = 5.3577 rad (unwrapped 8.320 rad)
+    |<-psi0|U(T)psi0>|: random Fock 0.402128, displaced squeezed 0.601463;  best return over T' in [0.5,1.5]T: 0.654448 at 0.8603T, 0.924531 at 0.8902T
+  lambda = 0.1:
+    d_n (n=0..10)   = [-0.3716, -1.6933, 2.2706, -0.8098, 1.7574, -2.5118, -0.9917, 0.0797, 0.7384, 1.0138, 0.9305]
+    1st-order pred  = [-0.4712, -2.3562, 0.1571, 0.7854, -0.4712, 2.6704, -2.3562, -2.9845, 0.7854, 2.6704, 2.6704]
+    spread max-min (n<=10) = 4.7824 rad (unwrapped 42.680 rad)
+    |<-psi0|U(T)psi0>|: random Fock 0.228333, displaced squeezed 0.032934;  best return over T' in [0.5,1.5]T: 0.620567 at 0.5655T, 0.818260 at 0.6162T
+  contrast, harmonic omega = 1.01 at T = 2pi: d_n linear in n ([-0.0314, -0.0942, -0.1571, -0.2199]...), but at T' = 2pi/1.01 all d_n = 0 again: harmonic => exact return at its own period;
+  anharmonic => no T' gives U(T') prop. to 1 (quadratic n-dependence survives).

@@ -1,0 +1,37 @@
+==============================================================================
+K3.sa2 / H3.4: conical intersection, H = x sigma_z + y sigma_x (+ Delta sigma_y)
+==============================================================================
+
+[1] Parallel transport of the real lower eigenvector around a circle of radius 1 about the degeneracy
+    eigenvector angle eta after one loop = +3.1415926536 (pi = 3.1415926536);  max|eta - alpha/2| = 8.9e-16
+    <u(start)|u(transported, end)> = -1.000000000000   -> sign flip
+    non-enclosing circle (centre (2.5,0), r=1): <u(start)|u(end)> = +1.000000000000, max|eta| along loop = 0.2058
+
+[2] Discrete Berry phase (random real gauge +-1), Delta = 0
+    circle r=1 around (0,0)                    gamma = -3.141592653590   Im(prod) = +0.0e+00
+    circle r=0.01 around (0,0)                 gamma = -3.141592653590   Im(prod) = +0.0e+00
+    circle r=1 around (0.7,-0.3) (encloses)    gamma = -3.141592653590   Im(prod) = +0.0e+00
+    circle r=1 around (2.5,0) (not)            gamma = -0.000000000000   Im(prod) = +0.0e+00
+    circle r=1 around (0,0), twice             gamma = +0.000000000000   Im(prod) = -0.0e+00
+    random star-shaped loops (200): radius r(a) = r0 (1 + 0.5 sum_k c_k cos(k a + p_k)), random centres
+    loops enclosing the degeneracy: 68, not enclosing: 132;  gamma != pi*(winding mod 2) in 0 cases
+    -> with a REAL Hamiltonian every overlap is real, the loop product is real, gamma in {0, pi} only,
+       and which one is decided by the parity of the winding around the degeneracy (topological).
+
+[3] Break time reversal: + Delta sigma_y.  Field vector b = (y, Delta, x); loop = circle radius R
+    (counter-clockwise in (x,y), i.e. b turns about +y).  Degeneracy now off the plane at distance Delta.
+    Solid angle of the loop seen from the degeneracy, on the +Delta side: Omega = 2pi(1 - d/sqrt(1+d^2)), d = Delta/R.
+    Prediction for the LOWER state (m = -1/2 along b): gamma = +Omega/2 (== -(4pi - Omega)/2);  upper: -Omega/2.
+    max|wrap(gamma_lower - Omega/2)| = 9.9e-07
+    max|wrap(gamma_upper + Omega/2)| = 9.9e-07
+    max|wrap(gamma_lower(d) + gamma_lower(-d))| = 8.9e-15   (time reversal d -> -d sends gamma -> -gamma)
+      Delta/R = -5.0000: gamma_lower = -0.06100751  (Omega/2 = 6.22217770)
+      Delta/R = -0.3638: gamma_lower = -2.06762918  (Omega/2 = 4.21555534)
+      Delta/R = -0.0010: gamma_lower = -3.13845106  (Omega/2 = 3.14473424)
+      Delta/R = +0.0000: gamma_lower = -3.14159265  (Omega/2 = 3.14159265)
+      Delta/R = +0.0010: gamma_lower = +3.13845106  (Omega/2 = 3.13845106)
+      Delta/R = +0.3638: gamma_lower = +2.06762918  (Omega/2 = 2.06762996)
+      Delta/R = +5.0000: gamma_lower = +0.06100751  (Omega/2 = 0.06100761)
+    -> gamma is continuous in Delta/R, -> pi as Delta -> 0, -> 0 (or 2pi == 0) as |Delta| >> R.
+       Time reversal (complex conjugation) maps Delta -> -Delta and gamma -> -gamma (mod 2pi); a
+       time-reversal-symmetric loop needs gamma == -gamma, i.e. gamma in {0, pi}. That is the quantisation.

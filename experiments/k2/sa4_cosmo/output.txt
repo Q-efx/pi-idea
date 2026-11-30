@@ -1,0 +1,157 @@
+
+========================================================================================
+0. Assumed parameters (flat LambdaCDM, Planck-2018-like; values as input, not fitted)
+========================================================================================
+  H0 = 67.4 km/s/Mpc = 2.184285e-18 1/s   (Mpc = 3.085678e+22 m, 1/H0 = 14.5073 Gyr)
+  rho_crit = 3H0^2/(8 pi G) = 8.53286e-27 kg/m^3 ;  rho_crit c^2 = 7.66895e-10 J/m^3
+  T_CMB = 2.7255 K -> photons u_gamma = a_rad T^4 = 4.17480e-14 J/m^3
+  N_eff = 3.046 massless nu: factor 1 + N_eff (7/8)(4/11)^(4/3) = 1.69177
+  Omega_gamma = 5.44377e-05, Omega_r = 9.20961e-05 (Omega_r h^2 = 4.18370e-05)
+  Omega_m = 0.315,  Omega_Lambda = 1 - Om - Or = 0.684908  (if dark energy is a cosmological constant)
+  CMB photon number density today n_gamma = 2 zeta(3)/pi^2 (kT/hbar c)^3 = 4.1073e+08 per m^3 (mean energy 2.7012 kT)
+
+========================================================================================
+1. Friedmann integration (DOP853, rtol=1e-12) from a=1e-6 to a=10
+========================================================================================
+  start: a = 1e-06 at t = 0.754991 yr (tau_i from quadrature incl. all terms)
+  steps taken: 603 (rtol 1e-12), 353 (rtol 1e-10); rhs evals 9071
+
+  epoch                              a (ODE)  a (analytic)           z         t [yr]    t quad [yr] |dt|/t quad |dt|/t rtol
+  today (a=1)                   1.000000e+00  1.000000e+00      0.0000   1.379069e+10   1.379069e+10    4.48e-14    3.75e-12
+  radiation-matter equality     2.923684e-04  2.923684e-04   3419.3420   5.046324e+04   5.046324e+04    6.95e-14    5.49e-11
+  matter-Lambda equality        7.718972e-01  7.718972e-01      0.2955   1.029446e+10   1.029446e+10    4.97e-14    5.08e-12
+  acceleration onset (q=0)      6.128500e-01  6.128500e-01      0.6317   7.693176e+09   7.693176e+09    5.11e-14    1.13e-12
+  end (a=10)                    1.000000e+01  1.000000e+01     -0.9000   5.299741e+10   5.299741e+10    1.47e-14    1.24e-12
+
+  AGE TODAY t0 = 13.79069 Gyr  (closed form matter+Lambda only, OL=1-Om: 13.79623 Gyr; radiation shortens the age by 5.55 Myr)
+  lookback to matter-Lambda equality: 3.4962 Gyr; to acceleration onset: 6.0975 Gyr
+  acceleration onset without radiation: a = (Om/(2 OL))^(1/3) = 0.612655
+  self-check: u_i at a=1 from the ODE / input Omega_i - 1 = [1.13864473e-12 1.71418435e-13 0.00000000e+00]
+
+========================================================================================
+1b. Same massless-nu model with the Planck 2018 Table-2 central values (H0=67.36, Om=0.3153)
+========================================================================================
+  this run (67.4, 0.315)    : age = 13.7907 Gyr (Planck: 13.797 +- 0.023);  z_eq = 3419.3 (Planck: 3402 +- 26);  z_mL = 0.2955
+  Planck Table 2 central    : age = 13.7952 Gyr (Planck: 13.797 +- 0.023);  z_eq = 3418.5 (Planck: 3402 +- 26);  z_mL = 0.2949
+
+========================================================================================
+2. Energy inside the COMOVING cube (V = a^3 m^3, exactly 1 m^3 today)
+========================================================================================
+  radiation : E_today = 7.06280e-14 J   (  0.0092 %)
+  matter    : E_today = 2.41572e-10 J   ( 31.5000 %)
+  Lambda    : E_today = 5.25252e-10 J   ( 68.4908 %)
+  total     : E_today = 7.66895e-10 J   (= rho_crit c^2 x 1 m^3 = 7.66895e-10 J, flat universe)
+  photons alone: 4.1748e-14 J carried by 4.1073e+08 photons; the photon NUMBER in the comoving cube
+  is constant, each photon's energy falls as 1/a -> E_rad ∝ 1/a.
+  max_t |u_rad a^{3(1+w)} / Omega_rad,0 - 1| = 3.50e-12  -> E_comoving ∝ a^-1
+  max_t |u_mat a^{3(1+w)} / Omega_mat,0 - 1| = 4.04e-13  -> E_comoving ∝ a^+0
+  max_t |u_Lam a^{3(1+w)} / Omega_Lam,0 - 1| = 0.00e+00  -> E_comoving ∝ a^+3
+
+  comoving-cube energy at selected a [J]:
+           a   side [m]        E_rad        E_mat     E_Lambda      E_total
+   1.000e-06  1.000e-06   7.0628e-08   2.4157e-10   5.2525e-28   7.0870e-08
+   2.924e-04  2.924e-04   2.4157e-10   2.4157e-10   1.3127e-20   4.8314e-10
+   1.000e-03  1.000e-03   7.0628e-11   2.4157e-10   5.2525e-19   3.1220e-10
+   1.000e-01  1.000e-01   7.0628e-13   2.4157e-10   5.2525e-13   2.4280e-10
+   5.000e-01  5.000e-01   1.4126e-13   2.4157e-10   6.5657e-11   3.0737e-10
+   1.000e+00  1.000e+00   7.0628e-14   2.4157e-10   5.2525e-10   7.6689e-10
+   2.000e+00  2.000e+00   3.5314e-14   2.4157e-10   4.2020e-09   4.4436e-09
+   1.000e+01  1.000e+01   7.0628e-15   2.4157e-10   5.2525e-07   5.2549e-07
+
+========================================================================================
+3. Ledger per component: E_i(t) - E_i(t_start) + int p_i dV  (work by quadrature)
+========================================================================================
+  component   E_start [J]    E_end [J]   Delta E [J]  W=int p dV [J]  max|R|/max|E|  (2000 int.)
+  radiation    7.0628e-08   7.0628e-15  -7.06280e-08     7.06280e-08       6.91e-13     6.91e-13
+  matter       2.4157e-10   2.4157e-10   6.45718e-23     0.00000e+00       4.02e-13     3.80e-13
+  Lambda       5.2525e-28   5.2525e-07   5.25252e-07    -5.25252e-07       2.12e-15     2.02e-15
+  interpretation: radiation's lost energy = +int p dV (positive work by positive pressure,
+  i.e. the redshift); Lambda's gain = -int p dV with p = -rho c^2 (negative pressure);
+  matter has p = 0, so its comoving energy is constant.
+  start (a=1e-6) -> today (a=1), comoving cube:
+    radiation : Delta E = -7.06279125e-08 J,  int p dV = +7.06279125e-08 J,  sum = +2.59e-21 J  (a_end = 1.000000000000)
+    matter    : Delta E = +4.09971391e-23 J,  int p dV = +0.00000000e+00 J,  sum = +4.10e-23 J  (a_end = 1.000000000000)
+    Lambda    : Delta E = +5.25252294e-10 J,  int p dV = -5.25252294e-10 J,  sum = -2.90e-24 J  (a_end = 1.000000000000)
+
+========================================================================================
+3b. Friedmann constraint (= Newtonian shell energy) carried by the acceleration equation
+========================================================================================
+  with p dV (GR): status 'A termination event occurred.', a: 1.0e-06 -> 10.000, 579 steps
+    K = a^2 (H^2 - sum u) [H0^2]: after 1st step -8.621e-08, at a=1e-4 -7.2735e-07, today -7.2746e-07, at a=10 -7.2746e-07
+    i.e. an offset picked up in the first decade of a, where |C/H^2| <~ 1e-12 (integration tolerance); after a=1e-4 K changes by 1.4e-04 (relative): shell energy conserved.
+    a =   1e-05:  C/H^2 = -7.569e-13
+    a =   1e-04:  C/H^2 = -5.886e-11
+    a =   1e-03:  C/H^2 = -1.787e-09
+    a =   1e-02:  C/H^2 = -2.244e-08
+    a =   1e-01:  C/H^2 = -2.298e-07
+    a =   6e-01:  C/H^2 = -9.429e-07
+    a =   1e+00:  C/H^2 = -7.274e-07
+    a =   1e+01:  C/H^2 = -1.062e-08
+    C/H^2 = K/(a H)^2 grows ∝ a^2 (radiation era) and ∝ a (matter era), shrinks under acceleration:
+    the FLATNESS instability amplifies the fixed round-off K; max |C/H^2| = 9.43e-07 at a = 0.610.
+    Newtonian: comoving sphere of 1 m^3 today, R = (3/(4 pi))^(1/3) = 0.620350 m; kinetic 1/2 (H0 R)^2 = 9.1804e-37 J/kg today;
+    numerical shell energy eps = 1/2 R^2 H0^2 K = -6.68e-43 J/kg (exact: 0, flat).
+  radiation WITHOUT p dV: status 'Required step size is less than spacing between numbers.'
+    |C/H^2| exceeds 1e-2 at a = 1.0299e-06; a_max = 2.0034e-06 (then recollapse, H < 0); K at a_max = -4.613e+07 (GR value: 0)
+
+========================================================================================
+4. FIXED physical 1 m^3 cube: energy per component = rho_i(t) c^2 x 1 m^3  [J]
+========================================================================================
+  epoch                                    a      t [yr]       E_rad       E_mat    E_Lambda       E_tot  Lambda %
+  start                           1.0000e-06  7.5499e-01   7.063e+10   2.416e+08   5.253e-10   7.087e+10    0.0000
+  rad-matter equality             2.9237e-04  5.0463e+04   9.666e+00   9.666e+00   5.253e-10   1.933e+01    0.0000
+  z=1090 (recombination, to veri  9.1659e-04  3.7113e+05   1.001e-01   3.137e-01   5.253e-10   4.138e-01    0.0000
+  acceleration onset              6.1285e-01  7.6932e+09   5.007e-13   1.050e-09   5.253e-10   1.575e-09   33.3439
+  matter-Lambda equality          7.7190e-01  1.0294e+10   1.989e-13   5.253e-10   5.253e-10   1.051e-09   49.9905
+  today                           1.0000e+00  1.3791e+10   7.063e-14   2.416e-10   5.253e-10   7.669e-10   68.4908
+  a=10                            1.0000e+01  5.2997e+10   7.063e-18   2.416e-13   5.253e-10   5.255e-10   99.9540
+  -> radiation ∝ a^-4 and matter ∝ a^-3 dilute; Lambda's 5.25e-10 J is the same in every fixed m^3
+     at every time (if dark energy is a cosmological constant). Total in a fixed m^3 = 3H(t)^2 c^2/(8 pi G):
+     it tends to Omega_L x today's total = 68.49 % of today's 1 m^3 content as t -> infinity.
+
+========================================================================================
+5. Symbolic (sympy): flat FLRW, ds^2 = -c^2 dt^2 + a(t)^2 (dx^2 + dy^2 + dz^2)
+========================================================================================
+  non-zero Christoffel symbols Gamma^l_{mn} (m<=n):
+    Gamma^t_xx = a(t)*Derivative(a(t), t)/c**2
+    Gamma^t_yy = a(t)*Derivative(a(t), t)/c**2
+    Gamma^t_zz = a(t)*Derivative(a(t), t)/c**2
+    Gamma^x_tx = Derivative(a(t), t)/a(t)
+    Gamma^y_ty = Derivative(a(t), t)/a(t)
+    Gamma^z_tz = Derivative(a(t), t)/a(t)
+  T^00 = rho(t)  (mass density),  T^11 = p(t)/a(t)**2
+  nabla_mu T^(mu 0) = Derivative(rho(t), t) + 3*rho(t)*Derivative(a(t), t)/a(t) + 3*p(t)*Derivative(a(t), t)/(c**2*a(t))
+  nabla_mu T^(mu i) = 0, 0, 0  (identically zero: homogeneity)
+  d(rho c^2 a^3)/dt + p d(a^3)/dt - c^2 a^3 * nabla_mu T^(mu 0) = 0
+  => nabla_mu T^(mu 0) = 0  <=>  d(rho c^2 V) = -p dV  with V = a^3 (comoving cube)  [VERIFIED]
+  G_00 = 3*Derivative(a(t), t)**2/a(t)**2,  T_00 = c**4*rho(t)
+  G_11 = (-2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2)/c**2,  T_11 = a(t)**2*p(t)
+  Einstein 00  ->  rho = 3*Derivative(a(t), t)**2/(8*pi*G*a(t)**2)   i.e.  H^2 = (8 pi G/3) rho     [first Friedmann eq.]
+  Einstein 11  ->  p   = c**2*(-2*a(t)*Derivative(a(t), (t, 2)) - Derivative(a(t), t)**2)/(8*pi*G*a(t)**2)
+  combining:  a''/a = -4*pi*G*(c**2*rho(t) + 3*p(t))/(3*c**2)   [acceleration eq.]
+  Bianchi consistency: d(rho_E)/dt + 3 (a'/a)(rho_E + p_E/c^2) = 0  (the two Friedmann eqs. force the fluid eq.)
+  Lie derivative of g along d_t        : diag(0, 2*a(t)*Derivative(a(t), t), 2*a(t)*Derivative(a(t), t), 2*a(t)*Derivative(a(t), t))  (non-zero if a' != 0: d_t is NOT a Killing vector -> no Noether energy)
+  Lie derivative of g along a(t) d_t   : (L g) - 2 a' g = Matrix([[0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0], [0, 0, 0, 0]])  -> conformal Killing vector
+  trace T^mu_mu = -c**2*rho(t) + 3*p(t)  -> zero for radiation (p = rho c^2/3): then J^mu = T^(mu nu) xi_nu is conserved
+  radiation: (1/a^3) d_t(a^3 J^0) with the fluid eq. = 0  ->  a^4 rho = const, i.e. E_rad(comoving) x a = const
+
+========================================================================================
+6. Where pi enters
+========================================================================================
+  H^2 = (8 pi G/3) rho.  8 pi G = 2 x (4 pi G): the 4 pi is the full solid angle in Gauss's law
+  (closed-surface flux of g = -4 pi G M_enclosed, i.e. nabla^2 Phi = 4 pi G rho); the extra 2 comes from
+  matching Einstein's equations to that Newtonian limit (trace reversal: R_00 = (8 pi G/c^4)(T_00 - T g_00/2)
+  = 4 pi G rho/c^2 for dust). The 3 (with the 4 pi) is the sphere volume 4 pi R^3/3 in the Newtonian shell:
+  1/2 Rdot^2 - G (4 pi R^3 rho/3)/R = const  ->  H^2 = (8 pi G/3) rho - k c^2/a^2.
+  With 'rationalised' G' = 4 pi G the pi disappears: H^2 = (2 G'/3) rho. Check: 8 pi G/3 = 5.591448e-10, 2 (4 pi G)/3 = 5.591448e-10
+  Other pi's here: a_rad = pi^2 k^4/(15 hbar^3 c^3) (Stefan-Boltzmann, zeta(4) = pi^4/90); n_gamma has 1/pi^2;
+  the parsec = (648000/pi) au (a radian-to-arcsecond conversion: unit bookkeeping, not physics).
+
+========================================================================================
+7. Figures
+========================================================================================
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa4_cube_energy.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa4_ledger.png
+  (time-axis cross-check, coarse: max |t_quad - t_ode|/t over grid = 3.5e-05)
+
+done.

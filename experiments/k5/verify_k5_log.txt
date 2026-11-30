@@ -1,0 +1,63 @@
+
+==============================================================================
+A  1D Zitterbewegung by momentum quadrature (theta = pi/2: equal +-mc^2 mix, p0 = 0)
+==============================================================================
+    sigma  first-period A/R_pi  sa1 reported  wide formula 1-3/(8s^2)
+   0.0500               0.0556         0.056         (not applicable)
+   0.1077               0.1193         0.119         (not applicable)
+   0.5000               0.4878         0.488         (not applicable)
+   1.0772               0.7724         0.772         (not applicable)
+   2.3208               0.9358         0.936                   0.9304
+   5.0000               0.9853         0.985                   0.9850
+  10.7722               0.9968         0.997                   0.9968
+  sigma = 10: spectral peak omega = 1.9947  (2mc^2/hbar = 2;  resolution 0.0157)
+  SI: R_pi = 1.93080e-13 m, omega_ZB = 1.55269e+21 rad/s, period = 4.04665e-21 s
+
+==============================================================================
+B  3D trembling at rest: exact Heisenberg operators, H = beta (wide-packet limit)
+==============================================================================
+  u=up,  w=up,   equal       semi-axes/R_pi = 0.999, 0.000   <Sigma> = [0. 0. 1.]   <beta Sigma> = [0. 0. 0.]   -> mu_z/mu_B (wide) = <beta Sigma_z> = 0.000
+  u=up,  w=down, equal       semi-axes/R_pi = 1.001, 0.999   <Sigma> = [0. 0. 0.]   <beta Sigma> = [0. 0. 1.]   -> mu_z/mu_B (wide) = <beta Sigma_z> = 1.000
+  u=up,  w=down, |a|^2=0.8   semi-axes/R_pi = 0.801, 0.800   <Sigma> = [0.  0.  0.6]   <beta Sigma> = [0. 0. 1.]   -> mu_z/mu_B (wide) = <beta Sigma_z> = 1.000
+  u=up,  w=+x,   equal       semi-axes/R_pi = 0.999, 0.708   <Sigma> = [0.5 0.  0.5]   <beta Sigma> = [-0.5  0.   0.5]   -> mu_z/mu_B (wide) = <beta Sigma_z> = 0.500
+  u=up, w=+x, weights cos0.3/sin0.3: orbit normal = [-0.707 -0.     0.707] (= s_u - s_w direction), <beta Sigma>/|..| = [-0.095  0.     0.995]  -> normal || <beta Sigma> only at equal weights
+  odd position, axis x: (delta x)^2 = 0.2500 lambda_bar_C^2 = R_pi^2
+  odd position, axis y: (delta x)^2 = 0.2500 lambda_bar_C^2 = R_pi^2
+  odd position, axis z: (delta x)^2 = 0.2500 lambda_bar_C^2 = R_pi^2
+  sum over 3 axes = 3 R_pi^2 = (3/4) lambda_bar_C^2 = the Darwin-term smearing <dr^2> (isotropic, not a planar ring)
+
+==============================================================================
+C  3D positive-energy spin-up Dirac packet at rest: own grid code
+==============================================================================
+  sigma =  1.0: mu_z/mu_B grid = 0.7328, sa3 formula (1/3)<(2E+1)/E^2> = 0.7328, sa3 reported 0.7328;  J_z = 0.50000;  mu/(1/2 <r_perp>) = 0.547 (<= 1)
+  sigma =  3.0: mu_z/mu_B grid = 0.9502, sa3 formula (1/3)<(2E+1)/E^2> = 0.9502, sa3 reported 0.9502;  J_z = 0.50000;  mu/(1/2 <r_perp>) = 0.250 (<= 1)
+  sigma = 10.0: mu_z/mu_B grid = 0.9951, sa3 formula (1/3)<(2E+1)/E^2> = 0.9951, sa3 reported 0.99505;  J_z = 0.50000;  mu/(1/2 <r_perp>) = 0.079 (<= 1)
+
+==============================================================================
+D  ring of charged matter held only by its own hoop tension (sympy)
+==============================================================================
+  tau_0 = beta**2*epsilon_0,  E = 2*pi*R*epsilon_0*(beta**2 + 1),  L = 2*pi*R**2*beta*epsilon_0,  g = beta**2 + 1
+  energy flux per energy density (energy speed) = beta/(beta**2 + 1)  vs charge speed beta
+  beta -> 1:  T00 -> 2 eps0, T0x -> eps0, Txx = 0  ==  static string (eps = tau = eps0) + null dust (eps0) at c
+
+==============================================================================
+E  self-fields of a charged ring (radius R_pi, charge e, speed c, wire radius a_w)
+==============================================================================
+  a_w = classical electron radius : U_E/mc^2 = 0.0146, U_B/mc^2 = 0.0100, L_field/(hbar/2) = 0.0200
+  a_w = Planck length             : U_E/mc^2 = 0.1229, U_B/mc^2 = 0.1183, L_field/(hbar/2) = 0.2365
+  identity used: field momentum = integral(rho A) (Coulomb gauge) -> L_field = q R A_phi(R) = 2 U_B R / v
+
+==============================================================================
+F  Kerr-Newman with electron parameters (SI)
+==============================================================================
+  a = J/(Mc) = 1.930796e-13 m   (R_pi = 1.930796e-13 m)
+  mu = Q a c = 9.274010e-24 J/T = 1.000000 mu_B  -> g = 2 Mc mu/(Q J c) = 2.000000
+  GM/c^2 = 6.765e-58 m, charge length = 1.381e-36 m, a/(GM/c^2) = 2.854e+44  -> naked (a^2 + rQ^2 > rg^2)
+
+==============================================================================
+G  Hestenes-type kinematics and the light-ring identity
+==============================================================================
+  r = hbar/2mc, omega = 2mc^2/hbar: speed = 1.000000 c, L = E r/c = 0.5000 hbar, mu = e omega r^2/2 = 0.5000 mu_B  (g = 1)
+  de Broglie omega = mc^2/hbar at speed c: r = 1.000 lambda_bar_C, L = 1.000 hbar, mu = 1.000 mu_B
+  light ring, charge riding on the circulating part, g = 2.00231930: circulating fraction f = 1/g = 0.499421,
+    radius = g hbar/(2mc) = 1.001160 lambda_bar_C, phase per trip of the circulating energy = 2 pi L/hbar = 1.000 pi, of the total energy = g pi = 2.00232 pi

@@ -1,0 +1,59 @@
+====================================================================================================
+K3 independent re-verification (hbar = m = 1 unless stated)
+====================================================================================================
+V1  H = p^2/2 + x^4 in a harmonic-oscillator basis (frequency W = 2.5)
+      basis convergence (N=120 vs 160): 1.4e-12
+  [PASS] quartic E0 (sa1: 0.667986259155)                           got  0.667986259157  ref  0.667986259155  (err 1.9e-12 <= 2e-12)
+  [PASS] quartic E1 (sa1: 2.393644)                                 got  2.39364401648  ref  2.393644  (err 1.6e-08 <= 1e-06)
+V2  EBK with closed-form actions
+  [PASS] int_0^1 sqrt(1-u^4) du = Gamma(1/4)Gamma(3/2)/(4 Gamma(7/4)) got  0.874019184764  ref  0.874019184764  (err 8.9e-16 <= 1e-13)
+  [PASS] quartic EBK E0 (sa1: 0.546267325078)                       got  0.546267325078  ref  0.546267325078  (err 9.5e-14 <= 1e-11)
+  [PASS] quartic EBK rel. error n=0 (sa1: -0.18222)                 got -0.182217721413  ref -0.18222  (err 2.3e-06 <= 1e-05)
+  [PASS] quartic nu_eff(0) (sa1: 0.5814223645)                      got  0.581422364548  ref  0.5814223645  (err 4.8e-11 <= 1e-09)
+  [PASS] bouncer exact E0 (sa1: 1.855757081489)                     got  1.85575708149  ref  1.85575708149  (err 2.4e-13 <= 1e-11)
+  [PASS] bouncer EBK E0 (sa1: 1.841584276176)                       got  1.84158427618  ref  1.84158427618  (err 4.3e-13 <= 1e-11)
+  [PASS] bouncer nu_eff(0) (sa1: 0.75867462)                        got  0.75867461996  ref  0.75867462  (err 4.0e-11 <= 1e-09)
+  [PASS] half-oscillator EBK (mu=3): E = 2n+3/2 exact, n=4          got  9.5  ref  9.5  (err 0.0e+00 <= 0e+00)
+V3  |x|^16: effective offset of the ground state
+  [PASS] |x|^16 nu_eff(0) (sa1: 0.763)                              got  0.76276507634  ref  0.763  (err 2.3e-04 <= 6e-04)
+V4  spin rotations with hand-built J matrices
+      s = 0.5: unpolarised interferometer I(2pi) = 0.000
+      s = 1.0: unpolarised interferometer I(2pi) = 1.000
+      s = 1.5: unpolarised interferometer I(2pi) = 0.000
+      s = 2.0: unpolarised interferometer I(2pi) = 1.000
+      s = 2.5: unpolarised interferometer I(2pi) = 0.000
+      s = 3.0: unpolarised interferometer I(2pi) = 1.000
+  [PASS] max ||R(2pi) - (-1)^{2s} 1||, s = 1/2..3, random axes      got  3.49720252757e-15  ref  0  (err 3.5e-15 <= 1e-12)
+V5  Berry phase (Bargmann product) and the Aharonov-Anandan split
+  [PASS] great circle beta = pi/2: |gamma| (sa2: pi)                got  3.14159265359  ref  3.14159265359  (err 3.6e-15 <= 1e-12)
+  [PASS] beta = pi/3: gamma = -Omega/2 = -pi/2                      got -1.57079609578  ref -1.57079632679  (err 2.3e-07 <= 2e-06)
+  [PASS] AA split beta=pi/3: |total| = pi                           got  3.14159265359  ref  3.14159265359  (err 0.0e+00 <= 1e-12)
+  [PASS] AA split beta=pi/3: dynamical = -pi cos(beta)              got -1.57079632679  ref -1.57079632679  (err 0.0e+00 <= 1e-12)
+  [PASS] AA split beta=pi/3: geometric = -pi(1-cos beta) (mod 2pi)  got -1.57079632679  ref -1.57079632679  (err 0.0e+00 <= 1e-12)
+V6  Casimir (hbar = c = a = 1): closed-form exponential-cutoff sums, finite part = E(eps) - 1/(2 pi eps^2)
+  [PASS] 1D DD finite part (sa1: -0.130899693899575)                got -0.130899693893  ref -0.1308996939  (err 6.5e-12 <= 1e-08)
+  [PASS] 1D DN finite part (sa1: +0.065449846949787)                got  0.0654498469441  ref  0.0654498469498  (err 5.7e-12 <= 1e-08)
+  [PASS] zeta(-1,1/2)/zeta(-1) = -1/2 (DN/DD, 1D)                   got -0.5  ref -0.5  (err 0.0e+00 <= 1e-30)
+  [PASS] zeta(-3,1/2)/zeta(-3) = -7/8 (DN/DD, 3D; Boyer)            got -0.875  ref -0.875  (err 0.0e+00 <= 1e-30)
+  [PASS] 3D DD per area -pi^2/1440 (sa1: -0.0068538919452)          got -0.0068538919452  ref -0.0068538919452  (err 9.4e-16 <= 1e-13)
+V7  E(x)e Jahn-Teller, k = 3, two-component 2D sinc-DVR grid (sparse eigsh)
+      lowest levels: [-3.98288488 -3.98288488 -3.85435176 -3.85435176 -3.62312002 -3.62312002]
+  [PASS] JT k=3 ground E (sa3: -3.982884882769)                     got -3.98288488266  ref -3.98288488277  (err 1.1e-10 <= 1e-07)
+  [PASS] JT k=3 ground doublet splitting                            got  2.35367281221e-14  ref  0  (err 2.4e-14 <= 1e-08)
+  [PASS] JT k=3 second doublet (sa3: -3.8543517578)                 got -3.85435175765  ref -3.8543517578  (err 1.5e-10 <= 1e-07)
+  [PASS] JT k=3: E(1/2) - E_noGP(m=0) [E_noGP = sa3 value -3.9998049159] (sa3: 0.016920) got  0.0169200332408  ref  0.01692  (err 3.3e-08 <= 2e-06)
+V8  HO evolution over one period with a 3-point finite-difference Hamiltonian
+      <psi0|psi(T)> = -0.99999955-4.39e-04i   (FD error O(dx^2), dx = 0.009999999999999787)
+  [PASS] HO overlap after one period (sa3: -1)                      got -0.999999545531  ref -1  (err 4.5e-07 <= 2e-03)
+  [PASS] two traps w and 2w for T=2pi/w: <arm_2w|arm_w> (sa3: -1)   got -0.999980113534  ref -1  (err 2.0e-05 <= 2e-03)
+V9  particle on a ring (hbar = I = 1), twisted boundary condition e^{i pi}
+  [PASS] ring E0(gamma=pi) = 1/8 (sa3: 0.1249999599 at N=1600)      got  0.124999974298  ref  0.125  (err 2.6e-08 <= 1e-06)
+  [PASS] ring degeneracy E1-E0 at gamma=pi                          got  1.0097478409e-13  ref  0  (err 1.0e-13 <= 1e-08)
+V10 Gouy phase, 1D Gaussian beam, exact Fresnel propagation in Fourier space (k = 1, w0 = 1)
+  [PASS] phase change -Z..+Z, Z = 10 z_R: -arctan(Z/zR)             got -1.4711276743  ref -1.4711276743  (err 0.0e+00 <= 1e-09)
+  [PASS] phase change -Z..+Z, Z = 100 z_R: -arctan(Z/zR)            got -1.56079666011  ref -1.56079666011  (err 8.9e-16 <= 1e-09)
+V11 the additive constant of the rotation generator is fixed by commutators
+  [PASS] max |[a^2/2, a+^2/2] - (a+a + 1/2)| (oscillator: H/hbar w = n + 1/2) got  3.48165940522e-13  ref  0  (err 3.5e-13 <= 1e-12)
+  [PASS] max |[J+, J-] - 2 Jz| for spin 1/2 (Jz = +-1/2)            got  0  ref  0  (err 0.0e+00 <= 0e+00)
+
+SUMMARY: 0 failure(s) - every subagent number re-derived independently

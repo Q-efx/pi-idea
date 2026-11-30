@@ -1,0 +1,74 @@
+K3.sa1 / H1 part 2: steep walls V = |x|^k.  Units hbar = m = 1, H = -1/2 d2/dx2 + |x|^k
+nu_eff(n) = J(E_n)/(2 pi) - n:  1/2 = two smooth turning points, 1 = two hard walls (box [-1,1])
+
+A. sinc-DVR spectra; grid h = 0.4 min(pi/p_max, l_Airy), domain = barrier action 40 at E_max (base);
+   refined: 0.7 h and barrier action 48 (a larger X would only add round-off: ||H|| ~ X^k)
+   k=  2: n=0..40, X=12.2568, h=0.11669 (N=211) / 0.08169 (N=315); max|dE/E| = 3.5e-14, max|d nu| = 1.3e-13; quadrature J vs closed form: 5.3e-15
+   k=  4: n=0..80, X=6.1746, h=0.04046 (N=306) / 0.02832 (N=449); max|dE/E| = 1.3e-13, max|d nu| = 5.3e-13; quadrature J vs closed form: 5.6e-15
+   k=  8: n=0..100, X=3.1631, h=0.01696 (N=374) / 0.01188 (N=544); max|dE/E| = 1.0e-12, max|d nu| = 1.3e-12; quadrature J vs closed form: 4.2e-15
+   k= 16: n=0..140, X=1.9903, h=0.00745 (N=535) / 0.00521 (N=773); max|dE/E| = 1.2e-11, max|d nu| = 4.1e-12; quadrature J vs closed form: 5.6e-15
+   k= 32: n=0..200, X=1.4831, h=0.00369 (N=804) / 0.00258 (N=1156); max|dE/E| = 5.0e-11, max|d nu| = 1.7e-11; quadrature J vs closed form: 5.6e-15
+   k= 64: n=0..280, X=1.2454, h=0.00204 (N=1222) / 0.00143 (N=1752); max|dE/E| = 4.1e-10, max|d nu| = 1.4e-10; quadrature J vs closed form: 6.6e-15
+   (k=2 check: E_n must be sqrt(2)(n+1/2):  max rel err = 8.7e-15)
+
+B. nu_eff(n) for |x|^k   (box limit k -> inf: 1 exactly; HO k=2: 1/2 exactly)
+    n        k=2        k=4        k=8       k=16       k=32       k=64
+    0    0.500000   0.581422   0.673035   0.762765   0.839368   0.897355
+    1    0.500000   0.514296   0.570508   0.657675   0.752073   0.833862
+    2    0.500000   0.510541   0.537112   0.601307   0.693093   0.785502
+    3    0.500000   0.507507   0.525535   0.570205   0.651423   0.746859
+    5    0.500000   0.504806   0.516298   0.541820   0.599422   0.689063
+   10    0.500000   0.502524   0.508539   0.521279   0.548743   0.608524
+   20    0.500000   0.501294   0.504374   0.510856   0.524138   0.552520
+   50           -   0.500525   0.501775   0.504402   0.509736   0.520520
+  100           -          -   0.500892   0.502212   0.504888   0.510270
+  200           -          -          -          -   0.502450   0.505143
+  280           -          -          -          -          -   0.503675
+
+C. crossover: nu_eff(0), where nu_eff falls back to 0.6, and the 1/n tail
+   predictions (scratchpad 13:16, before running): nu_eff(0) = 0.57, 0.65, 0.74, 0.83, 0.89 for k = 4..64; n_0.6 ~ 0.5, 2, 5, 11 for k = 8..64;
+   tail nu - 1/2 = c(k)/(n+1/2) with c(k) = (k-1)cot(pi/k)/(6 pi (k+2))
+   k     nu(0)   model   n_0.6   model    tail n     c_fit    c_pred     ratio  free exp
+   2   0.50000   0.555     nan     nan     20-40  0.000000  0.000000       nan       nan
+   4   0.58142   0.611     nan    0.16     40-80  0.026526  0.026526  1.000000    0.9999
+   8   0.67304   0.690    0.71    0.87    50-100  0.089655  0.089655  1.000000    1.0000
+  16   0.76277   0.773    2.04    2.31    70-140  0.222257  0.222257  1.000000    1.0001
+  32   0.83937   0.845    4.97    5.23   100-200  0.491115  0.491115  1.000000    1.0003
+  64   0.89735   0.900   10.88   11.12   140-280  1.030804  1.030805  0.999999    1.0007
+   (n_0.6 = nan: nu_eff is already below 0.6 at n = 0)
+
+   collapse onto the single-wall model: max |nu_eff(n) - gamma(q_n)/pi| over all n, and over n >= 5
+     k=  2: all n 0.0554   n>=5 0.0048   n>=20 0.00129
+     k=  4: all n 0.0300   n>=5 0.0059   n>=20 0.00159
+     k=  8: all n 0.0174   n>=5 0.0066   n>=20 0.00176
+     k= 16: all n 0.0103   n>=5 0.0068   n>=20 0.00186
+     k= 32: all n 0.0054   n>=5 0.0043   n>=20 0.00192
+     k= 64: all n 0.0027   n>=5 0.0023   n>=20 0.00180
+
+D. nu_eff(0) for very steep walls (even ground state by shooting, DOP853 rtol 1e-12; DVR check for k<=64)
+     k             E0   nu_eff(0)  model g(q0)/pi  asympt 1-(2/k)(ln(k/pi)+0.4228)  DVR nu(0)  |E0 shoot/DVR-1|
+     8   0.7040487741    0.673035        0.690397                         0.660626   0.673035           6.3e-14
+    16   0.7953951030    0.762765        0.773028                         0.743670   0.762765           3.7e-13
+    32   0.9080243440    0.839368        0.844818                         0.828513   0.839368           4.5e-11
+    64   1.0121135672    0.897355        0.899880                         0.892596   0.897355           3.8e-10
+   128   1.0927155993    0.937296        0.938339                         0.935467        nan               nan
+   256   1.1482595187    0.962966        0.963360                         0.962319        nan               nan
+   512   1.1836815448    0.978669        0.978808                         0.978452        nan               nan
+  1024   1.2051316878    0.987942        0.987989                         0.987872        nan               nan
+  2048   1.2176728463    0.993281        0.993296                         0.993259        nan               nan
+   box limit: E0 = pi^2/8 = 1.2337005501, nu = 1
+
+E. reflection phase off one exponential wall, gamma(q), q = p*l  (pi = hard wall, pi/2 = smooth)
+      q  gamma/pi analytic   gamma/pi ODE      diff  1/2 + 1/(12 pi q)
+   0.03       0.8763314587   0.8763314587   2.7e-15           1.384194
+   0.10       0.7392498615   0.7392498615   8.8e-15           0.765258
+   0.30       0.5965412237   0.5965412237   2.3e-14           0.588419
+   1.00       0.5267674475   0.5267674475   1.7e-13           0.526526
+   3.00       0.5088501947   0.5088501947   4.9e-13           0.508842
+  10.00       0.5026528036   0.5026528036   1.7e-12           0.502653
+   gamma = 3pi/4 (half way) at q = 0.0924;  gamma/pi = 0.6 at q = 0.2901
+   i.e. a wall acts 'half hard' when its thickness l is ~1/11 of the reduced wavelength 1/p
+   context (abstracts/bibliographic records checked by web search, full texts not read): energy-dependent
+   turning-point 'phase loss' replacing pi/2: H. Friedrich & J. Trost, PRL 76, 4869 (1996); exact reflection
+   phase at an evanescent-wave mirror: C. Henkel et al., Laser Phys. 4, 1042 (1994), arXiv:quant-ph/0301080.
+

@@ -1,0 +1,90 @@
+=== (b) PEC cube: polarisation rule ===
+  (n1>0, n2>0, n3>0) = (1, 1, 1): 2 polarisation(s)
+  (n1>0, n2>0, n3>0) = (0, 1, 1): 1 polarisation(s)
+  (n1>0, n2>0, n3>0) = (1, 0, 1): 1 polarisation(s)
+  (n1>0, n2>0, n3>0) = (1, 1, 0): 1 polarisation(s)
+  (n1>0, n2>0, n3>0) = (0, 0, 1): 0 polarisation(s)
+  (n1>0, n2>0, n3>0) = (0, 1, 0): 0 polarisation(s)
+  (n1>0, n2>0, n3>0) = (1, 0, 0): 0 polarisation(s)
+  (n1>0, n2>0, n3>0) = (0, 0, 0): 0 polarisation(s)
+  Yee lattice N=8: {'N': 8, 'nE': 1176, 'n_nonzero': 833, 'n_pred': 833, 'n_zero': 343, 'n_zero_expected': 343, 'match': np.True_, 'max_rel_dev': 6.490360112823557e-14, 'n_wrong_rule': 980}
+
+=== shell counts ===
+  N_max = 4000000, checks: {'fft_round_err': 3.637978807091713e-12, 'identity_ok': True, 'brute_small_ok': True}
+  first EM weights W(N), N=0..12: [0, 0, 3, 2, 0, 6, 6, 0, 3, 6, 6, 6, 2]
+
+=== method (ii): analytic continuation (Epstein zeta) ===
+  Z3(4) Ewald/theta      = 16.5323159597616696438927
+  Z3(4) Chowla-Selberg   = 16.5323159597616696438927
+  E_EM(cube)  = (hbar c/L)[pi/16 - Z3(4)/(16 pi^2)] = 0.091657427012351842606 hbar c/L
+     general-box routine E_em_box(1,1,1)           = 0.091657427012351842606
+  E_Dir(cube) (scalar)  = -0.015732182509969577326 hbar c/L   (closed form -0.015732182509969577326)
+
+=== method (i): brute-force cutoff mode sums ===
+
+  [EM  exp  ] free fit, 60 points, eps in [0.0263, 0.488]  (lam/L = eps/pi)
+     eps^-4  :         29.6088132   expected 29.6088132
+     eps^-3  :    7.471846296e-12   expected 0
+     eps^-2  :       -2.356194491   expected -2.35619449
+     eps^-1  :     2.626125633e-8   expected 0
+     log eps :     3.695883737e-7   expected 0
+     eps^0   :       0.0916583047   zeta value 0.09165742701
+     eps^1   :    -3.042207396e-6   expected 0
+     eps^2   :    -0.001723910583
+     eps^3   :    -1.259203481e-5   expected 0
+     eps^4   :    -2.278692066e-5
+  [EM  exp  ] constrained fits (36 variants of window/terms): E_fin = 0.0916574285 +- 3.6e-07   (zeta: 0.0916574270, diff +1.5e-09)
+
+  [EM  gauss] free fit, 63 points, eps in [0.0037, 0.464]  (lam/L = eps/pi)
+     eps^-4  :          2.4674011   expected 2.4674011
+     eps^-3  :   -1.080836928e-12   expected 0
+     eps^-2  :       -1.178097245   expected -1.178097245
+     eps^-1  :    -6.856371342e-8   expected 0
+     log eps :    -3.093895198e-6   expected 0
+     eps^0   :      0.09164683565   zeta value 0.09165742701
+     eps^1   :     6.434740029e-5   expected 0
+     eps^2   :     0.003154024201
+     eps^3   :    0.0008891411411   expected 0
+     eps^4   :    -0.001505482406
+  [EM  gauss] constrained fits (36 variants of window/terms): E_fin = 0.0916574363 +- 8.8e-06   (zeta: 0.0916574270, diff +9.3e-09)
+
+  [Dir exp  ] free fit, 60 points, eps in [0.0263, 0.488]  (lam/L = eps/pi)
+     eps^-4  :         14.8044066   expected 14.8044066
+     eps^-3  :       -7.402203301   expected -7.402203301
+     eps^-2  :        1.178097245   expected 1.178097245
+     eps^-1  :     3.077906405e-9   expected 0
+     log eps :     4.229561633e-8   expected 0
+     eps^0   :     -0.01573208301   zeta value -0.01573218251
+     eps^1   :    -3.409808487e-7   expected 0
+     eps^2   :    0.0002953631557
+     eps^3   :    -1.366545882e-6   expected 0
+     eps^4   :    -8.296628401e-6
+  [Dir exp  ] constrained fits (36 variants of window/terms): E_fin = -0.0157321824 +- 1.1e-07   (zeta: -0.0157321825, diff +1.6e-10)
+
+  [Dir gauss] free fit, 63 points, eps in [0.0037, 0.464]  (lam/L = eps/pi)
+     eps^-4  :         1.23370055   expected 1.23370055
+     eps^-3  :       -1.640007968   expected -1.640007968
+     eps^-2  :       0.5890486226   expected 0.5890486225
+     eps^-1  :    -7.114466798e-9   expected 0
+     log eps :    -3.217548317e-7   expected 0
+     eps^0   :     -0.01573328458   zeta value -0.01573218251
+     eps^1   :     6.702225948e-6   expected 0
+     eps^2   :   -0.0006212717868
+     eps^3   :     9.276124817e-5   expected 0
+     eps^4   :   -0.0002285548117
+  [Dir gauss] constrained fits (36 variants of window/terms): E_fin = -0.0157321815 +- 1.4e-06   (zeta: -0.0157321825, diff +1.0e-09)
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa2_cube_finite_part.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa2_cube_convergence.png
+
+=== is -dE_fin/dL a force? ===
+  exp cutoff, EM: E(lam) = 3 L^3/(pi^2 lam^4) - 3 L/(4 pi lam^2) + E_fin/L + O(lam^2)   [hbar c]
+  the edge term -3L/(4 pi lam^2) (= -(1/16 pi lam^2) x total edge length 12 L) depends on L;
+  its L-derivative +3/(4 pi lam^2) exceeds -dE_fin/dL = 0.0917/L^2 unless lam > 1.61 L
+  illustration (SPECULATIVE, exp cutoff stands in for a real metal): lam = c/omega_p ~ 2.19e-08 m
+    edge term at L = 1 m: 1.58e-11 J  vs finite part 2.90e-27 J
+
+=== (d) SI values, L = 1 m ===
+  EM cube E_fin: +0.091657 hbar c/L = +2.8978e-27 J
+  scalar Dirichlet cube E_fin: -0.015732 hbar c/L = -4.9738e-28 J
+  plates d = 1 m, A = 1 m^2: E = -4.3338e-28 J, force = -1.3001e-27 N
+  ratio E_cube / E_plates(d=L, A=L^2) = -6.687

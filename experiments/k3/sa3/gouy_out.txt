@@ -1,0 +1,95 @@
+==============================================================================
+A1  free-space Gouy phase, 1 transverse dimension (line focus)
+    reference: plane wave e^{ikz} of the same k; reported: arg u(z) - arg u(0)
+==============================================================================
+  Gaussian 1D: max|num - (-1/2 arctan(z/zR))| over z in [-200,200] zR = 1.48e-14 rad
+     total phase change  z=-200zR -> +200zR : -0.498408 pi (formula -0.498408 pi; Z->inf limit -0.5 pi)
+  Hermite-Gauss HG_m (1D): phase of <f_m(z)|u(z)>, f_m = H_m(sqrt2 x/w) e^{-x^2/w^2 + ikx^2/2R}
+    (f_m = same mode WITHOUT any Gouy factor; R(z) = z + zR^2/z, w = w0 sqrt(1+z^2/zR^2))
+    m=0: max err vs -(m+1/2)arctan = 8.77e-15 rad;  total(+-200zR) = -0.498408 pi;  /(m+1/2) = -0.996817 pi  (formula -0.996817)
+    m=1: max err vs -(m+1/2)arctan = 2.04e-14 rad;  total(+-200zR) = -1.495225 pi;  /(m+1/2) = -0.996817 pi  (formula -0.996817)
+    m=2: max err vs -(m+1/2)arctan = 3.15e-14 rad;  total(+-200zR) = -2.492042 pi;  /(m+1/2) = -0.996817 pi  (formula -0.996817)
+    m=3: max err vs -(m+1/2)arctan = 4.53e-14 rad;  total(+-200zR) = -3.488859 pi;  /(m+1/2) = -0.996817 pi  (formula -0.996817)
+    m=4: max err vs -(m+1/2)arctan = 5.68e-14 rad;  total(+-200zR) = -4.485676 pi;  /(m+1/2) = -0.996817 pi  (formula -0.996817)
+    => offset 1/2 per transverse dimension: HG_m picks up -(m+1/2)pi through a line focus.
+       Relative phase between HG_m and HG_0 is -m pi: (-1)^m = parity x -> -x (image inversion).
+  two-hump profile e^-(x-1.5)^2 + e^-(x+1.5)^2 (1D, flat phase at focus):
+    min of |u(0,z)|*sqrt(1+z^2)/|u(0,0)| = 1.000 (no on-axis zero -> phase well defined)
+    total(+-   25 zR) = -0.430070 pi
+    total(+-   50 zR) = -0.464998 pi
+    total(+-  100 zR) = -0.482494 pi
+    total(+-  200 zR) = -0.491247 pi
+  Fresnel-quadrature cross-check (two-hump), phase relative to the same at z = -Z:
+    Z=100: Fresnel -0.482494 pi   vs FFT march -0.482494 pi
+    Z=    1000: total = -0.4982493 pi  (expected -0.5 pi, deviation ~ 1/Z)
+    Z=   10000: total = -0.4998249 pi  (expected -0.5 pi, deviation ~ 1/Z)
+    Z=  100000: total = -0.4999825 pi  (expected -0.5 pi, deviation ~ 1/Z)
+==============================================================================
+A1c Gouy rate vs transverse momentum spread (cf. Feng & Winful 2001: Gouy shift from the spread
+    of transverse momenta caused by confinement; their exact definition not read -> 'to verify')
+    here: <kx^2>_env = <kx^2> of v = u e^{-ikx^2/2R(z)} (wavefront curvature removed; spectral)
+==============================================================================
+  HG_0:   z/zR   Gouy rate (m+1/2)/(zR(1+z^2/zR^2))   <kx^2>_env/(2k)   ratio   <kx^2>_full/(2k)
+          -10.0   0.004950                          0.002475          2.0000   0.250000
+           -2.0   0.100000                          0.050000          2.0000   0.250000
+            0.0   0.500000                          0.250000          2.0000   0.250000
+            1.0   0.250000                          0.125000          2.0000   0.250000
+            5.0   0.019231                          0.009615          2.0000   0.250000
+  HG_2:   z/zR   Gouy rate (m+1/2)/(zR(1+z^2/zR^2))   <kx^2>_env/(2k)   ratio   <kx^2>_full/(2k)
+          -10.0   0.024752                          0.012376          2.0000   1.250000
+           -2.0   0.500000                          0.250000          2.0000   1.250000
+            0.0   2.500000                          1.250000          2.0000   1.250000
+            1.0   1.250000                          0.625000          2.0000   1.250000
+            5.0   0.096154                          0.048077          2.0000   1.250000
+  -> Gouy rate = 2 x <kx^2>_env/(2k) = <kx^2>_env/k at every z (virial-like factor 2: in the
+     lens-transformed frame the beam is an oscillator eigenstate, E = <T> + <V> = 2<T>);
+     the full-field <kx^2> (with curvature) is conserved and does not track the Gouy rate.
+==============================================================================
+A1  free-space Gouy phase, 2 transverse dimensions (point focus)
+==============================================================================
+  Gaussian 2D: max|num - (-arctan(z/zR))| = 6.22e-15 rad; total(+-12zR) = -0.947071 pi (formula -0.947071; limit -1)
+  HG_(1,2) 2D: max err vs -(m+n+1)arctan = 3.55e-15 rad; total = -3.788283 pi = (m+n+1) x -0.947071 pi
+  super-Gaussian exp(-(r/1.5)^4), 2D: min |u(0,z)|(1+z^2)/|u(0,0)| = 1.000
+    FFT march total(+-   3 zR) = -0.734070 pi
+    FFT march total(+-   6 zR) = -0.865741 pi
+    FFT march total(+-  12 zR) = -0.932709 pi
+    radial Fresnel total(+-      12 zR) = -0.9327087 pi (limit -1: d/2 = 1)
+    radial Fresnel total(+-    1000 zR) = -0.9991919 pi (limit -1: d/2 = 1)
+    radial Fresnel total(+-  100000 zR) = -0.9999919 pi (limit -1: d/2 = 1)
+  => through a point focus every beam profile gains -pi relative to the plane wave (Gouy 1890).
+==============================================================================
+A2  graded-index medium n^2 = n0^2 (1 - g^2 x^2): periodic refocusing
+    i du/dz = -(1/2k) u'' + (k g^2/2) x^2 u  ==  HO with t<->z, hbar/m<->1/k, w<->g
+    mode waist w_g = sqrt(2/(k g)), ray period Z_p = 2 pi/g; reference: e^{ikz}, k = k0 n0 (on axis)
+==============================================================================
+  grid N=1024, x in [-20.0,20.0), Strang split-step, 4000 steps per period (also 2000 for error)
+    HG_0: unwrapped phase over one period = -1.00000010 pi (predicted -(m+1/2)*2 = -1 pi); |<u0|u(Zp)>| = 1.0000000000; step-halving change 9.7e-07
+    HG_1: unwrapped phase over one period = -3.00000031 pi (predicted -(m+1/2)*2 = -3 pi); |<u0|u(Zp)>| = 1.0000000000; step-halving change 2.9e-06
+    HG_2: unwrapped phase over one period = -5.00000051 pi (predicted -(m+1/2)*2 = -5 pi); |<u0|u(Zp)>| = 1.0000000000; step-halving change 4.8e-06
+    HG_3: unwrapped phase over one period = -7.00000072 pi (predicted -(m+1/2)*2 = -7 pi); |<u0|u(Zp)>| = 1.0000000000; step-halving change 6.8e-06
+    HG_4: unwrapped phase over one period = -9.00000093 pi (predicted -(m+1/2)*2 = -9 pi); |<u0|u(Zp)>| = 1.0000000000; step-halving change 8.7e-06
+  mismatched beam w_in = 3 w_g (s = (w_g/w_in)^2 = 0.1111): on-axis phase vs e^(ikz)
+    max |num - (-1/2) arg(cos gz + i s sin gz)| = 2.18e-06 rad
+    z = 0.125 Z_p : phase = -0.0176 pi
+    z = 0.250 Z_p : phase = -0.2500 pi
+    z = 0.375 Z_p : phase = -0.4824 pi
+    z = 0.500 Z_p : phase = -0.5000 pi
+    z = 0.625 Z_p : phase = -0.5176 pi
+    z = 0.750 Z_p : phase = -0.7500 pi
+    z = 0.875 Z_p : phase = -0.9824 pi
+    z = 1.000 Z_p : phase = -1.0000 pi
+    -> two foci per period (z = Z_p/4, 3Z_p/4), each a step of about -pi/2: total -pi per period (1D)
+  arbitrary input beams (normalised), relative to e^(ikz):
+    random HG_0..8 superposition:
+      ||u(Zp) + u(0)|| = 2.15e-06   ||u(Zp) - u(0)|| = 2.000   <u(0)|u(Zp)> = -1.00000000+0.00000143j
+      ||u(Zp/2) - e^(-i pi/2) u(-x,0)|| = 1.07e-06  (image inversion)
+    displaced+tilted+squeezed Gaussian:
+      ||u(Zp) + u(0)|| = 3.80e-06   ||u(Zp) - u(0)|| = 2.000   <u(0)|u(Zp)> = -1.00000000+0.00000354j
+      ||u(Zp/2) - e^(-i pi/2) u(-x,0)|| = 1.90e-06  (image inversion)
+    non-Gaussian super-Gaussian x ripple x chirp:
+      ||u(Zp) + u(0)|| = 1.65e-06   ||u(Zp) - u(0)|| = 2.000   <u(0)|u(Zp)> = -1.00000000+0.00000117j
+      ||u(Zp/2) - e^(-i pi/2) u(-x,0)|| = 8.27e-07  (image inversion)
+  2D GRIN, non-separable arbitrary beam (128^2 grid, 1000 steps):
+    ||u(Zp) - u(0)|| = 3.47e-05   ||u(Zp) + u(0)|| = 2.000   <u0|u(Zp)> = 1.000000-0.000030j
+    ||u(Zp/2) - e^(-i pi) u(-x,-y,0)|| = 1.73e-05
+    -> per transverse dimension -pi per period; in 2D the two -1's cancel: U(Z_p) = +1.

@@ -1,0 +1,100 @@
+K3.sa1 / H1  EBK (Maslov) offsets vs exact eigenvalues.  Units: hbar = m = 1, H = -1/2 d2/dx2 + V
+nu_eff(n) = J(E_exact)/(2 pi) - n  should equal mu/4  (1/2: two smooth turning points, 3/4: wall + smooth, 1: two walls)
+
+1. Exact eigenvalues: DVR, convergence (base vs refined grid) and validation vs analytic spectra
+potential                          grid  n used   max|dE/E| base-refined  max|dE/E| vs analytic
+HO              sinc-DVR [-12,12] h=0.1      16                  1.4e-13                1.4e-13
+quartic      sinc-DVR [-6.5,6.5] h=0.03      81                  3.2e-13                    nan
+Morse         sinc-DVR [-2.5,60] h=0.04      10                  4.4e-13                4.6e-13
+halfHO           sine-DVR [0,12] h=0.08      16                  3.3e-13                1.8e-13
+bouncer          sine-DVR [0,30] h=0.05      16                  4.3e-08                1.3e-08
+box              sine-DVR [-1,1] h=0.01      16                  3.8e-12                7.1e-12
+  -> HO/Morse/half-HO/box/bouncer: the DVR reproduces the analytic spectra, so the method is validated;
+     the quartic is trusted to the base-vs-refined difference (see digits below).
+     HO      : E used = analytic   ; DVR agrees to 1.4e-13 rel. -> ~12 digits
+     quartic : E used = DVR refined; DVR agrees to 3.2e-13 rel. -> ~12 digits
+     Morse   : E used = analytic   ; DVR agrees to 4.6e-13 rel. -> ~12 digits
+     halfHO  : E used = analytic   ; DVR agrees to 1.8e-13 rel. -> ~12 digits
+     bouncer : E used = analytic   ; DVR agrees to 1.3e-08 rel. -> ~7 digits
+     box     : E used = analytic   ; DVR agrees to 7.1e-12 rel. -> ~11 digits
+
+   bouncer exact E_n = |a_(n+1)|/2^(1/3) from mpmath.airyaizero; scipy.special.ai_zeros agrees to max rel 1.0e-12 (n=0..200)
+   note: the sine-DVR converges only algebraically for the bouncer (V=|x| kink in the odd extension at the wall),
+   hence its 1e-8 agreement; the Airy zeros are used as the exact values.
+
+2. Action J(E) by quadrature vs closed form (sanity check of the quadrature)
+   HO      : max |J_quad/J_closed - 1| over n<=15 = 5.8e-15
+   quartic : max |J_quad/J_closed - 1| over n<=15 = 5.3e-15
+   Morse   : max |J_quad/J_closed - 1| over n<=15 = 5.3e-15
+   halfHO  : max |J_quad/J_closed - 1| over n<=15 = 5.8e-15
+   bouncer : max |J_quad/J_closed - 1| over n<=15 = 3.8e-15
+   box     : max |J_quad/J_closed - 1| over n<=15 = 2.2e-16
+
+3. EBK energies E_EBK (solve J = 2 pi (n + mu/4)) vs exact; relative error (E_EBK - E)/E
+  n                     HO                quartic                  Morse                 halfHO                bouncer                    box
+          E_exact   relerr       E_exact   relerr       E_exact   relerr       E_exact   relerr       E_exact   relerr       E_exact   relerr
+  0     0.500000  +3.77e-15    0.667986  -1.82e-01    4.875000  -1.64e-15    1.500000  +3.85e-15    1.855757  -7.64e-03    1.233701  +0.00e+00
+  1     1.500000  +3.85e-15    2.393644  -1.26e-02   13.875000  +3.07e-15    3.500000  +3.68e-15    3.244608  -1.50e-03    4.934802  +9.00e-16
+  2     2.500000  +3.20e-15    4.696795  -5.59e-03   21.875000  +1.95e-15    5.500000  +3.55e-15    4.381671  -6.15e-04   11.103305  +3.20e-16
+  3     3.500000  -2.79e-15    7.335730  -2.85e-03   28.875000  +2.71e-15    7.500000  +2.01e-15    5.386614  -3.32e-04   19.739209  +3.60e-16
+  4     4.500000  +3.75e-15   10.244308  -1.73e-03   34.875000  +2.85e-15    9.500000  +1.50e-15    6.305263  -2.07e-04   30.842514  +0.00e+00
+  5     5.500000  +4.84e-16   13.379337  -1.16e-03   39.875000  +1.25e-15   11.500000  +3.55e-15    7.161283  -1.42e-04   44.413220  +0.00e+00
+  6     6.500000  +1.64e-15   16.711890  -8.34e-04   43.875000  +1.62e-15   13.500000  +3.68e-15    7.968892  -1.03e-04   60.451327  +3.53e-16
+  7     7.500000  +3.32e-15   20.220849  -6.27e-04   46.875000  +6.06e-16   15.500000  +4.24e-15    8.737472  -7.80e-05   78.956835  +0.00e+00
+  8     8.500000  +3.55e-15   23.889994  -4.89e-04   48.875000  +8.72e-16   17.500000  +3.45e-15    9.473622  -6.12e-05   99.929745  -1.42e-16
+  9     9.500000  +3.37e-15   27.706393  -3.91e-04   49.875000  +0.00e+00   19.500000  +3.46e-15   10.182207  -4.93e-05  123.370055  +3.46e-16
+ 10    10.500000  +2.37e-15   31.659456  -3.20e-04                      -   21.500000  +3.47e-15   10.866942  -4.06e-05  149.277767  +0.00e+00
+ 11    11.500000  +3.09e-16   35.740315  -2.67e-04                      -   23.500000  +3.48e-15   11.530746  -3.40e-05  177.652879  +0.00e+00
+ 12    12.500000  +8.53e-16   39.941417  -2.26e-04                      -   25.500000  +0.00e+00   12.175965  -2.88e-05  208.495393  +4.09e-16
+ 13    13.500000  +7.89e-16   44.256235  -1.94e-04                      -   27.500000  +3.75e-15   12.804521  -2.48e-05  241.805308  +3.53e-16
+ 14    14.500000  +3.06e-15   48.679066  -1.68e-04                      -   29.500000  +3.49e-15   13.418011  -2.16e-05  277.582624  -2.05e-16
+ 15    15.500000  +4.24e-15   53.204870  -1.47e-04                      -   31.500000  -2.14e-15   14.017783  -1.89e-05  315.827341  +3.60e-16
+
+4. Effective offset nu_eff(n) = J(E_exact)/(2 pi) - n   [mu/4 = 0.5, 0.5, 0.5, 0.75, 0.75, 1]
+  n             HO        quartic          Morse         halfHO        bouncer            box
+  0    0.5000000000   0.5814223645   0.5000000000   0.7500000000   0.7586746200   1.0000000000
+  1    0.5000000000   0.5142959407   0.5000000000   0.7500000000   0.7539497328   1.0000000000
+  2    0.5000000000   0.5105409921   0.5000000000   0.7500000000   0.7525394336   1.0000000000
+  3    0.5000000000   0.5075073503   0.5000000000   0.7500000000   0.7518686255   1.0000000000
+  4    0.5000000000   0.5058639163   0.5000000000   0.7500000000   0.7514774895   1.0000000000
+  5    0.5000000000   0.5048060244   0.5000000000   0.7500000000   0.7512215266   1.0000000000
+  6    0.5000000000   0.5040707303   0.5000000000   0.7500000000   0.7510410610   1.0000000000
+  7    0.5000000000   0.5035301750   0.5000000000   0.7500000000   0.7509070105   1.0000000000
+  8    0.5000000000   0.5031161579   0.5000000000   0.7500000000   0.7508035205   1.0000000000
+  9    0.5000000000   0.5027889531   0.5000000000   0.7500000000   0.7507212154   1.0000000000
+ 10    0.5000000000   0.5025238722              -   0.7500000000   0.7506541971   1.0000000000
+ 11    0.5000000000   0.5023047704              -   0.7500000000   0.7505985702   1.0000000000
+ 12    0.5000000000   0.5021206471              -   0.7500000000   0.7505516588   1.0000000000
+ 13    0.5000000000   0.5019637500              -   0.7500000000   0.7505115641   1.0000000000
+ 14    0.5000000000   0.5018284589              -   0.7500000000   0.7504769012   1.0000000000
+ 15    0.5000000000   0.5017106001              -   0.7500000000   0.7504466365   1.0000000000
+
+   precision of nu_eff: delta nu = delta E / (level spacing); with the DVR/analytic accuracy above this is
+     HO      : |delta nu| <~ 2e-14
+     quartic : |delta nu| <~ 1e-11
+     Morse   : |delta nu| <~ 5e-14
+     halfHO  : |delta nu| <~ 2e-14
+     bouncer : |delta nu| <~ 2e-14
+     box     : |delta nu| <~ 9e-14
+
+   exactness check: max_n |nu_eff - mu/4| over the computed n
+     HO       (mu/4 = 0.50): max |dev| = 9.1e-14  (n = 0..15)
+     quartic  (mu/4 = 0.50): max |dev| = 8.1e-02  (n = 0..80)
+     Morse    (mu/4 = 0.50): max |dev| = 2.8e-14  (n = 0..9)
+     halfHO   (mu/4 = 0.75): max |dev| = 6.0e-14  (n = 0..15)
+     bouncer  (mu/4 = 0.75): max |dev| = 8.7e-03  (n = 0..200)
+     box      (mu/4 = 1.00): max |dev| = 3.6e-15  (n = 0..15)
+
+5. How fast nu_eff -> mu/4 for the non-exact cases (quartic, bouncer)
+   prediction (scratchpad, before running): quartic  nu-1/2 ~ (1/12pi)/(n+1/2) = 0.02653/(n+1/2);  bouncer nu-3/4 ~ 5/(72 pi^2)/(n+3/4) = 0.007036/(n+3/4)
+   quartic : free power-law fit n=10..80:  nu - mu/4 = 0.02649 (n+mu/4)^-0.9997
+             fixed-exponent fit c/(n+mu/4) + d/(n+mu/4)^3: c = 0.026526 (predicted 0.026526, ratio 1.0000), d = -2.77e-03
+   bouncer : free power-law fit n=10..200:  nu - mu/4 = 0.00703 (n+mu/4)^-0.9999
+             fixed-exponent fit c/(n+mu/4) + d/(n+mu/4)^3: c = 0.007036 (predicted 0.007036, ratio 1.0000), d = -4.13e-04
+
+   EBK error highlights:
+     quartic : rel. error n=0: -1.8222e-01, n=1: -1.2568e-02, n=2: -5.5943e-03, n=5: -1.16e-03, n=15: -1.47e-04
+     bouncer : rel. error n=0: -7.6372e-03, n=1: -1.5018e-03, n=2: -6.1515e-04, n=5: -1.42e-04, n=15: -1.89e-05
+     quartic E_0 exact = 0.667986259155, EBK = 0.546267325078;  scaled to H = p^2 + x^4 (x 2^(2/3)): 1.060362090484
+     bouncer E_0 exact = |a_1|/2^(1/3) = 1.855757081489, EBK = 1.841584276176
+

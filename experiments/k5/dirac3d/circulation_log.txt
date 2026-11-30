@@ -1,0 +1,7 @@
+3D z=0 plane: max |j_radial| / max |j_phi| = 9.543597477001673e-11 3.491958597643999e-10
+  figure -> /home/rene/GIT/idea-pi/figures/k5/dirac_circulation.png
+sigma=  0.2: Omega_q*s^2=0.11689  Omega_E*s^2=0.07317  ratio(r=sigma)=1.59751  v_q(r=sigma)/c=0.5845  max v_q/c=1.0000 at r=26.113  max v_E/c=64.7109
+sigma=  0.5: Omega_q*s^2=0.23542  Omega_E*s^2=0.14251  ratio(r=sigma)=1.65201  v_q(r=sigma)/c=0.4708  max v_q/c=1.0000 at r=1.535  max v_E/c=131.5489
+sigma=  1.0: Omega_q*s^2=0.34603  Omega_E*s^2=0.19727  ratio(r=sigma)=1.75410  v_q(r=sigma)/c=0.3460  max v_q/c=1.0000 at r=4.060  max v_E/c=2.9334
+sigma=  3.0: Omega_q*s^2=0.46543  Omega_E*s^2=0.24067  ratio(r=sigma)=1.93385  v_q(r=sigma)/c=0.1551  max v_q/c=1.0000 at r=24.091  max v_E/c=8.3394
+sigma= 10.0: Omega_q*s^2=0.49632  Omega_E*s^2=0.24907  ratio(r=sigma)=1.99268  v_q(r=sigma)/c=0.0496  max v_q/c=0.4955 at r=100.000  max v_E/c=0.2489

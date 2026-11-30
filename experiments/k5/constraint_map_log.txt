@@ -1,0 +1,8 @@
+==============================================================================
+H4  constraint map
+==============================================================================
+  light ring + binder, charge on the light: f = 0.499421, r = 1.001160 lambda_bar_C, binder energy = 0.500579 E (string minimum 0.499421 E, excess 0.116% of E)
+  phase per trip: circulating energy = 1.0000 pi, total energy = 2.00232 pi
+  moment bound: mu_e needs <r_perp> >= 1.00116 lambda_bar_C = 2.00232 R_pi; the pi ring (0.5 lambda_bar_C) reaches at most 0.5 mu_B
+  Dirac packets (sa3 scan, 36 widths): max mu/((ec/2)<r_perp>) = 0.721 at sigma = 0.259; mu -> mu_B only for sigma >> 1
+  figure -> /home/rene/GIT/idea-pi/figures/k5/constraint_map.png

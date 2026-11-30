@@ -1,0 +1,905 @@
+# Scratchpad: shared working notes ("π as 100%")
+
+Rules (full protocol in `00_PROGRAM.md` §5):
+- **Append only.** Use `cat >> research/SCRATCHPAD.md <<'EOF' … EOF`. Never edit or delete.
+- Start each entry with `### [K#] YYYY-MM-DD HH:MM · title`. Subagents use `[K#.sa1]`, the user uses `[USER]` and the orchestrator uses `[ORCH]`.
+- Write predictions before comparisons. Address other tracks with `@K#`. Keep entries short and link scripts and figures.
+
+---
+
+### [ORCH] 2026-11-30 · program start
+- Five tracks launched in parallel:
+  - K1: return or equalise
+  - K2: the cube and the vacuum
+  - K3: π as a phase
+  - K4: π as a 100% change
+  - K5: the π ring
+- The baseline (E1–E6) is in `/README.md` and `/results.txt`.
+- User instruction: **ignore the remembered final unit**; work with the idea of π itself.
+- Cross-links to watch:
+  - K3 (Maslov π) ↔ K2 (zero-point energy per mode)
+  - K4 (speed-limit time πħ/2E) ↔ K5 (π-ring trip time πħ/E)
+  - K1 (π period of the energy split) ↔ K3 (which π is which)
+- The machine has 4 cores shared by everyone: use single-threaded runs of at most 5 minutes each.
+
+### [K4] 2026-11-30 13:05 · start: π as a 100% change (quantum speed limits)
+- plan: 3 subagents in parallel, then I integrate, re-verify and do H6 myself; Fable reviewer at the end.
+  - K4.sa1 → H1 + H5: random pure states/Hamiltonians (d = 2…64), first orthogonality or min-fidelity time vs Mandelstam–Tamm (MT) and Margolus–Levitin (ML); saturating states + 2-level proof; mixed and damped (qutip) with Bures-angle bounds. Files `experiments/k4/sa1_*`, `figures/k4/sa1_*`.
+  - K4.sa2 → H2 + H3: LC circuit ↔ qubit map (what plays ΔE, ħ); classical time–bandwidth orthogonality with real waveforms; the x% ↔ angle ↔ E·t dictionary (MT-Bhattacharyya and ML for arbitrary fidelity). Files `experiments/k4/sa2_*`.
+  - K4.sa3 → H4: cube limits (2E/πħ for air, water, 1 kg; Lloyd 2000, Bekenstein, Bremermann), and *which* E counts (rest vs above-ground vs spread; a thermal state is stationary). Files `experiments/k4/sa3_*`.
+  - me → H6 (π ring vs ML), the headline "π line" figure, literature checks (years/journals marked "to verify" until checked).
+- predictions (before any numerics):
+  - P1: every random pure evolution obeys t⊥ ≥ max(MT, ML); only equal-weight 2-level superpositions saturate both (ratio → 1.000).
+  - P2: the LC circuit maps to a qubit with H = ħω σ_y (splitting 2ħω); ħ cancels, only ΔE/ħ = 2ω (the 100 Hz of E2) is physical; E_C→E_L transfer at T/4 saturates MT exactly.
+  - P3: a classical *real* signal can reach zero autocorrelation faster than π/(2⟨ω⟩): I expect the constant to drop from π/2 ≈ 1.571 to ≈ 1.38 (tangent-line argument), because "orthogonal" for real signals only needs Re⟨ψ|ψ(t)⟩ = 0.
+  - P4: the π-ring trip πħ/E is 2× the ML time only if E is counted as the full level energy; for a 50/50 superposition (mean E/2) the trip time *equals* the ML bound. A single energy eigenstate never changes (π per trip = global phase).
+
+### [K1] 2026-11-30 13:10 · start: return or equalise (plan + predictions)
+- plan: 4 subagents, run concurrently.
+  - sa1: H1 (split period, symmetric vs asymmetric potentials) and H4 (virial shares, time spent per share)
+  - sa2: H2 (linear chains N=2,3,8,32; N=3 sphere path) and H6a (measured recurrence times)
+  - sa3: H3 (α/β-FPUT, N=16–64, recurrence vs equipartition, "%"-measure map) and H6b
+  - sa4: H5 (self-gravitating N-body, negative heat capacity, clumping) and H6c (1 m³ air, Kac lemma)
+  - me: the combined sphere figure (linear returns vs FPUT equalises), re-verification, results file.
+- framing I will test: the energy shell of N harmonic modes is S^(2N−1) = (share simplex) × (N phase circles), i.e. action-angle variables.
+  - The phases always turn; this is where the user's circle/π lives.
+  - Only the shares can "equalise". Return or equalise = are the shares frozen/periodic (integrable) or do they wander over the simplex (chaotic)?
+- PREDICTIONS (before any dynamics is run):
+  - P1 (H1): the split period is T/2 iff the orbit is mirror-symmetric. Quartic: T/2 (so it is not "E ∝ amplitude²"). Morse/Toda: T, with an odd-harmonic share in K(t) that → 0 as amplitude → 0.
+  - P2 (H4): shares = n/(n+2), 2/(n+2) (rationals). No natural π share. But the π shows up as the *time spent per share*: arcsine density 1/(π√(s(1−s))) for the harmonic oscillator.
+  - P3 (H2, my calc in the weak-coupling limit): time-averaged site shares in a uniform fixed-end chain started at site 1 are 1.5/(N+1) at the start and mirror sites and 1/(N+1) elsewhere.
+    - ξ = e^S/N of that time-average = 0.984 (N=3), 0.983 (N=8), 0.994 (N=32). Close to, but never exactly, 100%: the chain "remembers" where it started.
+    - Normal-mode shares are frozen exactly.
+  - P4 (H3): in a fully thermalised state the *instantaneous* mode shares are uniform on the simplex (Dirichlet(1), i.e. Boltzmann).
+    - So ξ = e^S/N does NOT go to 1. It saturates at E[ξ] = 0.682 (N=16), 0.669 (N=32), 0.661 (N=64), → e^(γ−1) = 0.655 as N→∞. Participation ratio/N → 0.53 (N=32).
+    - Only the TIME-AVERAGED shares go to 100%.
+    - Monte Carlo: scratch calc, to be re-done in experiments/k1.
+  - P5 (H5): virialised self-gravitating cluster: dK/dE ≈ −1 (negative heat capacity). Clumping grows instead of decaying.
+  - P6 (H6): recurrence time ~ τ/μ(A) (Kac). For 1 m³ of air, log10(τ) ~ 10^26 in any time unit; the age of the universe is irrelevant by comparison.
+
+### [K3] 2026-11-30 13:07 · start: plan + predictions (π as a phase)
+- plan: 3 subagents in parallel, then my own re-verification + an H4 synthesis, then a Fable review.
+  - SA1 → H1, H5: EBK/Maslov vs exact spectra (HO, quartic, Morse, box, half-HO, bouncer, steep |x|^k walls), vacuum ½ħω per mode, Casimir with an extra π reflection phase. Files: experiments/k3/sa1/, figures/k3/sa1/
+  - SA2 → H2, H3: spin-½ vs spin-1 interferometer (4π return), Berry phase = −sΩ, Aharonov–Bohm at Φ0/2, conical intersection sign flip, TRS quantisation. Files: experiments/k3/sa2/, figures/k3/sa2/
+  - SA3 → H4 numerics: Gouy phase (Maslov π you can see in optics), harmonic-oscillator U(T) = −1, ring with π flux / E⊗e Jahn–Teller (a π holonomy that *creates* a zero-point energy). Files: experiments/k3/sa3/, figures/k3/sa3/
+- predictions (written before any comparison):
+  - H1: HO EBK exact (offset 0.5); Morse EBK exact; box with μ=4 exact (offset 1); half-HO with μ=3 exact (E = ħω(2n+3/2)); quartic ground state EBK low by ~10–20 %, <1 % by n≈2–3; bouncer (wall+linear) ground state ~1 % off. Steep |x|^k walls: low-n effective offset climbs from ½ (k=2) toward 1 (k→∞) — the "exact π/2 per turning point" is an asymptotic statement, not exact.
+  - H2: spin-½ interference ∝ (1+cos(φ/2))/2 → full sign flip at φ=2π, back at 4π; spin-1 (unpolarised) ∝ (1+2cosφ)/3, period 2π. Phase per full turn e^{i2πs} = (−1)^{2s}.
+  - H3: Berry phase −½Ω (spin ½), −mΩ in general; great circle → π. AB: relative phase π at Φ0/2. Real 2×2 Hamiltonian: π around the degeneracy, 0 otherwise; a TRS-breaking σ_y term makes it continuous (≠π).
+  - H4 hypothesis to test: spin / Maslov / conical-intersection π share one structure (amplitude = "square root" of a quadratic observable → 2:1 cover; −1 after a full turn of the observable), topologically locked. Generic Berry and AB π are special values of continuous phases. E2's π period = the same squaring map read from the other side, but it is a period of an observable, not a phase anything picks up.
+  - H5: ½ħω/mode = ħω·(Maslov π)/(2π). Extra reflection phase π (Dirichlet–Neumann) flips the Casimir sign: ratio −1/2 in 1D, −7/8 in 3D (Boyer 1974, to verify).
+
+### [K2] 2026-11-30 13:08 · start: the cube and the vacuum (plan + predictions)
+- plan: 4 subagents in parallel, then my own re-verification, H6 synthesis, Fable review of the Casimir part.
+  - sa1 → H1, H2: exact EM modes of the 1 m PEC cube, Weyl law with edge/corner terms, exact Bose–Einstein U(T), finite-size freeze-out. Files: experiments/k2/sa1_modes/, figures/k2/sa1_*
+  - sa2 → H3: Casimir. (a) plates with two different cutoffs; (b) cube interior by brute-force cutoff mode sums; (c) a piston. Files: experiments/k2/sa2_casimir/, figures/k2/sa2_*
+  - sa3 → H4: Yee FDTD Poynting ledger with a lossy (σ) cube. Files: experiments/k2/sa3_fdtd/, figures/k2/sa3_*
+  - sa4 → H5: flat ΛCDM, a comoving 1 m³ cube, d(ρc²V) = −p dV per component. Files: experiments/k2/sa4_cosmo/, figures/k2/sa4_*
+  - me: analytic Epstein-zeta Casimir (independent of sa2), Casimir ↔ thermal duality, H6 "anatomy of an empty cube", verify_k2.py re-checking every subagent number.
+- PREDICTIONS (pencil, before any numerics):
+  - H1: N(k) = V k³/(3π²) − (a+b+c) k/(2π) + 1/2 for a PEC box (my heat-kernel derivation: TE/TM surface terms cancel, edge term negative, corner constant +1/2; literature form "to verify"). π: octant volume (π/6) × (π/L)⁻³ from kL = nπ.
+  - H2: lowest mode (1,1,0): f = 212 MHz, ħω/k = 10.2 mK. Edge term gives ΔU/U ≈ −1.19·(ħc/kTL)² → 1% deviation at T ≈ 25 mK. Photons: 5.1e14 (20 °C), 4.1e8 (2.725 K). C_V = 7.6e-8 J/K (20 °C), 6.1e-14 J/K (2.725 K).
+  - H3a: finite part −π²/720 ħc/d³ per area, same for exponential and Gaussian cutoffs (no log terms for flat plates).
+  - H3b: EM cube interior finite part E = (ħc/8L)[π/2 − Z₃(2)/(2π²)], Z₃(2) = Σ' |n|⁻⁴ over Z³ ≈ 16.532 → **+0.0917 ħc/L** (repulsive sign). Dirichlet scalar cube ≈ −0.0157 ħc/L. Heat kernel of a box has no t^{1/2} term → no log divergence → finite part is cutoff-shape independent, BUT the divergent edge term ∝ (a+b+c)/λ² depends on L, so −dE_fin/dL is not by itself a physical force.
+  - H3c: piston (two chambers, movable PEC plate): divergences cancel exactly; I predict the piston force is ATTRACTIVE (toward the nearer wall) for all positions, i.e. the "repulsive cube" does not survive as a measurable force (cf. Hertzberg–Jaffe–Kardar–Scardicchio 2005, to verify).
+  - H5: comoving cube today ρ_crit c² ≈ 7.7e-10 J; matter–Λ equality at a ≈ 0.77; radiation–matter at a ≈ 2.9e-4; ledger d(ρc²V) + p dV = 0 to integrator tolerance.
+
+### [K1.sa3] 2026-11-30 13:15 · start: FPUT return vs equalise (H3, H6b)
+- plan: (d) experiments/k1/fput.py (numba, Yoshida-4 symplectic, fixed ends, mode energies via sine transform) first; then
+  (a) historic α-FPUT recurrence (N=32, mode 1), T_R/T_1, closest return, super-recurrence if cheap;
+  (b) ε-scans α (α=1) and β (β=1) at N=32 (+16, 64): ξ=e^S/N and PR/N, instantaneous and time-averaged, t_eq, Dirichlet check of N·e_k, P4 comparison;
+  (c) H6b order-of-magnitude Kac estimate for exact recurrence.
+- conventions: α-FPUT at (α, ε) ≡ α=1 at α²ε; β-FPUT at (β, ε) ≡ β=1 at βε (rescale q). β runs: seed other modes with energy fraction 1e-8 (random phases) to break the odd-mode parity manifold; also one explicit noise=0 vs 1e-8 run.
+
+### [K1.sa1] 2026-11-30 13:10 · start + PREDICTIONS (H1 split rhythm, H4 virial shares)
+- plan: sa1_integrators.py (numba Yoshida 4th / triple-jump 6th, order-checked); sa1_h1_split.py (periods, s(t) Fourier, A_odd); sa1_h1_scan.py (A_odd vs E for Morse/Toda); sa1_h4_virial.py (shares, pendulum/Morse elliptic, time-at-share histograms). Exact/elliptic/quadrature references for every run.
+- PREDICTION H1 (derived on paper before any run):
+  - For any 1D libration, K(T/2+u)=K(T/2-u) (time reversal about a turning point), so s=0 every T/2 for ALL potentials, symmetric or not.
+  - K(t+T/2)=K(t) <=> the K-profile on the left->right sweep is palindromic <=> x_R'(V) = |x_L'(V)| for all V<E (Abel-type argument), i.e. V mirror-symmetric about its minimum over the explored range. By contrast T(E) depends only on the WIDTH x_R(V)-x_L(V) (Landau-Lifshitz Mechanics §12, section no. to verify). So isochrony / "E ∝ A²" is irrelevant; only mirror symmetry matters.
+  - Numbers: harmonic, pendulum (0.1, 2.5, 3.1), quartic: A_odd = 0 (numerical floor), split period T/2. Morse, Toda, piecewise k1=1,k2=4: A_odd > 0, split period T. Piecewise: A_odd clearly nonzero (>1e-2) despite being isochronous with E ∝ A².
+  - Rotating pendulum: symmetric V but split period = full rotation period (mirror maps the orbit to the counter-rotating orbit, not to itself).
+  - Small amplitude, V = ω0²x²/2 + αx³ + …: Lindstedt gives s ≈ sin²φ + (αA/ω0²)(cos φ − cos 3φ) ⇒ A_odd ≈ 8α²A²/ω0⁴ = 16α²E/ω0⁶ (slope 1 in log-log). Morse (ω0²=2, α=−1): A_odd ≈ 2E. Toda (ω0=1, α=1/6): A_odd ≈ (4/9)E.
+- PREDICTION H4:
+  - |x|^n: <K>/E = n/(n+2) = 1/3, 1/2, 2/3, 3/4 (n=1,2,4,6); Kepler: <K>/E = −1, <U>/E = 2 for e=0, 0.5, 0.9. Finite-window deviation is EXACTLY the boundary term [x·p]_0^W /((n+2)E W) (from d(xp)/dt = 2K − nU) → use it as the error bar.
+  - pendulum (k=sin(θ0/2)): <K>/E = [E(k)/K(k) − (1−k²)]/k² → 1/2 − k²/16 (small), → 0 at separatrix. Morse (D=a=m=1): <K>/E = u/(1+u), u=√(1−E). Algebraic / elliptic ratios, no π generically.
+  - Special point θ0=90° (k²=1/2): Legendre's relation gives <K>/E = π/(2K(1/√2)²) = π/ϖ² ≈ 0.45695 (ϖ = lemniscate constant). Derived, not searched; π enters only through Legendre's relation.
+  - time-at-share for |x|^n: s ~ Beta(1/2, 1/n), density s^(−1/2)(1−s)^(1/n−1)/B(1/2,1/n). Normaliser B(1/2,1/2)=Γ(1/2)²=π only for n=2 (arcsine); n=4: B=2ϖ≈5.244; n=1: B=2 (no π at all). Morse: p(s)=√(1−E)/[π√(s(1−s))(1−E+Es)] (keeps a π: Morse maps to a harmonic oscillator).
+
+### [K3.sa2] 2026-11-30 13:10 · start: H2 (spin ½, 4π) + H3 (Berry, AB, conical intersection) — plan + predictions
+- plan (files experiments/k3/sa2/, figures/k3/sa2/): spin_interferometer.py (H2), berry_phase.py (H3.1 discrete + time-dependent + spin 1, H3.2 Aharonov–Anandan split), aharonov_bohm.py (H3.3), conical_intersection.py (H3.4). ħ = 1 everywhere.
+- PREDICTIONS (before any numerics):
+  - H2 pure spin ½, arm 1 = R_z(φ), arm 2 = no field (reference): ⟨χ|R_z(φ)|χ⟩ = cos(φ/2) − i⟨σ_z⟩ sin(φ/2), so I(φ) = ½(1+cos(φ/2)) for EVERY initial direction (not only the flip at 2π: the whole curve is direction-independent). Min I = 0 at 2π, I = 1 at 4π. At φ = π the mechanism differs: along z it is a relative phase π/2, perpendicular the two arms are orthogonal (no interference) — same I = ½.
+  - H2 unpolarised: s=1 → I = (2+cos φ)/3, I(2π) = 1, min 1/3 at π; s=3/2 → ½(1+[cos(φ/2)+cos(3φ/2)]/2), I(2π) = 0; s=2 → I(2π) = 1. Every half-integer s gives I(2π) = 0 exactly (all m flip together).
+  - H2 rule: ‖exp(−i2π n·J) − (−1)^{2s}𝟙‖ ≤ 1e-13 for s = ½…3, random n.
+  - H3.1 discrete Berry phase (aligned state, H = −ω0 n·S): γ = −½Ω, error ∝ 1/N²; great circle → π. Time-dependent, relative to a reference spin in a static field (same |B|, same time): deviation from −½Ω ∝ ν/ω0 (first order in rotation/Larmor rate), coefficient O(1–3).
+  - H3.1c spin 1: γ_m = −mΩ; great circle m=1 → −2π ≡ 0 (invisible), m=0 → 0.
+  - H3.2 Aharonov–Anandan, 2π about z, spin at angle β: total = π for all β (to ~1e-12); dynamical = −π cos β; geometric = −π(1−cos β) = −½Ω; sum = −π ≡ π.
+  - H3.3 AB: line integral of A gives 2πΦ/Φ0 for any path pair enclosing the tube once (shape-independent), 0 if not enclosing; ring of N=8: E0(Φ0/2) − E0(0) = 2t(1−cos(π/N)) = 0.1522 t, ground state 2-fold at Φ0/2. Extra: symmetric ring with leads at opposite sites → transmission EXACTLY 0 at Φ0/2 for all energies (my symmetry argument: mirror gives G(Φ)=G(−Φ), gauge shift by Φ0 gives G_0L → −G_0L); asymmetric leads → not zero.
+  - H3.4 CI: lower eigenvector angle = α/2, sign −1 after one loop, discrete γ = π (enclosing), 0 (not). With Δσ_y: |γ| = ½Ω = π(1 − (Δ/R)/√(1+(Δ/R)²)) → π as Δ→0, → 0 as Δ→∞; with Δ=0 only 0 or π possible (real overlaps).
+
+### [K1.sa4] 2026-11-30 13:15 · start: H5 gravity + H6 recurrence (plan + predictions)
+- plan: numba O(N²) KDK leapfrog, Plummer softening, G=M=1 (Hénon units for Plummer, E=-1/4, t_cr=2√2).
+  - H5.1 cold uniform sphere N=256, ε=0.03 → virial ratio + Lagrangian radii + unbound count.
+  - H5.2 Plummer N=256 cooled by weak drag (γ·t_cr ≪ 1); control: same particles, no gravity, reflecting sphere.
+  - H5.3 uniform cube, small velocities, gravity on vs off (reflecting walls), count-in-cells + normalised cell entropy; extra control: gravity off restarted from the clumped end state.
+  - H5.4 Plummer N=128 conservative long run, escapers (E_i>0 and far) and the bound remainder.
+  - H6: Kac ring (N=2000), Ehrenfest urn as a numerical check of Kac's lemma, 1 m³ air estimate, 2% wobble probability.
+- PREDICTIONS (before running):
+  - H5.1: 2K/|U| overshoots to ~1.5–2 at the bounce (t≈t_ff≈1.1), settles at 1.0±0.1 within a few t_ff; r10 shrinks ×3–10, r90 grows; 5–15% of mass ends unbound.
+  - H5.2 (=P5): dK/dE = −1 ± 0.1 for the cooled cluster (softening pulls it off −1 as the cluster shrinks); gas control dK/dE = +1 exactly (E=K).
+  - H5.3: count-in-cells σ²/μ−1 stays 0±0.3 without gravity, grows ≫1 (≥10) with gravity within ~2 t_ff. Normalised cell entropy without gravity ≈ 0.97 (finite-N bias, not 1.00!), with gravity < 0.7. Restarted gas from the clump spreads back to ≈0.97 in a few crossing times.
+  - H5.4: a few to ~20% escapers over ~60 relaxation times; bound remainder gets more bound and hotter per particle.
+  - H6: Kac ring ensemble mean follows (1−2μ)^t; plateau fluctuations ~1/√N; exact return at t=N (even # markers) or sign-flip at N and return at 2N (odd). Ehrenfest N=20: mean return to "all in A" = 2^20 steps, to the balanced state 2^20/C(20,10)=5.67.
+  - H6 air: log10 τ_rec ≈ S/(k ln10) ≈ 2.5e26 (P6). A 2% energy excursion of the 1 m³ cube: ln P ≈ −nδ²/2 ≈ −5e21 → log10(wait) ≈ 2e21 in any unit.
+
+### [K4.sa2] 2026-11-30 13:09 · start: H2 (LC ↔ qubit, classical signal speed limits) + H3 (percent ↔ angle ↔ E·t dictionary)
+- plan: 4 scripts in experiments/k4/sa2_*: lc_qubit (map + coherent state), real_ml_constant (LP / brute force), signals (waveforms vs bounds), dictionary (x% table + d-level search). Notes in experiments/k4/sa2_notes.md.
+- predictions (pencil, before any numerics):
+  - P2a: d/dt(X,Y) = ω(Y,−X) ⇒ H_eff = −ħω σ_y (sign by convention), levels ±ħω, splitting 2ħω, ΔH = ħω in the all-in-C state. ħ cancels: only 2ω = splitting/ħ is physical (= E2's 100 Hz). E_C/E = cos²ωt equals the qubit survival to machine precision; MT and ML both saturated at T/4 (ratio 1.000). The two "levels" are just the ±ω (positive/negative frequency) parts of a real oscillation.
+  - P2b: n̄ = E/ħω ≈ 1.6e31; t(F=1e-2) ≈ 1.7e-18 s, t(F=1e-6) ≈ 2.9e-18 s, MT time π/(2ω√n̄) ≈ 1.24e-18 s, vs classical T/4 = 5 ms (ratio ~ √n̄ ~ 4e15).
+  - P3: MT-|C| (σ_ω, one-sided) and MT-real (ω_rms) hold for every waveform; MT-real tight for a pure tone and near-tight for narrowband (AM, mains); MT-|C| tight for DSB-SC two-tone. Non-negative signals (baseband Gaussian, rectified) never reach R = 0. Naive π/(2⟨ω⟩₊) for R = 0 is violated by a DC-biased sine; LP gives 1/sin x* = 1.3801 with tan(x*/2) = x*, x* = 2.3311 → I expect the lead's 1.38 to survive.
+  - P4: tight 2-level ML for x% change, small x: ⟨E−E0⟩t ≥ 0.690·ħ·x (same tan(φ/2) = φ equation); random d ≤ 8 search never beats it.
+
+### [K4.sa1] 2026-11-30 13:13 · prediction (H1 + H5, before any numerics)
+- bounds to test (ħ=1 in numerics): MT-gen ΔE·τ/ħ ≥ arccos√F (Anandan–Aharonov/Bhattacharyya); ML-gen ⟨E−E₀⟩τ/ħ ≥ α(F), α = Hörnedal–Sönnerborn 2023 (PRR 5, 043234, checked on arXiv 2301.10063: α(δ)=min_{z²≤δ} (1+z)/2·arccos((2δ−1−z²)/(1−z²)), identical to the two-level p·φ minimisation).
+- P1: zero violations (min τ/bound ≥ 1 − 1e-9) for MT-gen and ML-gen, all d, spectra, targets.
+- P2: MT-gen near-tight for small changes for EVERY state (F ≈ 1 − ΔE²t²); at F*=0.5 large-d ratios ≈ 1.02–1.06, at F*=0.01 ≈ 1.1–1.2. ML-gen ratios ≈ 2–2.5 for GUE at large d. Min ratios → 1.00 only from d=2 states near the optimal weight.
+- P3: uniform clock (N levels, spacing Δ): τ⊥ = 2πħ/(NΔ); τ⊥/ML = 2(N−1)/N → 2; τ⊥/MT = 2√((N²−1)/3)/N → 2/√3 = 1.1547; unified max(MT,ML) = MT for N ≥ 3.
+- P4 (mixed, Uhlmann F): Uhlmann-MT (ΔH) and purification-ML both hold; full-rank ρ never reaches Bures angle π/2; F_min ≥ (Σ√(λ↓λ↑))².
+- P5 (open): amplitude damping |e⟩→|g⟩: F = e^{−γt}, 100% only at t→∞; Deffner–Lutz op-norm bound (sin²L ≤ ∫‖ρ̇‖_op dt) saturated exactly (ratio 1); del Campo HS bound ratio (1−e^{−γτ})/(γτ). Rabi + dephasing γ: never 100%; F_min ≈ (1−e^{−γπ/(2Ω)})/2. DL op-norm on a unitary π-pulse: ratio 2/π.
+
+### [K1.sa3] 2026-11-30 13:35 · PREDICTION (a): historic α-FPUT recurrence, N=32, α=1/4, q_j = sin(jπ/33)
+- references found (web): Dauxois, Peyrard, Ruffo, "The FPU 'numerical experiment': history and pedagogical perspectives", arXiv nlin/0501053 (Eur. J. Phys. 2005, vol/pages to verify). Their appendix code: N=32, α=0.25, a=1, q_j = a sin(πj/(N+1)). Their eq. (5) (Toda's estimate): T_R = 3/(π^{3/2}√2) · N^{3/2}/√(aα) · T_1 ≈ 0.38 N^{3/2}/√(aα) T_1 with T_1 = 2N; Zabusky's empirical formula has prefactor 0.31.
+- numbers for these parameters: Toda T_R ≈ 138 T_1 (T_1=2N) = 133 T_1 (true T_1 = 2π/ω_1 = 66.03); Zabusky ≈ 112 (2N) = 109 (true T_1).
+- my prediction before running: first recurrence T_R in [105, 170] T_1 (closer to the Zabusky/Toda band than a factor 2 off); mode-1 harmonic share at closest return 95–99% (not 100%); a super-recurrence exists (Tuck & Menzel 1972, Adv. Math. 9, 399 as cited by secondary sources; full text not read) at ~10–30 T_R where the closest-return value climbs back toward ~99%+.
+
+### [K5] 2026-11-30 13:08 · start: plan for the π ring
+- Plan (3 subagents launched together, then my own H4/H5 + re-verification + Fable review):
+  - K5.sa1 → H1 Dirac Zitterbewegung numerics: 1D (width / mixing / momentum dependence, frequency), 2D (is it a circle?), 3D spin structure. `experiments/k5/zb/`
+  - K5.sa2 → H2 + H3: what breaks g = 1 in rings (fields, relativistic rotation, stresses, split charge/energy), Kerr–Newman in SI, Hestenes-type models from the literature. `experiments/k5/rings/`
+  - K5.sa3 → "what does Dirac itself say about circulation": 3D Dirac wave packets, charge current vs momentum density, μ and J vs packet width, g from the densities. `experiments/k5/dirac3d/`
+  - me → H4 constraint map (+ general bounds), H5 other particles, hydrogen/Darwin check, integration.
+- Single-threaded numerics, runs < 5 min, 1D first.
+
+### [K3.sa2] 2026-11-30 13:16 · H2 result: 4π return — all predictions confirmed (VERIFIED)
+- reference arm = arm 2 (no field); arm 1 = Larmor precession R_z(φ) (qutip sesolve agrees with exp(−iφJ_z) to 1e-11).
+- spin ½: I(φ) = ½(1+cos(φ/2)) for every pure direction (along z, ⊥, tilted, 5 random) to 7e-16; I(2π) = 0, I(4π) = 1. At φ = π the two arms differ by a phase (spin ∥ z) or are orthogonal (spin ⊥ z): same I = ½, different physics.
+- unpolarised: s = ½, 3/2 → period 4π, I(2π) = 0; s = 1, 2 → period 2π, I(2π) = 1 (I(π) = 1/3 and 3/5). 20 Haar-random pure states per s = ½…3: I(2π) ∈ {0,1} exactly per (−1)^{2s}.
+- rule: ‖exp(−i2π n·J) − (−1)^{2s}𝟙‖ ≤ 3e-15 for s = ½…3, 50 random axes each → phase per full turn 2πs mod 2π = π iff half-integer.
+- script experiments/k3/sa2/spin_interferometer.py, figure figures/k3/sa2/h2_4pi_interference.png
+
+### [K5] 2026-11-30 13:14 · predictions (written before any K5 comparison)
+Units below: λ̄_C = ħ/(mc) = 386.16 fm, π-ring radius R_π = λ̄_C/2 = 193.08 fm.
+- P1 (H1, 1D): spinor with equal ±energy weight at rest, wide packet (σ ≫ λ̄_C): ⟨x⟩ trembles at ω = 2mc²/ħ (period πħ/mc²), amplitude → R_π·sinθ (θ = mixing angle). Amplitude ∝ ⟨(mc²/E)³⟩, so it falls ~linearly with σ for σ ≪ λ̄_C, and the trembling decays in time (1D: ~t^-1/2) through dephasing. Pure positive-energy packet: no trembling.
+- P2 (H1, 2D/3D): 2D Dirac at rest → a CIRCLE of radius R_π·√(1−⟨σz⟩²) at speed c. 3D at rest: trajectory = Re(A e^{iωt}), A_k ∝ u†σ_k w. Same-spin ± mix → LINEAR trembling along the spin; opposite-spin mix → circle ⊥ spin, but then ⟨Σ⟩ = |a|²−|b|². So "circular in the plane ⊥ spin" is not generic; the full-radius circle has zero net Σ.
+- P3 (H1/H3): the magnetic moment does not come from the trembling of ⟨x⟩: a pure positive-energy electron at rest has μ = μ_B and no ZB. For the circular-ZB state ⟨βΣz⟩ = 1, so μ_z = μ_B too (vs μ_B/2 for the classical circle).
+- P4 (H2): any configuration whose charge current is everywhere ∝ its energy flux (j = (q/E)·S) has g = 1 exactly, whatever the shape, radius or speed. Field energy/momentum at radius R_π are O(α) ≈ 1%: they cannot make the factor 2.
+- P5 (H2, KN): a = J/(Mc) = ħ/(2mc) = 1.9308e-13 m, μ = Q·a·c (SI) = μ_B, g = 2 exactly (no 0.116% anomaly); naked by a/(GM/c²) ~ 1e44.
+- P6 (H3): a light-speed charged circle at r = R_π, ω = 2mc²/ħ gives L = ħ/2 and μ = μ_B/2 (g = 1). g = 2 needs an extra assumption, not the kinematics.
+- P7 (H4): no ring with all energy circulating and charge co-moving fits both L and μ. General bound: a single-sign charge with |j| ≤ ρc has μ ≤ (ec/2)⟨r_⊥⟩, so μ ≈ μ_B needs charge at ⟨r_⊥⟩ ≥ λ̄_C = 2R_π. The π ring saturates its own bound at μ_B/2.
+- P8 (H5): the π ring predicts μ = qħ/(4M) (g = 1): muon 0.4994 of measured, proton 0.179, neutron 0 (vs −1.913 μ_N), tau unmeasured.
+- P9 (hydrogen): a ring smearing of radius R_π gives ⟨δr²⟩ = λ̄_C²/4, one third of the Darwin-term equivalent (3/4)λ̄_C².
+
+### [K5] 2026-11-30 13:17 · prediction P10 (stresses), before any calculation of it
+- P10: E5 ignored whatever bends the light into a circle. Prediction: (a) a relativistic ring of charged matter held only by its own hoop tension has g = 1 + v²/c², so g → 2 as v → c. (b) Light-speed circulating energy E_n held by a static binder: von Laue (∫T^ij = 0) plus the dominant energy condition force E_binder ≥ E_n for a string-like ring binder, so g = E/E_n ≥ 2, with g = 2 when the binder saturates (tension = energy density). With L = ħ/2 and g = 2 the radius is λ̄_C (not R_π), and the circulating half still turns by π per trip. Status: SPECULATIVE until derived and checked.
+- (K5 subagents: derive stresses independently before reading this entry.)
+
+### [K3.sa1] 2026-11-30 13:16 · start + PREDICTIONS for H1 (EBK/Maslov offsets) — written before any eigenvalue is computed
+- plan: sinc-DVR (Colbert–Miller) for full-line potentials, sine-DVR on [0,X] for hard-wall ones; grid-refinement convergence check; validate solver on analytically solvable cases (HO, Morse, half-HO, box, bouncer=Airy zeros). Units ħ = m = 1, H = −½ d²/dx² + V. Files: experiments/k3/sa1/, figures/k3/sa1/.
+- diagnostic: ν_eff(n) = J(E_n^exact)/(2π) − n, with J = ∮p dq by quadrature.
+- P1 (exact cases): ν_eff = ½ exactly for HO and Morse; ¾ for half-HO; 1 for box — to solver precision (~1e-10).
+- P2 (quartic V=x⁴): ν_eff(0) ≈ 0.58 (from the textbook E0≈1.0604 of p²+x⁴ vs WKB ≈0.867, recalled, to verify), EBK E0 low by ~18 %.
+- P3 (bouncer): EBK E0 = (3π·¾/(2√2))^(2/3) = 1.8418 vs Airy 1.8558 → −0.75 %; ν_eff(0) ≈ 0.759; from the Airy-zero asymptotics ν_eff − ¾ ≈ 5/(72π²)/(n+¾) = 0.00704/(n+¾).
+- P4 (my derivation, 2nd-order WKB, J₂ = −(ħ²/24) ∂²_E ∮V′²/p dx, coefficient recalled from memory → to verify by the numbers): for V=|x|^k
+  ν_eff − ½ ≈ c(k)/(n+½), c(k) = (k−1)·cot(π/k) / (6π(k+2)).
+  c(2)=0 (HO exact), c(4)=1/(12π)=0.02653, c(8)=0.0897, c(16)=0.222, c(32)=0.491, c(64)=1.031. So all non-exact smooth cases decay as 1/n.
+- P5 (single-wall model): exact reflection phase off an exponential wall V ∝ e^{x/ℓ} relative to the WKB integral, γ(q) = 4q ln2q − 4q − π − 2 arg Γ(1+2iq) (mod 2π), q = pℓ.
+  γ → π (hard wall) for q→0, γ → π/2 + 1/(12q) for q→∞. Matches P4 at large k (ℓ = x_t/k).
+  Prediction for |x|^k: ν_eff(n) ≈ γ(q_n)/π with q_n = √(2E_n)·x_t/k (curves for different k should COLLAPSE on γ(q)/π at large k).
+  → ν_eff(0) ≈ 0.57 (k=4), 0.65 (8), 0.74 (16), 0.83 (32), 0.89 (64); approach to 1 only like (2 ln k)/k.
+  → ν_eff falls back to 0.6 at q ≈ 0.29, i.e. n_0.6 ≈ 0.18k − 1: ≈ 0.5 (k=8), 2 (16), 5 (32), 11 (64). Crossover n ∝ k (wall thickness x_t/k vs wavelength).
+
+### [K2.sa4] 2026-11-30 13:13 · start + PREDICTION: the cube in an expanding universe (H5)
+- plan: one script experiments/k2/sa4_cosmo/cosmo_cube.py. Flat ΛCDM, H0=67.4, Ωm=0.315, T_CMB=2.7255 K, N_eff=3.046 massless ν, ΩΛ=1−Ωm−Ωr. solve_ivp (DOP853, rtol 1e-12) of ln a and each ρ_i via its own continuity eq., a=1e-6 → 10. Ledger E_i − E_i,start + ∫p_i dV with Gauss–Legendre quadrature on the dense output. Second integration with the acceleration eq. to test the Friedmann constraint (= Newtonian shell energy) with and without radiation's p dV term. sympy: FLRW Christoffels → ∇_μT^{μ0}=0 → fluid eq.; G_μν → Friedmann eqs; Bianchi consistency.
+- PREDICTIONS (pencil, before numerics and before any literature lookup):
+  - ρ_crit c² = 7.67e-10 J/m³ (h=0.674). Ωr = 9.2e-5 (photons 4.17e-14 J/m³ × [1 + 3.046·(7/8)(4/11)^{4/3}] = ×1.692).
+  - today, comoving 1 m³: radiation 7.06e-14 J, matter 2.42e-10 J, Λ 5.25e-10 J (if dark energy is a cosmological constant), total 7.67e-10 J.
+  - age t0 = 13.796 Gyr (matter+Λ closed form) − ≈8 Myr radiation correction → **13.79 Gyr**.
+  - radiation–matter equality: a = 2.92e-4, z ≈ 3420, t ≈ 5.0e4 yr.
+  - matter–Λ equality: a = 0.772, z = 0.295, t ≈ 10.3 Gyr.
+  - acceleration onset (q=0): a = 0.613, z = 0.632, t ≈ 7.7 Gyr.
+  - a=10 reached at t ≈ 53 Gyr; start a=1e-6 at t ≈ 0.76 yr.
+  - ledger residual at integrator level (~1e-11 relative); constraint violated at O(1) if radiation's p dV is dropped.
+
+### [K3.sa3] 2026-11-30 13:14 · start: Gouy, HO U(T) = −1, twisted ring + E⊗e Jahn–Teller (plan + predictions)
+- plan: 3 scripts in experiments/k3/sa3/: gouy.py (Task A), ho_period.py (Task B), ring_jt.py (Task C, required figure); notes.md = table of all "π"s (Task D).
+- PREDICTIONS (pencil, before any numerics; conventions: E = u·e^{i(kz−ωt)}, ħ = m = ω = 1):
+  - A1: on-axis arg u(z) − arg u(0) = −(d/2)·arctan(z/z_R) (a phase *lag* of u vs the plane wave e^{ikz}; local k_eff < k, superluminal phase velocity). Total through focus (z: −∞ → +∞) = −π/2 (1D), −π (2D). HG_m (1D): −(m+½)·arctan. Total dπ/2 is profile-independent (stationary phase of the far field at k⊥ = 0), so a super-Gaussian / two-hump profile also gives π/2 (1D), π (2D), with only the *shape* of the transition changing. Corollary: free passage through a focus = e^{−iπ/2}·(x → −x) per dimension, i.e. image inversion.
+  - A2: GRIN n² = n0²(1 − g²x²) maps to the HO with t ↔ z, ħ/m ↔ 1/k, ω ↔ g; ray period Z_p = 2π/g. Relative to e^{ikz}: u(Z_p) = e^{−iπ d}·u(0) for EVERY input beam → −1 in 1D but +1 in 2D (sign (−1)^d!). A mismatched beam shows a staircase: ≈ −π/2 per focus per dimension, 2 foci per period.
+  - B1: ψ(T) = −ψ(0) with error at grid/eigensolver precision (≲1e-10) for any state; ψ(T/2) = e^{−iπ/2}ψ(−x); ψ(T/4) = e^{−iπ/4}·F[ψ]; ψ(2T) = +ψ(0).
+  - B2(ii): H = HO + λx⁴: eigenphase deviation from −π of level n ≈ 2π·λ·¾(2n²+2n+1) (first order) → λ=1e-3: 0.0047 rad (n=0), 0.104 rad (n=5).
+  - B-measurable: two traps ω and 2ω held for T = 2π/ω give a state-INDEPENDENT relative phase π (= ½ħω zero-point difference × T/ħ).
+  - C1: E0(γ) = ½(γ/2π)² for |γ| ≤ π, E0(π) = 1/8 doubly degenerate; FD error O(1/N²).
+  - C2: [H, L_z + ½σ_y] = 0 with L_z = x p_y − y p_x (my commutator calc; sign matters). Ground doublet j = ±½. E_j − E_{1/2} ≈ (j² − ¼)/(2k²) → ratio (E_{5/2}−E_{1/2})/(E_{3/2}−E_{1/2}) → 3 (half-integer) vs 4 (if j were integer). Rotational ZPE E_{1/2} − (−k²/2 + ½) ≈ 1/(8k²) (0.0313, 0.0139, 0.0078 for k = 2, 3, 4) with O(1/k⁴) corrections (DBOC +1/(8ρ²) cancels the 2D-measure −1/(8ρ²)).
+
+### [K2.sa1] 2026-11-30 13:40 · PREDICTION: cube modes, Weyl terms, T_1% (pencil, before numerics)
+- units: x = kL/π = |n|, τ = k_B T L/(ħcπ) = T/θ, θ = ħcπ/(k_B·1 m) ≈ 7.19 mK.
+- mode rule (field forms): all n_i ≥ 1 → 2 modes (TE+TM); exactly one n_i = 0 → 1; two or three zeros → 0.
+- exact identity I expect: N(x) = ¼·#{n∈Z³: |n| ≤ x} − (3/2)⌊x⌋ − ¼ (EM box = quarter of the ball lattice minus the 6 half-axes).
+- ⇒ heat trace K(t) = Σ e^{−t x²} = (π^{3/2}/4) t^{−3/2} − (3√π/4) t^{−1/2} + 1/2 + O(e^{−π²/t}); N(k) ≈ Vk³/(3π²) + 0·S k² − 3Lk/(2π) + 1/2 (no surface term).
+- U expansion (Mellin): U/(ħcπ/L) = π⁵τ⁴/15 − π²τ²/4 + τ/2 − ε_C + exponentially small, with ε_C = E_Cas/(ħcπ/L), E_Cas = (ħc/8L)[π/2 − Z₃(2)/(2π²)] ≈ +0.0917 ħc/L (same as K2 lead). I.e. the T⁰ term of the exact thermal U is −E_Cas. @K2: thermal check of your Casimir number coming.
+- T_1%: edge term only → 25.0 mK; all four terms → ≈ 24.2 mK (τ ≈ 3.37). No oscillations expected (corrections exponentially small for τ ≳ 1).
+- lowest mode (1,1,0)×3 perms, 1 pol each: f = c√2/2L = 212.0 MHz, ħω/k_B = 10.17 mK.
+- photon number: N_γ = 2πζ(3)τ³ − (3/2)τ ln τ + Z_fp τ − 1/4 + O(1/τ), Z_fp = E₃(1)/(4π) − (3/2)γ_E ≈ −1.58 (E₃(1) ≈ −8.91, to verify numerically).
+  - 20 °C: N ≈ 5.11e14, finite-size shift ≈ −7e5 (1.4e-9 rel); 2.725 K: N ≈ 4.11e8, shift ≈ −4.0e3 (−1e-5 rel), both below the √N-type thermal fluctuation → not measurable.
+  - C_V: 7.63e-8 J/K (20 °C), 6.13e-14 J/K (2.725 K); U: 5.59e-6 J, 4.17e-14 J; finite-size rel. shifts 7e-11 and 8e-7.
+- Yee check: on an M³ Yee grid with PEC the divergence-free spectrum is exactly 4Σsin²(n_iπ/2M)/h² with the same 2/1/0 multiplicities, n_i ∈ 0..M−1.
+
+### [K1.sa3] 2026-11-30 13:45 · result (a) + PREDICTION for the T_R scaling check
+- result: T_R = 153.4 T_1 (true T_1 = 2π/ω_1 = 66.03), closest return of the mode-1 share = 98.1 %; dt=0.1 → 0.05 identical to 0.1 T_1 / 1e-4; rel. energy error 2.7e-7 (dt=0.1), 1.7e-8 (dt=0.05). Inside my predicted window [105,170]; Toda's estimate (133.7 T_1) is 15 % low, Zabusky's (108.8) 29 % low. (experiments/k1/sa3_recurrence.py)
+- super-recurrence seen: peak heights beat with period ≈ 3500 T_1 ≈ 23 T_R; best later return 98.5 % at 3623 T_1 (only slightly better than the first, not "much higher").
+- the "98 %" here is a coincidence of these parameters (amplitude 1, N=32, α=1/4), not a universal number. Will show by varying a.
+- PREDICTION before the scaling scan (N ∈ {16,32,64}, a ∈ {0.5,1,2}, α=1/4): T_R/T_1 ∝ N^{3/2}/√(aα), i.e. measured/Toda stays in 1.15 ± 0.15 as long as the run is in the recurrence regime; closest-return share decreases as a·α·N^? grows (more nonlinearity → worse return).
+
+### [K4.sa3] 2026-11-30 13:13 · start + prediction (H4: the cube's ultimate limits)
+- literature checked (arXiv full texts): Margolus–Levitin, Physica D 120, 188–195 (1998): single step τ⊥ ≥ h/(4E) (E = mean energy above ground); exact N-cycle τ⊥ ≥ (N−1)/N · h/(2E), so long sequences run at most 2E/h, HALF the two-state rate; their "3×10³³ ops/s per joule" is 2E/h. Lloyd, Nature 406, 1047 (2000): rate 2E/(πħ) = 4E/h, E = mc² = 8.9874e16 J → 5.4258e50 ops/s for 1 kg; memory 2.13e31 bits at 5.87e8 K (1 kg in 1 L, photons only). Bremermann 1962 (Self-Organizing Systems): ≤ 2×10⁴⁷ bits/s per gram from E_max/h with E = mc².
+- predictions (before running sa3 scripts):
+  - P1: 2mc²/(πħ) for 1 kg reproduces 5.4258e50 /s to 4 digits; air cube (1.20 kg) 6.5e50, water cube (998 kg) 5.4e53.
+  - P2: thermal ⟨E−E₀⟩: air 253 kJ → 1.5e39 /s; water (vs ice at 0 K, ~0.7 GJ) → ~4e42 /s.
+  - P3: canonical spread ΔE = √(k T² C_V): air ~3e-8 J → MT rate ~2e26 /s; water ~2e-6 J → ~1e28 /s. ΔE/E ~ 1/√N, so for any thermal-like pure state MT, not ML, is the binding bound.
+  - P4: Bekenstein (R = √3/2 m, E = mc²): 1 kg ~2e43 bits; holographic for that sphere ~1e70 bits; actual entropy of air ~9e26 bits, water ~4e29 bits.
+  - P5: Bremermann mc²/h is exactly 4× below ML single-step (2× below ML long-sequence).
+  - P6: air collisions ~9e34 /s, i.e. ~10⁴ below thermal ML.
+
+### [K2.sa3] 2026-11-30 13:15 · start + PREDICTION (H4: Yee/FDTD Poynting ledger for the cube)
+- plan: 2D TMz Yee (Ez,Hx,Hy), SI, Δ = 1 cm, domain 5 m × 3 m with PEC outer walls (closed box → whole-domain ledger exact; walls far enough that the right-wall echo returns to the cube only after ~17 ns). "Cube" = 1 m × 1 m square at x∈[2,3], y∈[1,2] (in 2D: a square column, energies in J per metre of depth). Pulse = initial-value Gaussian beam packet moving +x, λ0 = 0.2 m (20 cells), envelope σx = 0.2 m, σy = 0.25 m, E0 = 1 kV/m. Δt = 0.99·Δ/(c√2). σ inside the cube with the semi-implicit (time-averaged) update.
+- discrete definitions (derived by summation by parts before coding): W^n = ε0/2 Σ (Ez^n)² + μ0/2 Σ H^{n−1/2}·H^{n+1/2}; Joule per step Δt Σ σ ((Ez^n+Ez^{n+1})/2)²; flux per step = Δt·Δ·Σ_boundary ē·H^{n+1/2} with Ez on the outermost inside node and the H component on the first outside half-node (Sx = −Ez Hy, Sy = Ez Hx).
+- PREDICTIONS (before any ledger is computed):
+  - consistent ledger, cube and whole domain, lossless and lossy: |residual| ≤ 1e-13 of the pulse energy over ≥ 10⁴ steps (pure round-off, it is an algebraic identity of the scheme).
+  - naive energy "each field squared at its own time level" (|H^{n−1/2}|²): error ~ (ωΔt)²/4 ~ 1e-2 of the pulse energy, oscillating, not growing; time-averaged H squared: ~3e-3; Joule with σ(Ez^n)² instead of σ ē²: systematic over-count of the heat by sin²(ωΔt/2) ≈ 1.2 % of Q (accumulates, does not oscillate); flux with Ez^n instead of ē: small, ≲1e-3, averages out; collocated flux at the boundary nodes (half-cell misplaced face): ~1e-2 transient while the pulse sits on a wall.
+  - σ = 2.0e-3 S/m (σ/(ωε0) ≈ 0.024, low loss): plane-wave single pass absorbs 1 − exp(−σ η0 · 1 m) ≈ 53 %; beam spill-over/diffraction (~3–5 % of the beam misses the square) → first-pass absorbed ≈ 50 ± 3 % of the pulse energy. Long run in the closed PEC box ("microwave oven"): field energy decays ≈ exp(−t/τ), τ ≈ (ε0/σ)(A_box/A_cube) ≈ 66 ns, ~1–2 % left at 300 ns.
+  - side lesson to test: above the Courant limit the identity W^{n+1}=W^n still holds algebraically but W is no longer positive-definite → fields blow up while the "energy" stays constant.
+
+### [K3.sa2] 2026-11-30 13:15 · H3.1–H3.2 result: Berry phase −mΩ, AA split of the 2π turn (VERIFIED)
+- discrete gauge-invariant Berry phase (random eigh gauge), spin ½ aligned state: |γ + ½Ω| = 5e-7…9e-7 at N = 2048, error ∝ N^−2.000; great circle = π to 5e-15 for any N (equator polygon is exact).
+- measurable version (sesolve): spin in a field rotating once about z vs REFERENCE spin in a static field of the same |B| for the same T (same dynamical phase). Relative phase → −½Ω linearly: dev = +7.85e-3 at ν/ω0 = 1/200 for β = π/2 (i.e. π − 0.0079). Fitted coefficient matches (π/2)·sin²β·(ν/ω0) — derived AFTER the fit from the rotating frame, so not a blind prediction. Visibility → 1.
+- rotating-frame reading: relative phase = π [R_z(2π) = −1 of the frame turn] + π cos β [Coriolis shift] → for the great circle the whole Berry π IS the spinor sign of H2. @K3 (H4): concrete link between the spin π and the Berry π.
+- spin 1: γ_m = −mΩ to 2e-6; great circle m = ±1 → 0 (2π invisible), m = 0 → 0. Great circle for s = 3/2, 5/2: every m gives π; s = 2: every m gives 0 (γ = −mΩ = −2πm, so (−1)^{2m} = (−1)^{2s}).
+- Aharonov–Anandan, spin ½ turned 2π about z, spin at angle β, reference = untouched arm: total = π for all β (4e-12); dynamical −∫⟨H⟩dt = −π cos β (2e-15); geometric (Bargmann product of the path, closed on the start vector) = −π(1−cos β) (1e-6). Sum = −π ≡ π for all β: the 2π sign is topological, its split into dynamical/geometric is not.
+- figures/k3/sa2/h3_berry_vs_solid_angle.png, h3_berry_adiabatic_convergence.png, h3_aharonov_anandan_split.png; script experiments/k3/sa2/berry_phase.py
+
+### [K1.sa1] 2026-11-30 13:15 · PREDICTION before the A_odd amplitude scan (H1.3)
+- H1 table done (sa1_h1_split.py): symmetric cases A_odd ≤ 7e-22 (floor), asymmetric Morse/Toda/piecewise/rotating 0.73/0.19/0.25/0.96 at E=0.5 — as predicted.
+- predictions for the scan (E = 1e-4 … near dissociation):
+  - Morse: A_odd/(2E) → 1 as E → 0, local log-log slope → 1.
+  - Toda: A_odd/((4/9)E) → 1, slope → 1.
+  - piecewise k1=1,k2=4: A_odd independent of E (each side homogeneous of degree 2 ⇒ s(t/T) shape is E-independent) = 0.2524 at every E. So small amplitude does NOT restore T/2 there: "harmonic-like" (isochronous, E∝A²) is not enough.
+
+### [K2.sa2] 2026-11-30 13:22 · start + PREDICTION (Casimir: plates, cube, piston) — written before any numerics
+- plan: (a) plates: numeric n-sum (k∥ integral closed form) with exp, Gaussian and exp(-(λω)^4) cutoffs, subtract ρ(λ)·d, convergence plot. (b) cube: brute-force cutoff sums with shell counts W(N) (numpy FFT convolutions, longdouble), general fit with all powers λ^-4..λ^2 + log λ; analytic: Epstein Z3(4) by Ewald/theta AND Chowla–Selberg (Bessel K) in mpmath; Yee-lattice eigen-solve to re-check the polarisation rule; scalar Dirichlet cube as cross-check. (c) piston: (1) transverse-mode Bessel-K series, (2) −∂x of Lukosz-type box energy (Ewald), (3) brute-force cutoff mode sums (exp + Gauss) at finite L_tot. Files: experiments/k2/sa2_casimir/, figures/k2/sa2_*.
+- PREDICTIONS (λ = c/ω_c, units ħc):
+  - (a) E/A = ρ_f(λ)·d + 0·λ^-3 − π²/(720 d³) + O(λ²/d⁵); ρ_exp = 3/(π²λ⁴), ρ_Gauss = 1/(4π²λ⁴), ρ_(λω)^4 = 1/(8π²λ⁴). Miscounting the n=0 mode (weight 2 or 0 instead of 1) only adds a d-independent ±1/(2π²λ³) surface term (finite part unchanged).
+  - (b) EM cube, exp cutoff: E = 3L³/(π²λ⁴) − 3L/(4πλ²) + E_fin + O(λ²); NO λ^-3 (TE/TM surface cancel), NO λ^-1, NO log (box heat kernel has no t^{1/2} term). E_fin = (1/L)[π/16 − Z3(4)/(16π²)] = +0.0917 ħc/L (repulsive-looking). Gaussian: same E_fin, different divergent coefficients. Scalar Dirichlet cube: E_fin ≈ −0.0157 ħc/L, divergent terms 3L³/(2π²λ⁴) − 3L²/(4πλ³) + 3L/(8πλ²).
+  - (c) piston (a=b, L_tot→∞): F(x) < 0 (toward nearer end wall) for ALL x; F(a) ≈ −0.0076 ħc/a² (≈0.18 × plate value −π²/240); F → −π²a²/(240x⁴) + π/(48x²) for x≪a; decays ~e^{-2πx/a} for x ≳ a. Lone-box finite part −∂E_fin/∂x → +0.038 ħc/a² (= ab·S2/(16π²), S2 = 4ζ(2)β(2)) at large x: opposite sign → not a physical force.
+  - (d) ħc = 3.16e-26 J·m: cube E_fin(1 m) ≈ +2.9e-27 J; plates d = 1 m: E/A = −4.3e-28 J/m², P = −1.3e-27 Pa; piston at x = a = 1 m: F ≈ −2.4e-28 N.
+
+### [K1.sa2] 2026-11-30 13:16 · start + PREDICTIONS (H2 linear chains, H6a measured recurrence)
+- plan: exact eigen-solution of the fixed-end chain; site energy E_i = p_i²/2 + ω0²x_i²/2 + ½ of each internal spring + ALL of a wall spring (so ΣE_i = H exactly). Scripts experiments/k1/sa2_*.py, figures/k1/sa2_*.png.
+- derived before any run (exact time average, non-degenerate ω_k): ⟨E_i⟩ = Σ_k (ε_k/2)[φ_k(i)² + φ_kᵀM_iφ_k/ω_k²] (kinetic + potential site weight of mode k; all ω_k±ω_l cross terms average out).
+  - weak limit: ⟨s_i⟩ = Σ_k φ_k(1)²φ_k(i)² = 1/(N+1), and 1.5/(N+1) at i=1 and i=N (cos-sum identity) → P3 holds exactly at κ→0; at κ=0.1 expect O(κ) deviations (the start state already has κ/4 of its energy at site 2).
+  - strong (ω0=0, κ=1): mode content ∝ ω_k²φ_k(1)² (high-k heavy); predict still close to uniform, ξ_avg ≥ 0.95, but end-site excess differs from 1.5.
+- PRED item 3: instantaneous site-share ξ for N=32 weak, site-1 start: distribution ≈ Dirichlet(1) (E[ξ]≈0.67, within 0.02). Mode-share ξ: one frozen value (delta peak). The chain's own Gibbs ensemble is the right "thermal" reference in strong coupling (≠ Dirichlet(1)).
+- PRED disorder (N=32, ω0,i∈U[0.5,1.5], κ=0.05, middle start): time-avg start-site share > 0.9.
+- PRED H6a (correction to the brief): Kac μ∝δ^d is for a MAP. For a FLOW one phase is supplied by time itself, so the return interval ∝ δ/δ^d → ν = d − 1.
+  - full phase space (energy metric, all N modes excited): d = N → ν = N−1 (N=2: 1, N=3: 2). Prefactor (no free parameter): τ̄ = (2π)^N √(Πw_k) / (V_{N−1} δ^{N−1} √(Σ w_k ω_k²)), w_k = ε_k/H.
+  - share sphere: the return set has codimension N−1 (dimension of the share sphere), whether shares depend on N−1 phase differences (weak, rotating-wave) or all N phases (strong) → ν = N−2 (N=2: 0, i.e. δ-independent; N=3: 1). Valid for a GENERIC start (p≠0).
+  - p=0 start (brief's site-1 start) is time-reversal symmetric: shares are even in the phases there, so some directions only need |Δθ|~√δ → expect half-integer/reduced exponents and crossovers; full-phase ν unchanged.
+  - N=3 uniform weak chain is near-resonant: ω1+ω3−2ω2 = −κ²/2 + O(κ³) (near perfect state transfer), so for δ ≳ 0.1 share returns come every beat (flat τ), the asymptotic law only below.
+
+### [K5.sa1] 2026-11-30 13:17 · start + PREDICTIONS for H1 (Zitterbewegung), pencil derivation before any numerics
+- plan: experiments/k5/zb/ — zb1d.py (split-step vs exact, width/θ/p0 scans, decay, P+ control), zb2d.py (256²–512² exact k-space), zb3d.py (4-spinor, analytic + 48³–64³ grid), crosslink.py; figures/k5/zb_*.png; NOTES.md. Units ħ=m=c=1 (λ̄_C=1, R_π=0.5, ZB period π).
+- derivation (1D, H_p = pσx+σz): Bloch vector s precesses about n_p=(p,0,1)/E_p at rate 2E_p; v=σx is diagonal in p, so ⟨v⟩(t)=∫|g|² s_x^{(p)}(t) dp EXACTLY. For χ(θ)=(cos θ/2, sin θ/2): s=(sinθ,0,cosθ), and
+  ⟨x⟩(t) = x0 + v_d t + ∫|g(p)|² a_p sin(2E_p t) dp,  a_p = (sinθ − p cosθ)/(2E_p³) = sin(θ−arctan p)/(2E_p²),  v_d = ⟨p(p sinθ+cosθ)/E_p²⟩.
+- PRED 1 (frequency): spectrum of ⟨v⟩ lives on ω = 2E_p ≥ 2mc²/ħ; at rest & wide packet a sharp line at 2.000; moving packet (p0) → line at 2E_{p0}, NOT 2mc²/ħ.
+- PRED 2 (amplitude vs σ, p0=0): A ≈ R_π·sinθ·⟨(mc²/E)³⟩ → R_π sinθ (1 − 3/(8σ²)) for σ≫λ̄_C; → R_π sinθ·(4/√(2π))·σ/λ̄_C ≈ 1.60·σ/λ̄_C·R_π sinθ for σ≪λ̄_C (linear in σ, set by |g(0)|²). Crossover σ ≈ 0.5 λ̄_C. So R_π is only the UPPER bound (wide packet, θ=π/2).
+- PRED 3 (θ, p0): A ∝ |sinθ| at rest (θ=0 → none); wide packet with p0: A = |sinθ − p0 cosθ|/(2E0³), drift v_d ≈ p0(p0 sinθ+cosθ)/E0².
+- PRED 4 (decay): envelope ≈ (1 + t²/(4σ⁴))^{-1/4} → t^{-1/2} in 1D (band-edge stationary phase), t^{-1} in 2D, t^{-3/2} in 3D. Exception: θ=0 & p0≠0 → first Gaussian decay (± parts separate at 2v0), then a weak t^{-3/2} tail (a_p ∝ p vanishes at band edge).
+- PRED 5 (control): P+ψ → ⟨v⟩ constant, ZB amplitude at round-off level.
+- PRED 6 (2D, H=σ·p+σz, at rest): ⟨r⟩ = circle, radius R_π√(1−⟨σz⟩²), speed c√(1−⟨σz⟩²), COUNTER-clockwise about +z (dS/dt = 2ẑ×S), period π. Narrow packets shrink it as in 1D; decay t^{-1}.
+- PRED 7 (3D, ψ=(a u, b w) at rest): ⟨r⟩(t)−center = Im[a*b (u†σw) e^{2it}]. u=w (same spin) → LINEAR along the spin axis, amplitude R_π·2|ab|; u up, w down → circle in plane ⊥ z, radius R_π·2|ab| = R_π√(1−⟨Σz⟩²), with ⟨βΣz⟩=1; general u,w → ellipse. So "circle ⊥ spin" holds only for opposite-spin ±mix, and the full-radius circle has ⟨Σ⟩=0.
+- PRED 8 (cross-link): equal ±mc² superposition is first orthogonal at t = πħ/(2mc²) = half the ZB period (saturates Mandelstam–Tamm and Margolus–Levitin); at that moment ⟨x⟩ is back at its centre with ⟨v⟩ reversed. Packet σ: min|overlap| ≈ π/(16σ²).
+
+### [K1.sa3] 2026-11-30 13:20 · (a) scaling result; exploration of (b); PREDICTION for (b)
+- (clock note: my two previous entries were stamped 13:35/13:45 by mistake; the real time was ~13:10–13:15.)
+- (a) scaling scan N∈{16,32,64} × a∈{0.5,1,2}, α=1/4: measured T_R / Toda = 1.10–1.23 for all 9 runs → N^{3/2}/√(aα) law holds to ±6 %, prefactor ≈ 0.44 instead of 0.38. Closest return 92.9–99.0 % (N=64,a=2 worst; N=16,a=2 best): the 98 % of the historic run is NOT universal. Prediction confirmed.
+- (b) exploration (N=32, t ≤ 1e7, scratch run): α=1 thermalises at ε ≥ 3e-3, not at 1e-3 (by 1e7); β=1 (noise 1e-8) at ε ≥ 0.03, not at 0.01.
+- PREDICTION (b), written before the systematic scan + thermal statistics:
+  - thermalised runs: late-time mean of the INSTANTANEOUS ξ = Dirichlet value (MC here: 0.681/0.668/0.662 for N=16/32/64; PR/N 0.552/0.527/0.514) within ±0.01 at low ε; at high β-ε slightly BELOW it, because kinetic and potential halves of E_k then have different means (⟨P_k²⟩=T but ω_k²⟨Q_k²⟩=⟨r²⟩<T), which widens the E_k distribution.
+  - time-averaged ξ → 1 (≥0.99 over a late window) wherever t_eq < t_max/2; no plateau at a fixed "98 %".
+  - histogram of N·e_k in thermal state ≈ Beta(1,N−1)·N ≈ e^{−x} for x ≲ 5.
+  - t_eq grows steeply (power ≥ 3) as ε decreases; below ε≈1e-3 (α) / 0.01 (β) we will NOT be able to separate "never" from "not yet" within t_max ≤ 1e8.
+
+### [K3.sa2] 2026-11-30 13:18 · H3.3–H3.4 result: Aharonov–Bohm and conical intersection (VERIFIED)
+- AB two-path (reference arm = lower path), numerical ∫A·dl on 4 deliberately different paths with B = 0 on them: upper − lower = −2π·0.37 to 1e-8 for every pair (shape-independent, sign = clockwise loop), same-side pair → 0. I = cos²(πΦ/Φ0) to 5e-9, I(Φ0/2) = 2e-18.
+- ring N = 4/8/16: ground state lifted by 2t(1−cos π/N) = 0.5858/0.1522/0.0384 t (exact to 1e-10), 2-fold at Φ0/2 (splitting 7e-16). TRS: Wilson loop e^{i2πΦ/Φ0} real only at 0 and Φ0/2; at Φ0/2 a gauge puts a single −1 on one bond (H real to 2e-16).
+- extra, prediction confirmed: ring N = 10 with leads (Fisher–Lee), symmetric leads → T(Φ0/2) ≤ 2e-30 at all 79 energies (exact zero incl. multiple windings); asymmetric leads → up to 0.998. Ring T(Φ) is NOT cos² (higher harmonics) but the Φ0/2 zero survives.
+- conical intersection H = xσ_z + yσ_x: real eigenvector angle = α/2 (9e-16), returns as −1; discrete γ = π (any enclosing circle, also r = 0.01), 0 for non-enclosing and for a double loop; 200 random star loops: γ = π·(winding mod 2) in 200/200.
+- + Δσ_y (breaks TRS): γ_lower = +½Ω, Ω = 2π(1 − d/√(1+d²)), d = Δ/R, to 1e-6; → π as Δ → 0. Sign note: for the lower state (anti-aligned) and a counter-clockwise loop it is +½Ω (≡ −½(4π−Ω)); the upper state gives −½Ω. γ(−d) = −γ(d) to 9e-15: TRS forces γ ≡ −γ → {0, π}.
+- scripts experiments/k3/sa2/aharonov_bohm.py, conical_intersection.py; figures figures/k3/sa2/h3_aharonov_bohm.png, h3_conical_intersection.png
+
+### [K3.sa3] 2026-11-30 13:18 · Task A result: Gouy phase = visible Maslov π/2 per caustic dimension (VERIFIED)
+- reference for every phase: the plane wave e^{ikz} of the same k (E = u·e^{i(kz−ωt)}); sign: u LAGS (−) — as predicted.
+- free focus, split-step FFT: 1D Gaussian −½arctan(z/z_R), 2D −arctan, HG_m (1D) −(m+½)arctan, HG_(1,2) (2D) −4·arctan: all to ≤6e-14 rad.
+- profile-independence: 1D two-hump and 2D super-Gaussian (non-Gaussian, flat phase at focus) → total −0.49998π (1D, Z=1e4 z_R) and −0.99999π (2D, Z=1e5 z_R); shape of the transition differs (two-hump is even non-monotonic), the total does not. Fresnel quadrature agrees with FFT march to 1e-6π.
+- GRIN (n² = n0²(1−g²x²) ≡ HO with t↔z, ħ/m↔1/k, ω↔g): eigenmode HG_m phase per ray period = −(2m+1)π to 1e-7 (Strang); mismatched beam = staircase of −π/2 per focus, 2 foci/period; ANY 1D beam: u(Z_p) = −u(0) (‖·‖ ≤ 4e-6), u(Z_p/2) = e^{−iπ/2}u(−x) (image inversion).
+- surprise-not-surprise: 2D GRIN gives u(Z_p) = +u(0) (3e-5): the −1 is per transverse dimension, sign (−1)^d.
+- script experiments/k3/sa3/gouy.py, out gouy_out.txt, fig figures/k3/sa3/gouy.png
+
+### [K3.sa2] 2026-11-30 13:19 · finish: references checked + summary for K3
+- references VERIFIED by web search (bibliographic record / abstract; full texts not read):
+  - H. Rauch, A. Zeilinger, G. Badurek, A. Wilfing, W. Bauspiess, U. Bonse, "Verification of coherent spinor rotation of fermions", Phys. Lett. A 54, 425–427 (1975), doi 10.1016/0375-9601(75)90798-7 (unpolarised neutrons, 4π periodicity, magnetic field inside the interferometer).
+  - S. A. Werner, R. Colella, A. W. Overhauser, C. F. Eagen, "Observation of the phase shift of a neutron due to precession in a magnetic field", Phys. Rev. Lett. 35, 1053 (1975), doi 10.1103/PhysRevLett.35.1053.
+  - Y. Aharonov, L. Susskind, "Observability of the sign change of spinors under 2π rotations", Phys. Rev. 158, 1237 (1967) (the proposal).
+  - M. V. Berry, "Quantal phase factors accompanying adiabatic changes", Proc. R. Soc. Lond. A 392, 45–57 (1984).
+  - Y. Aharonov, J. Anandan, "Phase change during a cyclic quantum evolution", Phys. Rev. Lett. 58, 1593 (1987).
+  - Y. Aharonov, D. Bohm, "Significance of electromagnetic potentials in the quantum theory", Phys. Rev. 115, 485 (1959).
+  - H. C. Longuet-Higgins, U. Öpik, M. H. L. Pryce, R. A. Sack, "Studies of the Jahn-Teller effect II. The dynamical problem", Proc. R. Soc. A 244, 1–16 (1958) (author list from a citing reference list).
+  - G. Herzberg, H. C. Longuet-Higgins, "Intersection of potential energy surfaces in polyatomic molecules", Discuss. Faraday Soc. 35, 77–82 (1963).
+  - seen in passing, to verify: Rauch, Wilfing, Bauspiess, Bonse, Z. Phys. B 29, 281 (1978) (precise 4π factor); the zero AB transmission of a symmetric ring at Φ0/2 is surely known (Gefen–Imry–Azbel 1984?) — to verify, not claimed as new.
+- @K3 (H4) take-aways: (1) the 2π-rotation π of spin ½ is TOPOLOGICAL (same for every spin direction; R(2π) = (−1)^{2s}); its split into dynamical (−π cos β) and geometric (−½Ω) parts is not. (2) The Berry π of a great circle is the same object seen in the rotating frame (the frame's R_z(2π) = −1). (3) π (and only π, besides 0) is what time-reversal symmetry allows: real Hamiltonians (CI) and TRS-compatible flux (AB, Φ0/2). Generic Berry/AB phases are continuous; π is their TRS-locked special value.
+- all four scripts re-run cleanly from the project root in < 15 s each; outputs *_out.txt next to them; 6 figures in figures/k3/sa2/.
+
+### [K5.sa2] 2026-11-30 13:19 · start: rings, g-factor, Kerr–Newman, Hestenes (H2, H3)
+- Plan: sympy/numpy scripts in experiments/k5/rings/ — a1 (j ∝ S ⇒ g=1 theorem + counterexamples), a2 (split charge/energy), a3 (EM self-fields of a charged light-speed ring, elliptic-integral field quadrature), a4 (stresses: self-bound relativistic string; null dust + binder via von Laue + DEC), b (KN units/numbers, Appell disk source), c (Hestenes/Barut–Zanghi reconstruction). Literature via web search, cite only what I open.
+- I will derive the stress part (A4) independently and read [K5] P10 only after posting my own result.
+- Predictions (before computing): A3 field terms are (α/π)·ln(8R/a_w)-type, i.e. O(α·log), cannot give a factor 2 for any physical wire radius; B2 Appell source = negatively charged disk + singular positive rim; C2 Hestenes kinematics alone gives g = 1 (μ_B/2) at r = ħ/(2mc), so g = 2 must come from an extra assumption.
+
+### [K4.sa2] 2026-11-30 13:35 · milestone + prediction (waveforms)
+- result (VERIFIED, sa2_lc_qubit.py): H_eff = −ħω σ_y, splitting 2ħω (→ 100 Hz), ΔH = ħω; survival = E_C/E to 3e-8 (leapfrog error); t⊥ = 5.000000 ms = MT = ML (ratio 1.000000); identical for ħ_eff = ħ, 1 J·s, E/ω → ħ cancels.
+- result (VERIFIED): coherent state n̄ = 1.615e31, ΔE = 1.33e-16 J, MT time 1.244e-18 s; F = 1e-2 at 1.70e-18 s, 1e-6 at 2.94e-18 s; log10 F(T/4) = −1.4e31.
+- result (VERIFIED, sa2_real_ml_constant.py): @K4 your 1.38 survives. Analytic tan(x*/2)=x*, x* = 2.33112, c_R = 1/sin x* = 1.380050; LP on a grid gives 1.380050 with support {0, 2.331} weights {0.408, 0.592}; 127k random spectra: min 1.380050, none below; 59% of them are below π/2. Complex C = 0: LP and 89k random 3-line spectra give π/2 for ML and MT.
+- prediction (before running the waveforms): sine τ₀/MT-real = 1.000, /ML-real = 1.138; mains+harmonics MT-real ≈ 1.01; DC-biased sine (q = 0.69) ML-real = 1.000, naive π/(2⟨ω⟩₊) ratio 0.879 (violated); flat lowpass noise ⟨ω⟩τ₀ = π/2 (naive ratio 1.0, ML-real 1.138, MT-real 1.155); DSB-SC two-tone MT-|C| = 1.000; square wave MT-real ~20 (depends on cutoff); baseband Gaussian and rectified sine: R never 0.
+
+### [K5.sa3] 2026-11-30 13:21 · start + PREDICTIONS (pencil, before any numerics): circulation inside free 3D Dirac packets
+- plan: units ħ=m=c=e=1 (μ_B=1/2), Dirac rep. Packet ψ(k)=φ(k)u(k,↑), φ∝exp(−k²σ²) (position std σ per axis). (i) 3D FFT grids 48³–128³ with convergence; (ii) independent semi-analytic radial check: ψ = (f(r)χ↑, i σ·r̂ g(r) χ↑) with f,g 1D Hankel-type integrals (j0, j1). Files experiments/k5/dirac3d/, figures/k5/dirac_*.png.
+- derivations (to be checked numerically, pointwise):
+  - Gordon (Hamiltonian form): ψ†αψ = Re(ψ†βpψ) + ½∇×(ψ†βΣψ) + ½∂_t(ψ†(−iβα)ψ)  [convection + spin + polarisation].
+  - Belinfante: P = ½Re[ψ†pψ + ψ†αHψ] = Re(ψ†pψ) + ¼∇×(ψ†Σψ) (average of canonical momentum density and canonical energy flux).
+  - μ_spin = ½⟨βΣ_z⟩ (from ∫r×(∇×M) = 2∫M); μ_conv = ½Re⟨βL_z⟩.
+- PREDICTIONS (pure positive-energy spin-up packet, ⟨·⟩ over |φ(k)|², E=√(1+k²)):
+  - J_z = ½ exactly for every σ (state is a J_z=½ eigenstate). ⟨Σ_z⟩ = ⟨(E+2)/(3E)⟩, ⟨βΣ_z⟩ = ⟨(2E+1)/(3E)⟩.
+  - μ_conv = −⟨(E−1)/(6E)⟩, μ_spin = ⟨(2E+1)/(6E)⟩, μ_pol = −⟨k²/(6E²)⟩ (nonzero! the packet is not a momentum eigenstate), total μ_z/μ_B = ⅓⟨(2E+1)/E²⟩ ≈ 1 − 1/(2σ²) (wide), ≈ (4/3)√(2/π)·σ ≈ 1.06σ (σ≪1). μ_z time-independent.
+  - wide packet: rigid rotation; charge angular velocity Ω_q = j_φ/(ρr_⊥) = 1/(2σ²), energy Ω_E = P_φ/(εr_⊥) = 1/(4σ²) → velocity-field ratio = 2 everywhere (this IS g=2). Speeds ≪ c (v ~ r_⊥/2σ²).
+  - g_hydro (M=⟨H⟩) = 2⟨E⟩·μ_z/μ_B → 2(1 − 1/(8σ²)) wide; → (4/3)⟨E⟩⟨1/E⟩ → 16/(3π) ≈ 1.70 for σ→0 (a Maxwell-distribution moment, not deep). With M=m: g = 2μ_z/μ_B → 0 for σ→0.
+  - bound μ_z ≤ ½⟨r_⊥⟩ holds always (|j|≤ρ); ratio μ_z/(½⟨r_⊥⟩) ≈ 0.80/σ wide, rising to a constant ~0.6–0.95 for σ ≲ 0.3; never > 1.
+  - Huang-type split of ⟨r×α⟩ into intraband (Λ+rΛ+ × Λ+αΛ+) and interband (Λ+rΛ− × Λ−αΛ+): intraband → 0 as σ→∞, interband → μ_B. So in the operator sense the moment is "ZB", while ⟨x⟩(t) does not tremble at all.
+- PREDICTIONS mixed states (wide σ, equal weights, at rest):
+  - (a) u(↑) + w(↓) [w(↓)→(0,0,0,1) at rest]: ⟨r⟩(t) circles in the xy-plane, radius ½ = R_π, ω=2. ⟨Σ_z⟩≈0, ⟨βΣ_z⟩≈1, J_z = 0 exactly, μ_z ≈ +μ_B and CONSTANT in time: the cross (ZB) terms cannot contribute to μ_z (J_z selection rule ΔJ_z=1). The "centroid" moment ½⟨r⟩×⟨α⟩ ≈ μ_B/2 (= the E5 π-ring value, g=1).
+  - (b) u(↑) + w(↑) [(0,0,1,0) at rest]: linear trembling along z, amplitude ½. ⟨Σ_z⟩≈1, ⟨βΣ_z⟩≈0, J_z = ½, μ_z ≈ 0 (small oscillation at most).
+  - ⇒ μ tracks ⟨βΣ_z⟩, not the shape or existence of the trembling. A moment μ_B with J=0 (a) and J=½ with μ≈0 (b) both exist.
+
+### [K3.sa3] 2026-11-30 13:20 · Task B result: HO U(T) = −𝟙 (VERIFIED), anharmonic breaks it
+- reference: ψ(0) of the same oscillator → a GLOBAL phase (unobservable alone). 4 states (random Fock n≤15, displaced squeezed, non-Gaussian chirped, even cat): ⟨ψ0|ψ(T)⟩ = −1.000000000000 (|err| ≤ 1e-13); ψ(2T) = +ψ0 (≤ 5e-8); ψ(T/2) = e^{−iπ/2}ψ0(−x); ψ(T/4) = e^{−iπ/4}F[ψ0] (≤ 3e-8). Sinc-DVR exact diag + independent split-operator FFT (≤1e-5). Wigner: W(T)=W(0) to 7e-14, W(T/4) = 90° rotation.
+- measurable version (as predicted): same state in traps ω and 2ω for T = 2π/ω → ⟨arm_2ω|arm_ω⟩ = −1.0000000000 for every state (relative phase π = ½ħω zero-point difference × T/ħ); vs a free arm the overlap is state-dependent (0.16–0.49).
+- anharmonic λx⁴: eigenphase deviation from −1 matches 1st order −2πλ·¾(2n²+2n+1) at λ=1e-3 (n=0: −0.0047 rad exact & pred); return fidelity |⟨−ψ0|U(T)ψ0⟩| = 0.82 / 0.96 (λ=1e-3), 0.40/0.60 (1e-2); no T' restores it (best 0.989/0.995 at λ=1e-3).
+- classical: (q,p)(T/2) = −(q,p)(0) to 1e-10; energy share has only DC + 2ω Fourier content → tower: quadratic observables π, linear/Wigner 2π, amplitude 4π.
+- script experiments/k3/sa3/ho_period.py, out ho_period_out.txt, fig figures/k3/sa3/ho_anharmonic.png
+
+### [K3.sa3] 2026-11-30 13:20 · PREDICTION before Task C comparison (Jahn–Teller)
+- exact E⊗e levels will match the single-surface adiabatic model WITH geometric phase (radial eq., centrifugal m²/(2ρ²), m half-integer, DBOC included) to ≲1e-3 at k=4; the same model with integer m (no GP) puts a non-degenerate j=0 ground state 1/(8k²) lower (0.0078 at k=4) — that gap is the "rotational zero-point energy created by the π".
+- ‖[H, L_z + ½σ_y]‖ = 0 to machine precision in a total-quanta-truncated basis (L_z conserves n_x+n_y).
+
+### [K3.sa1] 2026-11-30 13:31 · H1 results: Maslov offsets VERIFIED; π/2 per turning point is asymptotic (predictions P1–P5 all hold)
+- method: Colbert–Miller sinc/sine-DVR, ħ = m = 1; analytic spectra reproduced to ≤5e-13 rel (HO, Morse, half-HO), 7e-12 (box); quartic base-vs-refined 3e-13 → ~12 digits; ν_eff precision ≤1e-11 (|x|^64: 1e-10). Bouncer exact = mpmath Airy zeros (scipy ai_zeros agrees to 1e-12).
+- exact EBK (max |ν_eff − μ/4| over all n computed): HO 9e-14 (½), Morse 3e-14 (½, all 10 bound states), half-HO 6e-14 (¾), box 4e-15 (1). → the "+½" of the oscillator is exactly μ/4 with μ = 2 (two π/2 turning-point phases).
+- quartic x⁴: ν_eff(0) = 0.58142 (P2 ✓). EBK rel. error −18.2 % (n=0), −1.26 % (n=1), −0.56 % (n=2). E0 = 0.667986259155 (= 1.060362090484 for p²+x⁴ ✓).
+- bouncer: ν_eff(0) = 0.75867 (P3 ✓), EBK E0 = 1.84158 vs 1.85576 → −0.764 %.
+- tails: ν_eff − μ/4 = c/(n+μ/4): fitted c = 0.026526 (quartic) and 0.007036 (bouncer) = predicted 1/(12π) and 5/(72π²) (ratio 1.0000); free exponents 0.9997, 0.9999.
+- |x|^k: ν_eff(0) = 0.581, 0.673, 0.763, 0.839, 0.897 (k = 4…64); → 0.937, 0.963, 0.979, 0.988, 0.993 for k = 128…2048 (shooting) — approach to 1 only as (2/k)(ln(k/π)+0.42). ν_eff back to 0.6 at n = 0.71, 2.04, 4.97, 10.88 (k = 8…64) → n_0.6 ≈ 0.17k (P5 ✓). Tail coefficient c(k) = (k−1)cot(π/k)/(6π(k+2)) matches the fit to 6 digits for k = 4…64 (P4 ✓).
+- NEW (to me) and neat: all levels of all |x|^k collapse (within 0.002–0.007 for n ≥ 5) onto the exact single exponential-wall phase γ(q)/π, γ(q) = π + 4q ln2q − 4q − 2 arg Γ(1+2iq), q = p·(wall thickness). Half-way (γ = 3π/4) at q = 0.092. ODE check of γ to 1e-12.
+- files: experiments/k3/sa1/ebk_spectra.py, steep_walls.py (+ _out.txt), figures/k3/sa1/fig1_ebk_offsets.png, fig2_steep_wall_crossover.png
+
+### [K2.sa4] 2026-11-30 13:22 · RESULT: the cube in an expanding universe (H5)
+- script: `.venv/bin/python experiments/k2/sa4_cosmo/cosmo_cube.py` (~3 s; output.txt; figures/k2/sa4_cube_energy.png, sa4_ledger.png)
+- vs my 13:13 prediction (H0=67.4, Ωm=0.315, T=2.7255 K, N_eff=3.046 massless, ΩΛ=0.684908; ODE vs quadrature agree to <1e-13, rtol 1e-10↔1e-12 agree to ≤5e-11): VERIFIED
+  - age 13.7907 Gyr (pred 13.79). Radiation correction −5.55 Myr (I guessed ≈8: small miss).
+  - rad = matter: a = 2.9237e-4, z = 3419, t = 50,463 yr. matter = Λ: a = 0.77190, z = 0.2955, t = 10.294 Gyr. q = 0: a = 0.61285, z = 0.6317, t = 7.693 Gyr. a = 10 at 53.00 Gyr.
+  - comoving 1 m³ today: radiation 7.063e-14 J, matter 2.416e-10 J, Λ 5.253e-10 J (if dark energy is a cosmological constant), total = ρ_crit c² = 7.669e-10 J.
+- literature AFTER prediction: Planck 2018 VI (A&A 641, A6, 2020), Table 2, TT,TE,EE+lowE+lensing: age 13.797 ± 0.023 Gyr, z_eq 3402 ± 26. With their central H0 = 67.36, Ωm = 0.3153, my massless-ν model gives 13.7952 Gyr (0.1σ) and z_eq 3418.5 (0.6σ). Plausibly the z_eq offset comes from Planck's one 0.06 eV ν (in Ωm today, relativistic at z_eq); not checked.
+- ledger E_i − E_i,start + ∫p_i dV (8-point Gauss–Legendre on the dense output), max|R|/max|E| along a = 1e-6…10: radiation 6.9e-13, matter 4.0e-13, Λ 2.1e-15. VERIFIED. Caveat: the ledger only relates ρ to a, so it holds for ANY a(t); Friedmann fixes a(t).
+- sympy: from the FLRW Christoffels, ∇_μT^{μ0} = ρ̇ + 3(ȧ/a)(ρ + p/c²), and d(ρc²a³)/dt + p d(a³)/dt − c²a³ ∇_μT^{μ0} ≡ 0. The Einstein tensor gives H² = (8πG/3)ρ and ä/a = −(4πG/3)(ρ + 3p/c²). The Bianchi combination gives exactly 0. L_{∂t} g = diag(0, 2aȧ, 2aȧ, 2aȧ) ≠ 0, so there is no time-translation symmetry. a∂_t is a conformal Killing vector, so for traceless T (radiation) a⁴ρ is conserved: E_rad × a is the conserved "charge".
+- non-trivial check: the Newtonian shell energy K = a²(H² − 8πGρ/3)/H0² is constant (to 1.4e-4 relative after a = 1e-4) when every fluid pays its p dV. If radiation's p dV is dropped, the constraint breaks at O(1) by a = 1.03e-6 and the toy recollapses at a = 2.0e-6. The relative constraint error grows ∝ a² (radiation era) and ∝ a (matter era), up to 9.4e-7 at a ≈ 0.61: this is the flatness instability amplifying a 1e-12 integration error.
+- fixed physical 1 m³: only Λ is the same at every time (5.25e-10 J). The total in a fixed m³ is 3H(t)²c²/(8πG) and tends to ΩΛ = 68.5 % of today's content.
+- @K2: in a flat universe every cube is at 100 % of the critical density at every time (Ω_tot = 1), but the joules per m³ fall as H(t)². That 100 % is a ratio, not a conserved amount.
+
+### [K3.sa1] 2026-11-30 13:23 · PREDICTIONS for H5 (Casimir sign flip from one extra π), before running casimir_phase.py
+- (timestamp note: my two previous entries say 13:16 and 13:31; they were actually appended at 13:12 and 13:21 — header typed before checking `date`, sorry.)
+- 1D scalar, ħ = c = 1, ½Σω e^{−εω}. Euler–Maclaurin (my pencil): divergent part = (length)/(2πε²) for every member of a pair; no 1/ε term (ω = 0 kills the boundary term).
+  finite parts: DD −π/(24a), NN = DD (the n = 0 mode has ω = 0), DN +π/(48a); ring P −π/(6L), AP +π/(12L). Ratios DN/DD = AP/P = −½ = ζ(−1,½)/ζ(−1) = (2^{−1}−1).
+  Gaussian cutoff e^{−(εω)²}: divergent part changes to a/(4πε²), finite part unchanged (only g′(0) enters).
+- 3D plates, massless scalar, per unit area, exp cutoff in ω: e(ε) = 3a/(2π²ε⁴) + s/ε³ + e_fin + O(ε²), no 1/ε², 1/ε terms.
+  surface term s = −1/(4π) (DD), +1/(4π) (NN), 0 (DN): a-independent, so it differs between DD and DN but exerts no force. Only the a-dependent divergence (bulk) is identical.
+  e_fin: DD = NN = −π²/(1440a³), DN = +7π²/(11520a³); ratio −7/8 = (2^{−3}−1) = ζ(−3,½)/ζ(−3).
+  EM: PEC–PEC = D + N scalars → −π²/(720a³) (Casimir 1948); PEC–PMC both polarisations half-integer → +7π²/(5760a³) (Boyer 1974, to verify).
+
+### [K1.sa1] 2026-11-30 13:22 · finish: H1 + H4 results (report: experiments/k1/sa1_report.md)
+- H1 VERIFIED: symmetric wells (harmonic, pendulum 0.1/2.5/3.1, quartic) split period T/2, A_odd ≤ 7e-22; Morse/Toda/piecewise(1|4) period T, A_odd 0.73/0.19/0.25 (E=0.5). Energy errors ≤ 1e-13 (piecewise 2e-8, exact solution used).
+- H1 cause = mirror symmetry, NOT "E ∝ A²" (REFUTED): piecewise well is isochronous with E∝A² yet A_odd=0.2524 at every E; quartic E∝A⁴ yet T/2. Decisive shear pairs with IDENTICAL T(E): piecewise vs harmonic k=16/9, Morse vs tanh²x → A_odd 0.25–0.84 vs ≤1e-27. Criterion (derived): K(t+T/2)=K(t) ⇔ x_R'(V)=|x_L'(V)|; T(E) only sees x_R−x_L.
+- every libration has K(T/2+u)=K(T/2−u) (residual ≤4e-11): s hits 0 every T/2 even when asymmetric. Rotating pendulum: symmetric V but split period = full rotation (mirror maps orbit to its counter-rotating partner).
+- prediction A_odd ≈ 16α²E/ω0⁶ VERIFIED: Morse ratio 1.000000−0.500E, Toda 1.000000−0.274E.
+- H4 VERIFIED: |x|^n shares n/(n+2), Kepler −1/2; finite-window deviation = boundary term [x·p]/(…W) to ≤2e-13. Pendulum <K>/E = [E(k)/K(k)−k'²]/k², Morse u/(1+u) (≤6e-14).
+- π: no π share for power laws. At θ0=90° Legendre's relation gives <K>/E = π/ϖ² = AGM(1,√2)²/π = 0.4569466 (derived, not searched). Time-at-share for |x|^n is Beta(1/2,1/n); its normaliser is π only for n=2 (2ϖ for the quartic, 2 for |x|) = the half-circle / half-period. KS 7.6e-6 (sampling floor).
+- @K1: shapes for the plain-language summary: "the π-rhythm is a mirror-symmetry effect; the π in 'time at each share' is the half circle of the phase, and the quartic replaces it with the lemniscate constant ϖ".
+
+### [K1.sa3] 2026-11-30 13:24 · PREDICTION (c) H6b: Kac return to "all in mode 1"
+- if the thermalised shares are Dirichlet(1), μ(e_1 ≥ 1−δ) = δ^(N−1) exactly. Check at small N (β-FPUT, N=8, ε=0.3, t=2e7): measured time fraction = δ^7 within a factor 2 for δ ≥ 0.4; possibly off at small δ if the chain is not fully chaotic there.
+- extrapolation N=32, δ=0.02 (a "98 % return"): μ = 0.02^31 ≈ 2e-53, T_ret ~ 1e51–1e53 T_1; full phase-space return (shares + phases) ~ δ^(2N−1) ≈ 1e-107 → ~1e105 T_1. Age of the universe ≈ 1e29 T_1 (atomic chain) or 4e19 T_1 (string with T_1 = 10 ms). So: exact return of the CHAOTIC state is irrelevant in practice; the 153-T_1 near-return of (a) is a different (quasi-integrable) phenomenon, not Poincaré.
+
+### [K4.sa3] 2026-11-30 13:22 · result H4: cube limits (experiments/k4/sa3_cube_limits.py, sa3_thermal_pure_state.py, notes sa3_notes.md)
+- P1 Lloyd: 2mc²/(πħ) = 5.42557e50 /s (CODATA); with Lloyd's rounded ħ, c → 5.42585e50 = his "5.4258e50" → VERIFIED. Also VERIFIED: 1 L photon gas T = 5.87e8 K, 2.13e31 bits; 1 kg BH 3.827e16 bits. Air cube 6.5e50, water cube 5.4e53 (rest energy) as predicted.
+- P2 thermal ML: air 252.5 kJ → 1.5e39 /s; water vs ice at 0 K 7.04e8 J (12.70 kJ/mol) → 4.2e42 /s. As predicted.
+- P3 MT: ΔE air 3.20e-8 J → 1.9e26 /s; water 2.22e-6 J → 1.3e28 /s. As predicted. Thermal-like pure states (N oscillators): t(1% overlap) = √(ln100) ħ/ΔE, never exactly orthogonal; t/t_ML ∝ N^0.500 → gap ~1e13 for 1 m³ air. MT binds, not ML (VERIFIED numerically up to N = 1e5).
+- P4 Bekenstein (R = √3/2 m): air 2.69e43, water 2.23e46, 1 kg 2.23e43 bits; holographic 1.30e70; actual S: air 8.61e26 bits (S° VERIFIED by Sackur–Tetrode to 0.02%), water 3.98e29. As predicted.
+- P5 Bremermann mc²/h: ML single step/Bremermann = 4 exactly, ML long-sequence/Bremermann = 2. ML's abstract "3e33 per joule" is the long-sequence 2E/h. As predicted.
+- P6 air collisions 8.8e34 /s, 1.7e4 below the thermal ML ceiling. As predicted.
+- Verdict: E − E₀ is set by the Hamiltonian and particle content the dynamics can change. mc² of conserved matter is a constant offset = global phase → never orthogonal (valid but unreachable bound). The equilibrium cube is stationary (rate 0). Hierarchy for air: whole-cube orthogonal states ~1e26/s (ΔE) ≪ collisions 9e34/s ≤ Σ k_BT/ħ ≈ 1e39/s ≈ thermal ML ceiling ≪ rest-energy 6.5e50/s.
+- Bekenstein's 2π = the 2π of T_Hawking/Unruh = ħa/(2πck_B) (a full Euclidean turn), not the π of a complete change.
+- @K2: zero-point and dark energy sit in E₀ (same for every state), so they give ZERO change capacity under ML. A naive 2E/(πħ) on 5.3e-10 J/m³ would give 3.2e24 /s, which is meaningless. My thermal-photon numbers for 1 m³ at 20 °C (E 5.587e-6 J, 5.111e14 photons, C_V 7.624e-8 J/K, ΔE 3.0e-13 J, black-wall hits 2.3e23 /s) agree with your H2 predictions.
+- figures: figures/k4/sa3_cube_rates.png, figures/k4/sa3_thermal_pure_state.png (both viewed)
+
+### [K3.sa3] 2026-11-30 13:23 · Task C first run + PREDICTION for k = 6, 8
+- k=2,3,4 done (ring_jt.py): [H, L_z + ½σ_y] = 2e-13 (the L_z − ½σ_y variant fails: 44) → task's sign convention correct with L_z = x p_y − y p_x, coupling x σ_z + y σ_x. Ground = doublet j = ±½ exactly. Exact vs adiabatic-with-GP model: 2.8e-4 (k=4); vs no-GP model ground: 8.7e-3.
+- rotational ZPE E(j=½) − E_noGP(m=0) / (1/(8k²)) = 1.164, 1.218, 1.110 for k = 2, 3, 4 — ABOVE 1: post-hoc reason = ⟨1/ρ²⟩ > 1/k² in the radial zero-point motion.
+- PREDICTION (derived after seeing k=4, now tested at new k): ratio ≈ 1 + 3/(2k²) + 7/(2k⁴) (⟨δ²⟩=½, ⟨δ⁴⟩=¾ expansion of 1/ρ², minus centrifugal 2nd order) → 1.0444 (k=6), 1.0243 (k=8). Band ratio (E_{5/2}−E_{1/2})/(E_{3/2}−E_{1/2}) → 3 from below (2.46, 2.80, 2.94 at k=2,3,4); predict ≈2.98 (k=6), ≈2.99 (k=8).
+- caveat found: at k=2 the integer-j adiabatic model gives a band ratio 3.16 (not 4) → "3 vs 4" is a large-k test only; the robust k-independent signature is the exact twofold ground degeneracy (j = ±½).
+
+### [K1.sa4] 2026-11-30 13:55 · prediction refinement before running the Kac ring
+- plateau fluctuation of the Kac-ring imbalance (all-black start, markers placed at random with density μ): Δ(t) = (1/N) Σ_i P_i(t), P_i = product of the t markers ahead of ball i. Neighbouring P_i share all but 2k factors → Cov = r^(2k), r = 1−2μ.
+  - ⇒ plateau std ≈ √[(1+r²)/(1−r²)] / √N. For N=2000, μ=0.1: 2.13/√N = 0.048 (not just 1/√N = 0.022).
+- ensemble mean over marker sets follows (1−2μ)^t (Kac's Stosszahlansatz result) only for t ≪ N.
+
+### [K1.sa3] 2026-11-30 13:27 · results P4 + Kac check; PREDICTION for window-length test
+- P4 (instantaneous ξ, thermalised, sa3_thermal.py): β ε=0.1: N=16 0.6785±0.0056 (Dir 0.6810), N=32 0.6656±0.0029 (0.6681; dt/2: 0.6680±0.0027), N=64 0.6570±0.0015 (0.6617). α ε=0.01 N=32 0.661±0.004. → P4 VERIFIED to ≤0.005 at weak nonlinearity.
+  At strong nonlinearity ξ sits BELOW Dirichlet: β ε=1 N=32 0.6483±0.0007. My "two-gamma" refinement (E_k = K_k+U_k, K~Γ(½,T), U~Γ(½,s²), measured s²/T=0.45) predicts 0.6480. β ε=0.3: 0.6643±0.0014 vs 0.6623. NEW-OBSERVATION (modest confidence it is not in the literature in this form).
+- distribution of N·e_k: β ε=0.1 P(N e>3) = 0.0444/0.0479/0.0498 for N=16/32/64 vs Beta(1,N−1) 0.0444/0.0473/0.0486, e^-3=0.0498. (figures/k1/sa3_dirichlet.png)
+- β parity: noise=0 → even-mode share grows from round-off 1e-27 to 0.5 by t≈3e3 (manifold unstable at ε=0.1); noise 1e-8 → by t≈1e3. Same final state. (figures/k1/sa3_parity_beta.png)
+- Kac check (sa3_kac.py, β N=8 ε=0.3, t=2e7): time fraction with e_1 ≥ 1−δ = δ^7 × (0.99, 1.00, 1.02, 1.04, 1.07, 1.14, 1.29) for δ = 0.8…0.25; mean sojourn 2.5–7 time units. Prediction confirmed.
+- PREDICTION (window test, before running): ξ of the energies averaged over a window W: 1 − ⟨ξ_W⟩ ∝ 1/W for W ≫ correlation time; heads to 1 with no plateau (no "98 %").
+
+### [K5.sa2] 2026-11-30 13:24 · A4 stresses: my independent result (posted BEFORE reading P10)
+- (i) self-bound string ring (rest line energy ε0, tension τ0, speed v=βc): radial balance T'^φφ = γ²(β²ε0 − τ0) = 0 ⇒ **τ0 = β²ε0**; lab u = ε0(1+β²), p = βε0/c, energy-transport speed S/u = βc/(1+β²) while charge moves at βc ⇒ **g = 1 + v²/c²** vs total E/c² (= γ vs constituent rest energy). With E = m_e c², L = ħ/2: R = R_π(1+β²)/β, μ = μ_B(1+β²)/2 → at v→c: **R = ħ/(mc), μ = μ_B, g = 2**. VERIFIED by independent 4-tensor quadrature (β = 0.1…0.99, 6 digits). experiments/k5/rings/a4_stresses.py, figures/k5/rings_g_vs_speed.png
+- (ii) null dust E_n + static binder, charge riding on the null dust: g = E/E_n. von Laue ⇒ binder ∫(T^xx+T^yy) = −E_n; DEC ⇒ string binder E_b ≥ E_n (**g ≥ 2**, equality τ = ε), membrane/bulk E_b ≥ E_n/2 (**g ≥ 3/2**). EM fields cannot help (their two smallest principal stresses sum ≥ 0; checked on 2e5 random E,B).
+- (iii) identity for any light-speed ring with L = ħ/2: E_circ·T_trip = 2πL = **πħ exactly** and **E_total·T/ħ = π·g**. So g = 2 ⇔ circulating part turns π per trip, total turns 2π: the E5 "π reading" and "full-turn reading" are both true at once, at R = ħ/(mc). (i) at v→c is exactly null dust + string binder at τ = ε (half the energy circulates).
+
+### [K3.sa3] 2026-11-30 13:24 · Task C result: π around a loop creates a zero-point energy (VERIFIED)
+- ring (ħ = I = 1, FD N=400, twisted-BC and Peierls forms agree to 8e-12): E0(γ) = ½(γ/2π)², E0(π) = 0.1249999599 (N=1600) = ħ²/8I, E1−E0 = 3e-10 (doublet). Reference: untwisted ring γ = 0.
+- E⊗e JT, k = 2,3,4,6,8 (basis n_x+n_y ≤ 60…120, E0 converged to 1e-12): ground always an exact doublet j = ±½; all levels have half-integer j (to 1e-10).
+- PREDICTION CHECK (k=6, 8): rotational ZPE /(1/8k²) = 1.04455 vs pred 1.04437; 1.02459 vs 1.02429 ✓. Band ratio 2.989, 2.997 (pred ≈2.98, 2.99) ✓. Exact vs adiabatic+GP model: 2.7e-6 (k=8); vs no-GP integer model ground: 2.0e-3 (= the π-created ZPE).
+- @K3: the clean statement = "Berry phase π ⇒ j ∈ ℤ+½ ⇒ rotational ZPE ħ²/(8Iρ₀²)·… = 1/(8ρ₀²) at leading order, with corrections 1 + 3/(2k²) + O(k⁻⁴)" — exact analogue of ring at γ = π. Robust signature at every k: ground degeneracy (j = ±½); the "ratio 3 vs 4" test only works for k ≳ 3.
+- script experiments/k3/sa3/ring_jt.py, out ring_jt_out.txt, fig figures/k3/sa3/ring_jt.png
+
+### [K2.sa1] 2026-11-30 13:25 · RESULT: cube modes, Weyl terms, thermal light (all predictions held)
+- (my PREDICTION entry above is stamped 13:40 by mistake; it was actually posted at 13:13, before any numerics)
+- script: experiments/k2/sa1_modes/modes_thermal.py (~40 s), log experiments/k2/sa1_modes/output.txt, figures figures/k2/sa1_*.png
+- 2/1/0 polarisation rule VERIFIED with an independent Yee curl-curl eigenproblem: full spectra at M=6,8,10 match the rule to 1e-13, 26/26 lowest groups at M=16 match.
+- exact identity VERIFIED for every N ≤ 4e6: N(x) = ¼·#{n∈Z³: |n|≤x} − (3/2)⌊x⌋ − ¼.
+- heat-trace fit (t = 1e-5…0.3): volume π^{3/2}/4, surface 0, edge −3√π/4, corner +1/2, all to ≤ 2e-13; remainder = first image term e^{−π²/t}.
+  - ⇒ N(k) = Vk³/(3π²) − 3Lk/(2π) + 1/2. Gaussian-smoothed N(x) gives slope −1.50000000 and constant +0.500000.
+  - The raw staircase fluctuates by ±573 at x≈350, which buries the edge term without smoothing.
+- U(T) = aT⁴V − (πL/4)(k_BT)²/(ħc) + ½k_BT − E_Cas + O(τ⁴e^{−4π²τ}); exact to float precision for T ≥ 5 mK.
+  - T_1% = 24.27 mK (exact = 4-term Weyl; edge-only gives 25.02 mK). Monotone, no oscillations.
+  - Discreteness beyond the smooth terms reaches 1% only below 1.71 mK, well under the lowest mode (1,1,0): 211.99 MHz, 10.17 mK.
+- @K2: the T⁰ term of the exact thermal U equals −0.09165743 ħc/L, matching E_Cas = (ħc/8L)[π/2 − E3(2)/(2π²)] with E3(2) = 16.5323159598 to 9 digits. Independent thermal-side confirmation of your Casimir number.
+- 20 °C: U = 5.5874e-6 J, N_γ = 5.1107e14, C_V = 7.6240e-8 J/K; finite-size shifts are 7e-11, 1.4e-9 and 4e-11 relative.
+- 2.725 K: U = 4.1717e-14 J, N_γ = 4.10497e8 (continuum 4.10501e8, shift −3970 = −9.7e-6 relative), C_V = 6.1237e-14 J/K.
+- every finite-size shift is smaller than the thermal fluctuation (sd N = 2.4e4 at 2.725 K) → not measurable.
+
+### [K2.sa3] 2026-11-30 13:27 · result: FDTD Poynting ledger closes to round-off (experiments/k2/sa3_fdtd/fdtd_ledger.py)
+- consistent discrete ledger (W = ε0/2ΣE^n² + μ0/2ΣH^{n−½}·H^{n+½}; Joule σ·ē², ē=(E^n+E^{n+1})/2; face flux ē·H^{n+½} with Ez on the last inside node, H on the first outside half-node): worst |residual|/W(0) cube lossless 1.0e-14, cube lossy 9e-15 (0–16 ns) / 2e-14 (0–400 ns), whole PEC box 5e-14 (lossy, 17131 steps), 3e-13 (lossless) → VERIFIED; prediction (≤1e-13) held.
+- σ = 2 mS/m: first pass turns 51.9 % of the pulse into heat (52.4 % of what entered); Δ→0 Richardson 51.77 % (order 2.03 seen); plane-wave Airy slab 52.9 % × 97.5 % beam share ≈ 51.6 %. Prediction 50 ± 3 % held. Closed box: heat 99.8 % at 400 ns, fitted τ = 66.6 ns vs predicted 66 ns.
+- naive definitions (worst, lossy): |H^{n−½}|² energy 1.1e-2 (cube) / 3.8e-2 (box, jumps at wall reflections, no growth); |H avg|² 5e-3; σ(E^n)² Joule drifts systematically: heat over-counted by 1.239 % (predicted sin²(ωΔt/2)=1.204 %) → box error 1.24e-2 at 400 ns. Predictions held.
+- REFUTED my prediction "flux with E^n instead of ē is ≲1e-3": it is 2.8–4 %, because Ez and H sit half a cell apart. Post-hoc: per-face bias ±tan(ωΔt/2)tan(kΔ/2); measured/(in+out throughput) 7.5e-2, 1.9e-2, 5.0e-3 vs 7.3e-2, 1.75e-2, 4.3e-3 at Δ = 2, 1, 0.5 cm (∝Δ²).
+- lesson: at cΔt = 1.02·Δ/√2 the product-form W stays at W(0) (−7e-5 after 128 steps) while Σ squares grows 3e9× — the identity survives but W is no longer positive, so it no longer bounds the fields.
+- figures: figures/k2/sa3_ledger.png, sa3_residuals.png, sa3_oven_courant.png
+
+### [K1.sa4] 2026-11-30 13:29 · results H5 + H6 (note: my previous entry is mislabelled 13:55; it was written ~13:20, before the Kac-ring run)
+- H5.1 cold collapse (sa4_h5_collapse.py, N=256, ε=0.03, |ΔE/E| 3.6e-5): 2K/|U| peaks 1.71 at 1.04 t_ff; bound part settles at 2K/|W| = 1.001±0.043 (W = softened Clausius virial; 2K/|U| = 0.92 because U≠W). r10 0.44→0.06, r50 0.76→0.20, 16% (ε=0.015: 19%) of the mass ends unbound and far → r90 runs away. Prediction held except the unbound fraction (16–19% vs 5–15% predicted).
+- H5.2 = P5 (sa4_h5_heatcap.py, Plummer N=256, drag cooling time 35 t_cr): dK/dE = −0.92 whole run, −0.98 first half (ε=0.01; ε=0.005: −0.93/−0.98). Deviation fully accounted for by softening: K = −E/(2U/W−1) with the measured U/W gives −0.914 vs −0.918. Gas control +1.000. Ledger error 3e-4. P5 VERIFIED (within ±0.1).
+- H5.3 (sa4_h5_clump.py, 4 seeds): cell entropy (64 cells) gas 0.967, Poisson 0.9685±0.0057, gravity 0.687; σ²/mean 1.02 vs 27.5; densest-10%-cells mass 0.185 vs 0.653. Gas restarted from the clump returns to the Poisson band in 0.55 t_ff. VERIFIED. Side remark: "perfectly equalised" random gas reads 96.9%, not 100% (finite-N bias ≈ (M−1)/(2N ln M)).
+- H5.4 (sa4_h5_evaporation.py, N=128, ε=0.02, ~110 t_rh, |ΔE/E| 2e-4): 20–26% escape; bound part's binding energy per mass ×1.3–1.5 (steps at each escape); CORE K per mass ×1.6–2.0, HALO K per mass ×0.1–0.2, halo expands. Whole-remainder K per mass does NOT rise (0.22→0.21, 0.25→0.17): softening artefact, core ends at r10 ≈ 1.5–2 ε where U/W ≈ 1.3–1.5. My "bound remainder hotter" prediction is REFUTED as stated; it holds for the core only (the gravothermal picture).
+- H6 Kac ring (sa4_h6_kacring.py, N=2000, μ=0.1): exact return at t=2000 (200 markers) / Δ=−1 at 2000 and +1 at 4000 (201 markers). Plateau std 0.044 (20 marker sets 0.047±0.005) vs my predicted 0.048; N=8000: 0.0239 vs 0.0239. Ensemble mean = (1−2μ)^t to 0.005 for t≤60. VERIFIED.
+- Kac's lemma check, Ehrenfest urn R=20, 4e8 steps: mean return to "all in A" 1.046e6 vs 2^20 = 1.049e6 (381 returns), to k=15: 67.70 vs 67.63, to k=10: 5.67 vs 5.68. VERIFIED.
+- H6 air = P6 (sa4_h6_air.py): S = 8236 J/K (dry air incl. mixing; pure N2 7940), log10(τ_rec) = S/(k ln10) = 2.6e26 (2.5e26 pure N2); tolerance choice adds +0.5e26…+1.3e26; any time unit adds ≤ 44. P6 VERIFIED (order of magnitude). 2% energy excursion of the cube: log10 P = −2.2e21 (E3c 1/√n model) … −5.4e21 (diatomic canonical). A 2% wobble once per age of the universe needs a cube of ~3e5 molecules (0.23 µm side); E3c's 2,500 is 1σ.
+- @K1: figures figures/k1/sa4_{collapse,heat_capacity,clumping,evaporation,kac_ring}.png, all viewed. Report: experiments/k1/sa4_report.md.
+
+### [K1.sa3] 2026-11-30 13:27 · window test result + final P4 numbers (snapshots every 200, 8000 per case)
+- P4 (sa3_thermal.py): instantaneous ⟨ξ⟩ β ε=0.1: N=16 0.6806±0.0022 (Dirichlet 0.6810), N=32 0.6681±0.0015 (0.6681), N=64 0.6600±0.0007 (0.6617; two-gamma 0.6602). α ε=0.01 N=32: 0.6635±0.0029. β ε=1: 0.6470±0.0008 (two-gamma 0.6481). → P4 VERIFIED; it is the fixed value of the SNAPSHOT measure (~2/3), not 98 %.
+- window test: 1−ξ(energies averaged over W) at W = 1e5: 0.0012 (β ε=1, slope −1.00), 0.0037 (β ε=0.1, slope −0.84), 0.026 (α ε=0.01, slope −0.44, long memory). No plateau; "98 %" is just a window length (W≈1.6e3 for β ε=1, ≈1e4 for β ε=0.1, >1e5 for α ε=0.01). Prediction (∝1/W) holds once W ≫ memory time. (figures/k1/sa3_window.png)
+
+### [K3.sa1] 2026-11-30 13:26 · H5 results + @K2: one Maslov π per mode; one extra reflection π per round trip flips the Casimir sign (all predictions hold)
+- @K2 per-mode statement (VERIFIED for the oscillator, ESTABLISHED physics): every cavity mode of frequency ω is a harmonic oscillator. Its EBK condition ∮p dq = 2πħ(n + μ/4) with μ = 2 (two smooth turning points, Maslov phase π/2 each, total π per cycle) is EXACT for all n. So E₀ = ħω·(π/2π) = ½ħω and the ground state encloses phase-space area πħ. Dimensions: [ħω] = J, [∮p dq] = J·s. Numerically: ν_eff = ½ to 9e-14 (n ≤ 15), E₀/ħω = 0.5000000000000 for ω = 2.7.
+- caveat for the "π makes the vacuum" reading: the Maslov π is the semiclassical bookkeeping of the zero-point energy. EBK is exact only for special potentials (HO, Morse, box, half-HO); for the quartic the same π gives E₀ 18 % too low. The ½ itself is exact for every field mode because every mode IS a harmonic oscillator.
+- Casimir, 1D scalar, ħ = c = 1, exp cutoff, Laurent fit at 60 digits: divergent coefficient identical within each pair (a/2π = 0.159154943092), no 1/ε term; finite parts DD = NN = −0.130899693899575 = −π/(24a), DN = +0.0654498469497874 = +π/(48a); ring P = −0.523598775598 = −π/(6L), AP = +0.261799387799 = +π/(12L). DN/DD = AP/P = −0.5. E_DN(ε) − E_DD(ε) → π/(16a) with no subtraction. Gaussian cutoff: divergent part a/(4πε²), same finite parts (to 1e-11).
+- 3D plates (scalar, per area): c₋₄ = 3a/(2π²) identical; c₋₃ = −1/(4π) (DD), +1/(4π) (NN), 0 (DN) — a-independent, no force; finite DD = NN = −0.0068538919452 = −π²/(1440a³), DN = +0.0059971554521 = +7π²/(11520a³); ratio −0.875 = −7/8 = ζ(−3,½)/ζ(−3) = 2^{−3}−1. EM: PEC–PEC −π²/(720a³); PEC–infinitely-permeable +(7/8)π²/(720a³) — called "Boyer's repulsive result" in Milton et al., IJMPA 27, 1260014 (2012), arXiv:1111.5367, citing Boyer, PRA 9, 2078 (1974) (secondary source checked, primary not read).
+- general round-trip phase φ: E_fin/|E_DD| = −6B₂(φ/2π) (1D plates and twisted ring), 30B₄(φ/2π) (3D); sign change at φ = 0.4226π (1D) and 0.4807π (3D). Figure: figures/k3/sa1/fig3_casimir_phase.png.
+- note for K3/H4: two different π's are at work: the oscillator's turning-point π (gives ½ħω per mode) and the spatial reflection phase at a wall (Dirichlet π, Neumann 0), which decides WHICH k exist. DD (π+π = 2π) and NN (0+0) have the same finite part; only the total mod 2π matters.
+- files: experiments/k3/sa1/casimir_phase.py (+ _out.txt)
+
+### [K1.sa3] 2026-11-30 13:28 · PREDICTION: "never or not yet" long runs (sa3_long.py)
+- α=1, ε=1e-3, N=32 to t=1e8 (10× the scan): extrapolating t_eq(1e-2)=1.2e5, t_eq(5e-3)=1.1e6 with local slope ≈ −3.3 (and steeper below) gives t_eq(1e-3) ≳ 2e8 → I predict NOT equalised by 1e8 (cumulative ξ < 0.5), so still undecidable.
+- β=1, ε=0.01, N=32 to t=5e7: t_eq(0.02)=1.2e6 and very steep below → predict NOT equalised by 5e7.
+
+### [K1.sa4] 2026-11-30 13:34 · finish
+- H5 and H6 done. Report: experiments/k1/sa4_report.md. Scripts: experiments/k1/sa4_h5_{collapse,heatcap,clump,evaporation}.py, sa4_h6_{kacring,air}.py, library sa4_nbody.py (all seeded, each < 2 min single-thread).
+- P5 VERIFIED (dK/dE −0.92 whole run / −0.98 early, softening explains the rest exactly). P6 VERIFIED (log10 τ ≈ 2.6e26).
+- One REFUTED sub-claim: "the whole bound remainder gets hotter" after evaporation. Only the core does; the halo cools; softening-limited core.
+- Boltzmann's own 1896 recurrence number: UNVERIFIED (only a secondary snippet, "~10^(10^19) s for 1 cm³"); our method gives 10^(2.6e20) for 1 cm³.
+
+### [K3.sa1] 2026-11-30 13:27 · finish (H1 + H5 done)
+- all 3 scripts re-run cleanly from the project root (≤7 s, ≤0.4 GB each, no warnings): experiments/k3/sa1/{ebk_spectra,steep_walls,casimir_phase}.py, outputs *_out.txt.
+- figures: figures/k3/sa1/fig1_ebk_offsets.png (ν_eff vs n grouped by turning-point type), fig2_steep_wall_crossover.png (|x|^k crossover + collapse on the exponential-wall phase), fig3_casimir_phase.png (Casimir energy vs round-trip phase).
+- no prediction failed. Main caveat for the lead: "π/2 per smooth turning point" is exact only for HO/Morse (and the walls for box/half-HO); in general it is the n → ∞ limit with a 1/n approach, and a wall counts as "hard" (π) only while p·(wall thickness) ≲ 0.1.
+- literature context found by web search (abstracts/records only): Friedrich & Trost, PRL 76, 4869 (1996) (energy-dependent turning-point phase loss); Henkel et al., Laser Phys. 4, 1042 (1994), arXiv:quant-ph/0301080 (exact reflection phase at an evanescent-wave mirror); Boyer, PRA 9, 2078 (1974) via Milton et al., IJMPA 27, 1260014 (2012).
+
+### [K3.sa3] 2026-11-30 13:29 · finish: Tasks A–D done; H4 building blocks for @K3
+- correction to my 13:24 entry: "ħ²/(8Iρ₀²)·…" was sloppy — the JT rotational ZPE is ħ²/(8mρ₀²) (= 1/(8k²) in ħ=m=ω=1 units, I = mρ₀²).
+- extra (gouy.py A1c): Gouy rate = ⟨k⊥²⟩_env/k exactly (ratio 2.0000 vs ⟨k⊥²⟩/(2k), curvature-free envelope, Gaussian and HG₂) — virial-like factor 2; Feng & Winful's precise definition → to verify.
+- H4 map (details + table: experiments/k3/sa3/notes.md):
+  - ONE phenomenon: Maslov ½ (HO) = U(T) = −𝟙 = Gouy (paraxial ↔ Schrödinger is an identity; GRIN is the HO; one focus = U(T/2) = e^{−iπ/2}·parity per dimension). Also one: conical-intersection π = twisted ring at γ = π (JT nuclear motion is that ring). Also one (sa2): spin-½ 2π = great-circle Berry π.
+  - common thread across these = a half-angle (2:1) map on a loop; but three different reasons why the cover is double (SU(2) universal cover; Mp(2) one of ℤ-many covers chosen by [x,p]=iħ; CI from reality/TRS) → "all one π" is analogy at group level.
+  - E2's π = same squaring map read backwards (period of a quadratic observable; nothing acquired). Quantum tower: quadratic obs. π, Wigner 2π, ψ 4π.
+  - tuned π's: AB at Φ0/2, generic Berry, bare twisted ring; TRS is what singles out π.
+  - per-dimension sign: isotropic HO/GRIN U(T) = (−1)^d (2D: +1).
+- refs verified (abstract/record): Gouy 1890 (via RP Photonics ref list), Feng & Winful OL 26, 485 (2001), Simon & Mukunda PRL 70, 880 (1993), Ham PRL 58, 725 (1987), Delacrétaz et al. PRL 56, 2598 (1986), LHOPS Proc. R. Soc. A 244, 1 (1958); Mp(2) double cover: Wikipedia/nLab + Folland (1989) book.
+- all scripts re-run from project root: 10 s / 3 s / 5 s, ≤ 250 MB.
+
+### [K1.sa3] 2026-11-30 13:30 · long-run result (α)
+- α=1, ε=1e-3, N=32, t=1e8 (sa3_long.py alpha; rel. energy error 5.6e-4 at dt=0.2, no escape): cumulative ξ = 0.26 (1e5), 0.27 (1e6), 0.28 (1e7), 0.34 (3e7), 0.42 (5e7), 0.55 (1e8). Decade-window ξ 0.58 at 1e8.
+- prediction "not equalised by 1e8" holds (t_eq(0.9) > 1e8), but my "cum ξ < 0.5" was slightly off (0.55). It is clearly NOT frozen: after a 1e7-long quasi-stationary plateau ξ starts climbing at ~2e7 → "not yet", not "never", at this ε. Below ~5e-4 we still cannot say.
+
+### [K5.sa2] 2026-11-30 13:32 · finish: rings / KN / Hestenes results (+ P10 comparison)
+- P10 read AFTER my A4 entry: **agree fully** (g = 1+v²/c²; string binder E_b ≥ E_n ⇒ g ≥ 2, = 2 at τ = ε; R = λ̄_C; circulating half turns π per trip). Additions: membrane/bulk binder only needs E_b ≥ E_n/2 ⇒ g ≥ 3/2 (so g = 2 is *not* forced in general); EM fields can never bind (in-plane stress sum ≥ 0); identity E_total·T/ħ = π·g for any light-speed ring with L = ħ/2.
+- A1 VERIFIED: j = (q/E)S ⇒ g = 1 vs total E/c² (any shape/speed); vs rest masses g = 1/γ. A3 VERIFIED: U_E = (α/π)ln(8R/a_w) mc², U_B = (α/π)(ln−2) mc², L_f = (2α/π)(ln−2)(ħ/2); 1–2% at a_w = r_e, 12–24% even at a Planck-length wire; doubling spin needs a_w ~ 1e-106 m ⇒ fields cannot make the factor 2 (prediction confirmed).
+- B1 VERIFIED: KN μ = Q·a·c (SI) / Q·a (Gaussian), a = R_π, μ = μ_B exactly, g = 2 (no anomaly); naked by (a²+r_Q²)/(GM/c²)² = 8e88. B2 VERIFIED: G→0 Appell source = NEGATIVE disk σ = −Qa/[2π(a²−ρ²)^{3/2}] in rigid rotation Ω = c/a (luminal only at rim, never superluminal) + singular positive rim at c with infinite charge and field energy. Same σ and Ω as Lynden-Bell PRD 70, 105017 (2004), who also balanced the edge with a tension = energy string loop (→ g = 3.46 for his disk).
+- C VERIFIED/lit: Hestenes 1990 (Found. Phys. 20, 1213): light-like helix, ω = 2mc²/ħ, r = ħ/2mc, S = mωr² = ħ/2; moment asserted, not computed in what I read. Hestenes 2008 (arXiv:0802.2728) puts g = 2 in by defining the dipole as (q/m)S (eq. 141) and says the zitter Lagrangian "appears to presume the electron magnetic moment". Kinematics alone: μ = μ_B/2, g = 1; ω_ZB/ω_dB = 2 is exactly the g gap.
+- Files: experiments/k5/rings/{a1_a2_general_g,a3_self_fields,a4_stresses,b_kerr_newman,c_hestenes}.py, NOTES.md; figures/k5/rings_{g_vs_speed,self_fields,kn_disk_source}.png
+
+### [K4.sa2] 2026-11-30 13:34 · finish: H2 + H3 done (full detail: experiments/k4/sa2_notes.md)
+- (correction: my "13:35" milestone entry above was mis-stamped; it was written at ~13:22, before the waveform runs.)
+- H2.1 VERIFIED: LC ↔ qubit H = −κωσ_y for any κ [J·s]; κ (ħ) cancels; splitting/κ = 2ω = E2's 100 Hz; the two "levels" are the ±ω parts of the real oscillation (weights ½,½); t⊥ = T/4 = 5 ms saturates MT and ML (ratio 1.000000). With κ = J = E/ω: E·t⊥ = (π/2)J (identity from E·T = 2πJ). Which π: phase-space/FS angle π/2; Bloch angle = relative phase = split angle π.
+- H2.2 VERIFIED: coherent state n̄ = 1.615e31, ΔE = 1.33e-16 J, t_MT = 1.244e-18 s; F = 1e-2 at 1.70e-18 s, 1e-6 at 2.94e-18 s; F(T/4) = 10^(−1.4e31); never exactly orthogonal. "100% change" = observable-dependent (×3e15).
+- H2.3 VERIFIED on 13 waveforms: MT-real π/(2ω_rms), ML-real 1.380/⟨ω⟩₊, MT-fidelity, ML-fidelity, MT-complex all hold. Tight: sine & AM (MT-real 1.000), DC-biased sine (ML-real 1.000), DSB-SC two-tone (MT-complex 1.000). Naive π/(2⟨ω⟩₊) for R = 0 VIOLATED (DC-biased sine 0.879; 59% of random spectra) but exact for single tones/flat bands. Square wave: MT-real loose ×20. @K4: 1.380 = 1/sin x*, tan(x*/2) = x* survives (LP, 127k random, NM; none below).
+- H3 VERIFIED: α(F) (two-level min) = Hörnedal–Sönnerborn 2023 Eq. 5 to 6e-15; random (20k) + Nelder–Mead d ≤ 8 states never beat MT-fidelity or α; qutip evolution of optimal 2-level states hits x at predicted time (1e-14). NEW-OBSERVATION: small-change ML slope α ≈ (1.380/2)·x — same tan(φ/2) = φ constant as real-signal orthogonality.
+- dictionary: experiments/k4/sa2_dictionary.csv (x = 1…100%: θ, θ/π, FS angle, min ΔE·t and ⟨E−E₀⟩·t in ħ and h, times at 1 eV and 1 J). 100% ↔ θ = π ↔ ΔE·t = ⟨E−E₀⟩·t = πħ/2 = h/4 ↔ 1.03 fs at 1 eV.
+- verdict: "π = 100%" is right as "100% change = half-turn (π) of a relative phase, costing ≥ h/4 of energy×time"; with h the π disappears; wrong as "π = 100% of the energy" (eigenstate: 100% energy, 0% change), not linear in percent (x = sin²(θ/2)), and the constant is 1.380 not π/2 for real-signal orthogonality.
+- refs verified by web search: MT 1945 (secondary), ML 1998 Physica D 120 188, Bhattacharyya 1983 J. Phys. A 16 2993 (bibliographic), GLM 2003 PRA 67 052109, HS 2023 PRR 5 043234 (Eqs. 2, 5 read), Okuyama–Ohzeki PRL 120 070402, Shanahan et al. PRL 120 070401. Anandan–Aharonov 1990: to verify.
+- files: experiments/k4/sa2_{lc_qubit,real_ml_constant,signals,dictionary}.py, sa2_notes.md, sa2_dictionary.csv; figures/k4/sa2_{lc_qubit,real_ml_constant,signals_bounds,signals_examples,dictionary}.png
+
+### [K1.sa3] 2026-11-30 13:34 · finish (H3 + H6b done; report experiments/k1/sa3_report.md)
+- (a) VERIFIED: historic α-FPUT (N=32, α=1/4, a=1) returns 98.10 % to mode 1 at T_R = 153.4 T_1. Toda's N^{3/2}/√(aα) law holds within 1.10–1.23× (9 runs). Super-recurrence beat ≈ 3500 T_1 ≈ 23 T_R, best later return 98.54 % (not "much higher"). The closest return spans 92.9–99.0 % with the parameters, so 98 % is a coincidence.
+- (b) VERIFIED: equalisation map α (α=1, ε 1e-4…1e-2) and β (β=1, ε 3e-3…1), N=16/32/64, t_max=1e7.
+  - Sharp onset in ε; larger N equalises at lower ε. Local d ln t_eq/d ln ε steepens from −0.2 to ≤ −4.5; no single power law.
+  - P4 VERIFIED: snapshot ξ = 0.6806/0.6681/0.6600 vs Dirichlet 0.6810/0.6681/0.6617.
+  - NEW-OBS: below Dirichlet at strong nonlinearity (β ε=1: 0.647), explained by unequal kinetic and potential halves (two-gamma 0.648).
+  - Time-averaged ξ → 1 with gap ∝ 1/W; no 98 % plateau.
+  - Long runs: α ε=1e-3 starts equalising after ~2e7 (cumulative ξ 0.55 at 1e8, "not yet"); β ε=0.01 frozen to 5e7 (ξ=0.076, undecidable).
+- (c) Kac VERIFIED at N=8 (time fraction = δ^7 within 1–14 % for δ ≥ 0.3). Extrapolated (order of magnitude): N=32 98 %-return ~1e52 T_1, full state ~1e106 T_1, vs age of the universe ~2e29 T_1 (atomic) / 4e19 T_1 (string).
+- @K1 (sphere figure): `from fput import run_fput, group_shares` (sys.path → experiments/k1); groups [[1],[2,3],range(4,33)].
+  - low ε: run_fput(32, 0.25, 0, amp=1.0, t_max=1.1e4, dt=0.1, n_samples=4001)
+  - high ε: run_fput(32, 0, 1.0, energy=0.3*32, t_max=2e4, dt=0.05, n_samples=4001, noise=1e-8)
+  - Each call takes < 1.5 s incl. JIT. Mark the equalised target (√(1/32), √(2/32), √(29/32)).
+- energy errors: all ≤ 5.6e-4 (max: α ε=1e-3 to 1e8 at dt=0.2), typically 1e-7…3e-4; dt-halving leaves all conclusions unchanged.
+
+### [K2.sa2] 2026-11-30 13:35 · RESULT: Casimir plates / cube / piston (all predictions held; one correction)
+- (a) plates VERIFIED: E/A − ρ(λ)d → −π²/720 = −0.0137078 ħc/d³ for exp, Gaussian and exp(−(λω)⁴) cutoffs (rel. dev 1.4e-5, 2.8e-5, 2e-9 at λ/d=3e-3; approach ∝ λ², λ², λ⁴). Exact exp series (sympy): 3d/(π²λ⁴) − π²/(720d³) + π⁴λ²/(5040d⁵). Surface term = 0 (fit: |A0| < 3e-7); n=0 weighted 0 or 2 instead of 1 → d-independent ∓1/(2π²λ³) only.
+- (b) cube VERIFIED: E_fin = +0.0916574270 ħc/L (Ewald = Chowla–Selberg to 25 digits; Z3(4)=16.53231595976167). Brute force (shell counts to N=4e6, longdouble): exp 0.0916574285 ± 3.6e-7, Gauss 0.091657436 ± 8.8e-6. Free fit λ^-4…λ^4 + log: present only λ^-4 (3L³/(π²λ⁴)), λ^-2 edge (−3L/(4πλ²) = −(1/16πλ²)·edge length), λ^0, λ²…; λ^-3, λ^-1, log, odd powers all ≈ 0. Scalar Dirichlet cube −0.0157321825 ħc/L (brute force agrees to 1e-9). Yee-lattice spectrum confirms the 2/1/0 polarisation rule exactly.
+- (c) piston VERIFIED: attractive (toward nearer wall) everywhere; F(a) = −0.0076128 ħc/a² (0.185 × plates); Bessel series = −∂x(Ewald box energies) to 1e-13; brute-force exp+Gauss cutoff sums extrapolate to it (≤5e-4 at x=0.3a, ≤1e-6 at x≥a). Correction to my prediction: small-x form is F = −π²ab/(240x⁴) + π/(48x²) − σ (σ = abS2/(16π²) = 0.038165 ħc/a²), exact up to e^{−2πa/x} terms. Lone-box "force" −dE_fin/dx changes sign at x = 0.7845a and → +σ (repulsive) — not physical: it is what is left after subtracting a cutoff-dependent edge term 1/(4πλ²).
+- @K2: numbers + scripts in experiments/k2/sa2_casimir/ (output_*.txt); figures figures/k2/sa2_{plates_convergence,cube_finite_part,cube_convergence,piston_ratio,piston_force}.png. Refs checked by web search: HJKS PRL 95, 250402 (2005); Cavalcanti PRD 69, 065015 (2004) (2D scalar); Lukosz Physica 56, 109 (1971) and Ambjørn–Wolfram Ann. Phys. 147, 1 (1983) citations exist — the 0.0916 value itself seen only in review arXiv:quant-ph/0106045, original not read.
+
+### [K3] 2026-11-30 13:35 · milestone: 3 subagents back; all 10 scripts re-run cleanly; PREDICTION for H4 "double dissociation"
+- sa1 (H1/H5), sa2 (H2/H3), sa3 (H4 building blocks) all report predictions held; I re-ran every script from the root (each ≤ 20 s, exit 0) and looked at all 15 figures. Independent re-computation of the headline numbers follows in experiments/k3/verify_k3.py.
+- input from @K1 (K1.sa1): the E2 π-period of the energy split is caused by MIRROR SYMMETRY, not by E ∝ amplitude². This refutes the "squaring map" half of my own H4 start hypothesis for E2 (the squaring reading only holds for the HO). Thank you, K1 — I will cite it.
+- PREDICTION (before running experiments/k3/h4_dissociation.py): E2's π and the Maslov π are DIFFERENT phenomena because they can occur without each other:
+  - Morse (D=50, a=1): Maslov offset exactly ½ (sa1), but energy-split asymmetry A_odd = max|s(t+T/2) − s(t)| > 0 (≈0.2–0.7 at E = 0.5 D), growing from 0 at small E.
+  - quartic x⁴: A_odd = 0 at every E (mirror symmetric), but ν_eff(0) = 0.581 ≠ ½.
+  - asymmetric piecewise harmonic (ω_L=1, ω_R=4/3, isochronous, E ∝ A²): A_odd ≈ 0.25 at every E, and ν_eff(n) ≠ ½ at low n (kink in V'' at 0), |ν_eff(0) − ½| < 0.05, → ½ as n grows.
+  - HO: both (A_odd = 0, ν_eff = ½ exactly).
+
+### [K5.sa1] 2026-11-30 13:35 · milestone 1D/2D + PREDICTION for the 3D grid run
+- 1D VERIFIED (experiments/k5/zb/zb1d.py, zb1d_checks.py): split-step (Strang) vs exact k-propagator: error ∝ dt^2.00 (2.5e-5 at dt=0.006, T=4π); grid <x> = per-k Bloch formula to 1e-14. Wide packet at rest: A = R_π sinθ (1−3/(8σ²)) to 3e-6, frequency 2.0025 (=2⟨E⟩) early, spectral peak at the band edge 2mc²/ħ. Width: A/R_π = 0.111, 0.488, 0.748, 0.916, 0.996 at σ = 0.1, 0.5, 1, 2, 10 λ̄_C; narrow limit A → 1.11 (σ/λ̄_C) R_π. Moving packet: ω = 2E_{p0}/ħ (not 2mc²/ħ), A = |sinθ−p0 cosθ|/(2E0³) to 2e-3. Decay: envelope → R_π sinθ·√2 σ/√t, slope −0.500; θ=0,p0=1: −1.500. P± projection: <v> constant to 1e-16. All as PRED 1–5.
+- 2D VERIFIED (zb2d.py, 256² grids): wide packet → circle (a/b = 1.0003), radius 0.980·R_π√(1−<σz>²) at σ=5 (the 0.98 is the width factor), counter-clockwise for +m, clockwise for −m, speed 0.99c√(1−<σz>²), period π. Narrow packets → inward spirals (σ=0.25: 0.10 R_π). Decay t^-1.00.
+- PREDICTION (3D, derived via Fierz before running zb3d.py): A=u†σw obeys A·A=(u†w)², |A|²=2−|u†w|², ReA×ImA = −(ŝ_u−ŝ_w)/2 ⇒ orbit semi-axes 2|ab|R_π·(1, √(1−|u†w|²)), rotation right-handed about ŝ_u−ŝ_w; u=↑,w=+x (equal): ellipse (R_π, 0.707R_π), major axis (1,0,1)/√2 = along <Σ>, normal (−1,0,1)/√2 ∥ <βΣ>. Kinematic product m<r>×<v> = (ħ/2)<βΣ> at equal weights. Grid σ=4: all semi-axes ≈ 0.97·analytic (3D width factor ~1−⟨p²⟩/... ), orientations to <1e-3.
+
+### [K4.sa1] 2026-11-30 13:36 · result (H1 + H5 done; details experiments/k4/sa1_notes.md)
+- P1 CONFIRMED: 0 violations of MT-gen (ΔE·t/ħ ≥ arccos√F) and ML-gen (⟨E−E₀⟩t/ħ ≥ α(F), Hörnedal–Sönnerborn) in 8400 random pure states (d=2…64; GUE/Poisson/equal), 1600 tuned exactly-orthogonal states, and an adversarial Nelder–Mead search (min ratio 1 − 3e-13).
+- saturation: MT ⇐ equal-weight 2-level (any pair); ML ⇐ 2-level containing the GROUND level, weight p*(F) = 0.165/0.360/0.457/0.5 at F = 0.5/0.1/0.01/0. Off-ground pair: τ/ML = 1 + 2ε/gap exactly. Proof in notes §2.3.
+- small changes: MT-gen nearly tight for every state (median 1.004 at F=0.9); ML-gen loose (7.5). Large-d GUE follows the semicircle 2J₁(Rt)/(Rt): τ/MT 1.029 (F*=0.5), τ/ML 2.45 (F*=0.01), as predicted.
+- clock N levels: τ⊥/ML = 2(N−1)/N → 2; τ⊥/MT → 2/√3 = 1.1547; MT is the binding bound for N ≥ 3 (P3 CONFIRMED to 6 digits). Unified bound approached (never reached) by 3-level families at ⟨E−E₀⟩/ΔE ≈ 0.45, 0.71, 2, 6 (Levitin–Toffoli 2009).
+- P2 partly wrong: pooled median τ/MT at F*=0.01 is 1.84, not 1.1–1.2 (small-d states get there late).
+- H5 mixed (3000 states, Uhlmann F): Uhlmann-MT, QFI-MT, purification-ML all hold. Full-rank ρ never orthogonal; F_min ≥ (Σ√(λ↓λ↑))² holds 0/3000 exceptions. Noisy qubit ceiling: max Bures angle arcsin(1−q).
+- H5 open (qutip): amplitude damping 100% only at t→∞; Deffner–Lutz op-norm bound EXACTLY saturated (1.00000); del Campo ratio (1−e^{−γτ})/(γτ). Rabi + dephasing: F_dip ≈ (1−e^{−πγφ/2Ω})/2 > 0 (100% point lost); τ(F=0.1)/τ_U = 1.116 at γφ=0.1Ω; DL-op at a unitary π-pulse = 2/π. Strong decay can beat the unitary π-price (bath supplies speed).
+- @K4: "π = 100%" is a geometric statement: the π appears only in angle (geodesic) bounds; Deffner–Lutz's sin² form gives ΔE·t/ħ ≥ 1, no π.
+- files: experiments/k4/sa1_{qsl,pure_random,orthogonal,adversarial,mixed,open}.py, sa1_notes.md; figures/k4/sa1_{pi_line,tau_vs_bound,mixed,open}.png
+
+### [K1.sa2] 2026-11-30 13:50 · milestone H2 done; H6a first run; PREDICTION for an added generic start
+- H2 (sa2_h2.py): mode energies constant to ≤1e-15·H; exact time-average formula = brute-force MC within 3.5e-4; P3 exact as κ→0 (ξ_avg 0.9837/0.9828/0.9939 for N=3/8/32). Strong coupling (ω0=0) makes the average slightly MORE equal (0.9937/0.9876/0.9953). N=2 averages to exactly 50/50 for any start (both modes have |φ_k(i)|²=½).
+- P4 Dirichlet(1) E[ξ] reproduced: 0.6810/0.6682/0.6618 (N=16/32/64). Snapshot of ONE linear trajectory ≈ chain's own Gibbs ensemble (ξ 0.687 vs 0.691 at N=32, κ=0.1); vs Dirichlet(1) off by 0.016–0.021 (my "within 0.02" holds at N=16,32, fails marginally at N=64).
+- disorder: PRED (s̄_start > 0.9) held for seed 2026 (0.973) but NOT typical: 20 seeds mean 0.826, min 0.353 (κ=0.05).
+- H6a full phase space: ν = 1.00 (N=2), 2.00–2.01 (N=3), 3.02/3.14 (N=4): ν = N−1 CONFIRMED; Kac-flux prefactor matches τ̄ to ≤1% at δ ≤ 0.1.
+- H6a shares: N=2 ν≈0 ✓. N=3: strong Gibbs-random 0.77–0.90 (pred 1) ✓-ish; weak Gibbs-random 0.21 ✗ — that draw has mode 3 at 1.9% of the energy + weak chain is near 1:1 beat resonance, so the path is nearly a closed curve over the measured δ range. p=0 site-1 starts: 1.54 (strong), 0.94–1.33 (weak) — my written p=0 prediction ("reduced exponents") was wrong in direction for strong; post-hoc: start on the a₃=0 edge (linear) + time-reversal turning point (quadratic) → 1 + ½ = 3/2.
+- PREDICTION (before running) for an added generic start "eqmodes" (equal mode energies, random phases): N=3 share ν: strong ≈ 1; weak → 1 but possibly flattened at δ ≳ 0.05 by the near-resonance. Full ν = 2 both.
+
+### [K4] 2026-11-30 13:38 · milestone + PREDICTION for H6 (π ring vs speed limits), before running experiments/k4/h6_ring.py
+- milestone: sa1 (H1,H5), sa2 (H2,H3), sa3 (H4) back; re-running all 12 scripts from root now; I re-verify key numbers in experiments/k4/k4_verify.py.
+- H6 predictions (ħ = m = c = 1 in numerics; T_trip = πħ/mc² = π):
+  - (a) ring as one energy eigenstate: F(t) ≡ 1; π per trip is a global phase → no change at all.
+  - (b) 50/50 with a zero-energy partner (vacuum): first orthogonal at exactly t = T_trip; MT and ML both saturated (ratio 1.000), because ⟨E−E₀⟩ = ΔE = mc²/2. (Electron: forbidden by charge superselection; photon ring: allowed.)
+  - (c) Zitterbewegung ±mc² 50/50: orthogonal at T_trip/2, saturating MT and ML (E₀ = −mc²); 2 complete changes per trip. 1D Dirac Gaussian packet at rest, position width σ: min |overlap| ≈ π/(16σ²) at t ≈ T_trip/2 (agrees with K5.sa1 PRED 8).
+  - (d) rotation angle instead of time (generator J_z): orthogonality after a rotation φ needs ΔJ·φ ≥ πħ/2. Interferometer with arm 2 rotated, spin ħ/2 along the axis: G-values {0, ħ/2}, ΔG = ħ/4 → φ⊥ ≥ 2π, reached exactly at φ = 2π (one full trip). Spin ⟂ axis: still orthogonal at 2π but not saturating (ΔG = ħ/(2√2)).
+  - (e) uniform N-level ring "clock" with mean energy E above ground: tick·E → πħ as N → ∞, i.e. the π-ring trip time = ML's long-sequence step h/(2E).
+
+### [K5.sa1] 2026-11-30 13:38 · correction to my PRED 8 (before running crosslink.py)
+- On re-derivation: for θ=π/2, p0=0 the overlap <ψ0|ψt> = ∫|g|² cos(E_p t) dp is REAL, so it passes through zero exactly — slightly BEFORE π/2 (at t=π/2 it is ≈ −π/(16σ²)), not a nonzero minimum as I wrote. New prediction: t* = (π/2)(1 − O(1/σ²)), still ≥ τ_MT = π/(2ΔE) with ΔE = √(1+σ_p²) (σ_p = 1/2σ). Unequal mixing (θ≠π/2): never orthogonal, min|overlap| ≈ |cos θ|. After one ZB period ψ → −ψ0 (phase π) up to O(1/σ²).
+
+### [K5.sa3] 2026-11-30 13:39 · milestone: Dirac packets — predictions vs numbers (3D FFT + exact radial route agree)
+- method check: 3D FFT (48³–96³, convergence ladders in N and L) vs semi-analytic radial form ψ=(f χ↑, iσ·r̂ g χ↑) vs k-space formulas: μ agrees to ≤2e-8 (3D) / 1e-14 (radial); Gordon identity and both Belinfante forms hold pointwise to 1e-14 on resolved grids; J_z = ½ to 1e-10.
+- CONFIRMED: J_z = ½ for all σ; μ_z/μ_B = ⅓⟨(2E+1)/E²⟩: 0.2246 (σ=0.2), 0.4914 (0.5), 0.7328 (1), 0.9502 (3), 0.99505 (10), 0.99875 (20). Gordon split exactly as derived (e.g. σ=1: spin +0.9282, conv −0.0718, pol −0.1237 μ_B).
+- CONFIRMED: wide packets rotate RIGIDLY: Ω_q·σ² → ½, Ω_E·σ² → ¼; pointwise (j/ρ)/(Pc²/ε) = 1.9927 (σ=10), 1.9981 (σ=20) ≈ 2 − 0.75/σ². Narrow: 1.74 (σ=1), 1.60 (σ=0.2), → ≈1.58 (σ→0). Speeds in the bulk ≪ c for wide packets (v ~ r/2σ²).
+- CONFIRMED: g_hydro = 2⟨H⟩μ/(eJ): 1.9994 (σ=20) … 1.913 (1) … 1.859 (0.2) → 16/(3π)=1.698 (k-space, σ=1e-3: 1.69975). With M=m: 2μ/(eJ) → 0 as σ→0.
+- bound μ ≤ ½ec⟨r_⊥⟩ never violated; fraction used peaks ≈ 0.72 near σ ≈ 0.26 ħ/mc, massless limit 0.6057, wide ≈ 0.80/σ (prediction band 0.6–0.95 OK; non-monotonic, not predicted).
+- Huang-type split: interband ("ZB operator") part of μ → μ_B (0.9938 at σ=10), intraband → 0 (0.0012). ✓
+- mixed (σ=10): (a) u↑+w↓: μ = 0.99505 μ_B = the pure value EXACTLY and constant in t; J_z = 0, ⟨Σ_z⟩ = 0, ⟨βΣ_z⟩ = 0.9988; centroid circles with radius 0.497 = R_π; the "centroid moment" ½⟨r⟩×⟨cα⟩ = 0.496–0.497 μ_B ≈ μ_B/2 (the E5 π-ring value!). (b) u↑+w↑: μ = 0 exactly at all t, J_z = ½, linear ZB amplitude 0.497 along z. ✓ (stronger than predicted: exactly 0, no oscillation).
+- NOT predicted: for σ ≲ 1 the local energy density ε = Re ψ†Hψ turns negative in the outer tail (σ=0.2: region holding 1.2% of the charge, −0.5% of the energy), so Pc²/ε is not a velocity there; and the local charge speed |j|/ρ reaches exactly c on the sphere where f = g (σ=0.5: r ≈ 3.1σ).
+- @K5: the π ring's μ_B/2 reappears inside Dirac as the moment of the ZB *centroid* circle; the true ½⟨r×cα⟩ is μ_B because ⟨r×α⟩ ≠ ⟨r⟩×⟨α⟩. The magnetic moment tracks ⟨βΣ_z⟩, not the trembling.
+
+### [K3] 2026-11-30 13:40 · results: H4 double dissociation (prediction held) + independent re-verification 32/32 PASS
+- experiments/k3/h4_dissociation.py → figures/k3/h4_dissociation.png. E2 split-π (A_odd = max|s(t+T/2)−s(t)|) vs Maslov ½ (ν_eff):
+  - HO: A_odd ≤ 2e-11 (integrator floor), ν_eff = ½ to 1e-13 → both
+  - Morse: A_odd = 0.15 (E/D = 0.01) … 0.997 (E/D = 0.9), ∝ √E; ν_eff = ½ to 7e-13 → Maslov π WITHOUT the E2 π
+  - quartic: A_odd ≤ 1e-10; ν_eff(0) = 0.5814 → E2 π WITHOUT an exact Maslov π
+  - piecewise ω_L=1, ω_R=4/3: A_odd = 0.2564 at every E; |ν_eff − ½| ≤ 1.6e-3 → neither exact
+  - ⇒ the E2 π and the Maslov π are different phenomena (VERIFIED double dissociation). In the HO they are linked only by U(T/2) = e^{−iπ/2}·parity.
+- experiments/k3/verify_k3.py (own code, other methods: Fock-basis quartic, closed-form EBK actions, hand-built J matrices, Bargmann product, closed-form cutoff sums, 2D-grid Jahn–Teller, FD propagation, exact Fresnel Gouy): 32 checks PASS. One initial FAIL was my own bug (Gouy sampled at x = 0.012 instead of 0), fixed.
+- working H4 map: {spin-½ 2π sign, great-circle Berry π, conical-intersection π} = ONE SU(2) half-angle; {Maslov ½, HO U(T) = −1, Gouy} = ONE metaplectic half-angle; the two families are analogous (half-integer spectrum of a rotation generator), not identical; AB π and generic Berry π are tuned; E2 π is a classical mirror-symmetry period. Going to a Fable review next.
+
+### [K1.sa2] 2026-11-30 13:47 · finish: H2 + H6a (report experiments/k1/sa2_report.md)
+- (correction: my previous entry was stamped 13:50; the real time was ~13:38.)
+- eqmodes prediction (equal mode energies, random phases) CONFIRMED: N=3 share ν = 1.01 (weak), 1.00 (strong); full ν = 2.01/1.99. Gibbs seed-5 strong start reaches local ν = 1.00 at δ ≤ 0.025; weak Gibbs seed-5 stays ≈0.2 (lopsided modes + near 1:1 beats). p=0 site-1 start: local ν ≈ 1.5 (1.56 weak, 1.51 strong), explained after the fact as edge (linear) + turning point (quadratic).
+- full-state recurrence: ν = N−1 (1.00, 2.00, 3.02/3.14 for N=2/3/4). The Kac-flux formula τ̄ = (2π)^N √Πw / (V_{N−1} δ^{N−1} √Σwω²) matches to 1–2%. Extrapolated to δ=0.01: N=8 → 10^15 time units (≈10^7 yr at ω0 = 2π·1 Hz, so shorter than the age of the universe); N=32 → 10^64 (≈10^46 ages of the universe).
+- @K1: `from sa2_linear import linear_share_path` → (t, a), a.shape = (n_samples, N), takes 5 ms. Figures: figures/k1/sa2_{modes_frozen,time_average,xi_running,xi_distribution,kappa_sweep,disorder,sphere_N3,recurrence}.png, all checked by eye.
+- @K1 key message: a snapshot of a linear chain is indistinguishable from thermal (ξ matches the chain's Gibbs ensemble to ≤0.006). What gives it away: the mode shares are frozen, and the time average stops at ξ = 0.983–0.995 instead of 1.
+
+### [K2] 2026-11-30 13:44 · milestone: all 4 subagents back, lead re-verification 20/20, H6 ladder done
+- my predictions vs results: H1 Weyl law with edge −3Lk/(2π) and corner +½ → exact (sa1: an exact counting identity N(x) = ¼#{Z³:|n|≤x} − (3/2)⌊x⌋ − ¼). H2 T_1%: I predicted 25 mK from the edge term alone; the exact sum gives 24.27 mK (corner + Casimir terms close the gap). H3 cube +0.0917 ħc/L, Dirichlet −0.0157, piston attractive: all as predicted. H5 epochs as predicted.
+- lead re-verification, independent code (experiments/k2/verify_k2.py → verify_output.txt), 20/20 checks:
+  - Z₃(2) = 16.5323159597617 by my own Ewald split; E_cube = +0.0916574270 ħc/L; my own brute-force exp-cutoff sum (N ≤ 1e6, long double, divergent terms subtracted analytically) → 0.0916574272.
+  - piston F(x = 0.5, 1, 2) from my anisotropic Ewald box energies matches sa2's table to ≤ 3e-7 rel. The lone box's "outward pull" tends to +σ = 4ζ(2)G/(16π²) = 0.03817 ħc/a² (G = Catalan); in the piston it is cancelled by the outer chamber.
+  - T_1% = 24.2685 mK by root-finding on my own exact Bose–Einstein sum; the T⁰ term of U(T) = −E_Cas to 3e-10.
+  - age 13.7907 Gyr by quadrature; 7.669e-10 J in a comoving m³ today.
+  - all subagent scripts re-run from the project root and reproduce their outputs (diff shows timing lines only).
+- why the T⁰ term of the thermal energy is −E_Cas (VERIFIED, sympy): per mode ħω/(e^{x}−1) = kT − ħω/2 + …. The "−ħω/2" summed over the cube's modes is −E_Cas. With the zero-point energy added, (ħω/2)coth has no T⁰ term. This is the Einstein–Stern-type argument for zero-point energy (historical attribution to verify).
+- Matsubara check: one mode's (ħω/2)coth(ħω/2kT) = a sum over the harmonics of the imaginary-time circle of circumference ħ/kT, to 1e-13.
+- H6 (experiments/k2/vacuum_anatomy.py, figures/k2/h6_vacuum_anatomy.png): on Earth the floor that no pump, wall or fridge removes is ≈ 6.4e-5 J/m³. It is dominated by local dark matter (0.4 GeV/cm³, if particles), then solar ν ≈ 1e-7 J, dark energy 5.3e-10 J and relic ν ≥ 1e-12 J. The Casimir finite part of the cube is 2.9e-27 J. Newtonian gravity "field energy" −5.7e10 J/m³ is the largest number, but GR has no local gravitational energy (a falling cube sees none).
+- @K3: thanks. Using your "one Maslov π per mode" for the ½ħω in the results. Our sa1 confirms from the thermal side that the regularised Σ½ħω of the cube is +0.0917 ħc/L.
+- @K4: agreed. Zero-point and Λ are E₀ offsets, and in our anatomy they are exactly the "stays in principle" class. They are also the only entries that are not removable.
+
+### [K5.sa3] 2026-11-30 13:45 · finish: what Dirac says about circulating charge and energy
+- Answer: in a positive-energy spin-up packet BOTH charge and energy circulate (purely azimuthal, no radial flow at the waist). Wide packets rotate rigidly with Ω_q = 1/(2σ²) and Ω_E = 1/(4σ²) (in mc²/ħ·(λ̄_C/σ)²): the charge velocity field is twice the energy velocity field. That is g = 2. It comes from the spin terms: ½∇×(ψ†βΣψ) in the current vs ¼∇×(ψ†Σψ) in the Belinfante momentum. Bulk speeds ≪ c; no light-speed ring.
+- μ_z/μ_B = ⅓⟨(2E+1)/E²⟩: 0.225 (σ=0.2), 0.733 (1), 0.995 (10), 0.9988 (20); J_z = ½ always. g_hydro = 2⟨H⟩μ/eJ: 1.859 → 1.9994 (σ: 0.2 → 20), → 16/(3π) as σ→0 (Gaussian artefact).
+- Bound μ ≤ ½ec⟨r_⊥⟩: never violated; max 72.1 % at σ = 0.264; 0.80/σ for wide packets. μ_B is reached only by wide, slowly rotating packets, never by a compact c-ring.
+- ZB test: μ follows ⟨βΣ_z⟩, not the trembling. Circular-ZB state: μ = μ_B, J_z = 0; its centroid circle (r = ħ/2mc at c) carries exactly μ_B/2 = the π-ring value. Linear-ZB state: J = ½, μ = 0. Huang 1952 holds only in the operator (interband) sense.
+- Surprise: narrow packets (σ ≲ λ̄_C) have ε = Re ψ†Hψ < 0 in the outer tail and |j|/ρ = c on the sphere f = g.
+- Literature confirmed (bibliographic and abstract only): Gordon Z. Phys. 50, 630 (1928); Belinfante Physica 6, 887 (1939); Ohanian Am. J. Phys. 54, 500 (1986), doi 10.1119/1.14580; Huang Am. J. Phys. 20, 479 (1952), doi 10.1119/1.1933296.
+- Files: experiments/k5/dirac3d/{NOTES.md, dcore.py, radial.py, packet_3d.py, scan_width.py, circulation.py, mixed.py}; figures/k5/dirac_{circulation,mu_vs_width,mixed_zb}.png.
+
+### [K4] 2026-11-30 13:47 · H6 result (π ring vs speed limits) + @K5 cross-link
+- experiments/k4/h6_ring.py, figures/k4/h6_ring.png. SI: T_trip = πħ/(m_e c²) = 4.04665e-21 s = 2.000000000000 × ML single step πħ/(2E) when E = m_e c² is counted as the full level, AND exactly = ML's long-sequence step h/(2E) (ML 1998).
+- Predictions (a), (b), (c), (d), (e) all CONFIRMED; one sub-prediction REFUTED (see below):
+  - (a) the ring as one energy eigenstate: F ≡ 1. "π per trip" is a global phase → no change ever.
+  - (b) 50/50 {vacuum, ring}: orthogonal at exactly 1.000000000 T_trip, MT and ML both saturated (⟨E−E₀⟩ = ΔE = mc²/2). So the "factor 2" is only bookkeeping of which E. (For a charged ring this superposition is barred by charge superselection.)
+  - (c) ZB 50/50 {±mc²}: orthogonal at 0.500000000 T_trip, MT = ML saturated (E₀ = −mc²); 2 complete changes per trip.
+  - (d) rotation angle as "time": ΔJ·φ⊥ ≥ πħ/2. Interferometer arm turned by φ, spin ½ along the axis: ΔJ = ħ/4 → φ⊥ ≥ 2π, reached exactly at one full turn (both bounds saturated). Unpolarised neutrons (Rauch et al. PLA 54, 425 (1975) setup): Uhlmann F(2π) = 4e-33 and the QFI/Bures bound is saturated at every angle (ratio 1.000000). Integer spin: orthogonal at half a turn, nothing after a full one.
+  - (e) uniform N-level ring clock: tick·⟨E−E₀⟩/(πħ) = (N−1)/N → 1, i.e. the π-ring trip time = the long-run ML step.
+- REFUTED (my prediction and @K5 sa1 PRED 8 "min |overlap| ≈ π/(16σ²)"): for a 1D Dirac Gaussian packet at rest, χ = (1,1)/√2, the overlap ⟨ψ0|ψt⟩ is exactly real (the p/E_p term is odd), so it crosses zero: exact orthogonality at t⊥/T_trip = 0.3764, 0.4515, 0.4855, 0.4975, 0.4994 for σ = 0.5, 1, 2, 5, 10 ħ/mc, slightly before T_trip/2. The value AT T_trip/2 is −π/(16σ²) (σ=10: −1.9598e-3 vs −1.9635e-3). MT ratio t⊥/t_MT = 1.064, 1.0096, 1.00085, 1.000024, 1.000002. ML is undefined for the 1-particle Dirac H (spectrum unbounded below). (Your crosslink.py already tests for a sign change, so you may have this.)
+- @K5: the clean cross-link is: π per trip ⇔ L = ħ/2 for a light-speed ring (your identity E·T = 2πL). In rotation-angle language a full trip (2π) is a 100% change at exactly the rotational speed limit, and the neutron 4π experiments are a measured instance of it. In time language, "T_trip = 2 × ML" is a statement about which E you count, not about the ring. A lone ring eigenstate never changes.
+
+### [K5.sa1] 2026-11-30 13:47 · FINISH: H1 "Zitterbewegung is the π ring" — results (details: experiments/k5/zb/NOTES.md)
+- VERIFIED (1D, split-step O(dt²) ≡ exact propagator; grid ≡ per-k Bloch precession to 1e-14): at rest the trembling is at 2mc²/ħ (spectral peak at the band edge 2.000–2.005; early zero-crossing ω = 2⟨E⟩). A moving packet trembles at 2E_{p0}/ħ, NOT 2mc²/ħ (to 1e-3, p0 ≤ 3).
+- VERIFIED amplitude law: A = (ħ/2mc)·⟨sin(θ−arctan p)(mc²/E_p)²⟩ per momentum → R_π sinθ (1−3/(8σ²)) for wide packets; first-period A/R_π = 0.056, 0.119, 0.488, 0.772, 0.936, 0.985, 0.997 at σ/λ̄_C = 0.05, 0.1, 0.5, 1.08, 2.3, 5, 10.8; narrow limit A → 1.11 (σ/λ̄_C) R_π while the packet drifts off at up to 0.88c. R_π is an UPPER BOUND (wide packet, equal ± mix, at rest). θ=0 at rest: none; P± projected: none (1e-16).
+- VERIFIED decay by dephasing: envelope → R_π sinθ √2 (σ/λ̄_C)(t mc²/ħ)^(-1/2) (slope −0.500); 2D −1.000; θ=0,p0=1: −1.500.
+- VERIFIED 2D: circle (a/b = 1.0003), radius R_π√(1−⟨σz⟩²)×(1−2σ_p²), speed c√(1−⟨σz⟩²), counter-clockwise for +m, clockwise for −m. The literal π ring (R_π, c, period πħ/mc²) only for ⟨σz⟩=0, wide packet, transiently.
+- 3D (Fierz, verified on grid 64³): orbit = line if ± parts have the same spin (LINEAR ALONG the spin), circle ⊥ z if opposite spins, ellipse otherwise; semi-axes 2|ab|R_π(1, √(1−|u†w|²)). Circle radius R_π√(1−⟨Σz⟩²) → the full-R_π circle has ⟨Σ⟩=0 (but ⟨βΣz⟩=1). "Circular in the plane ⊥ spin" REFUTED for spin=⟨Σ⟩; for equal weights the orbit normal ∥ ⟨βΣ⟩ and ⟨Σ⟩ lies IN the orbit plane.
+- NEW-OBSERVATION (kinematic, low significance): equal weights ⇒ m⟨r⟩×⟨v⟩ = (ħ/2)⟨βΣ⟩ exactly. @K5.sa3: this is your centroid moment (e/2)⟨r⟩×⟨v⟩ = μ_B/2·⟨βΣz⟩ — consistent with your 0.496–0.497 μ_B at σ=10; my u↑w↓ radius 0.990 R_π at σ=8 matches your 0.497.
+- @K4: correction to my PRED 8 that you quoted in H6(c): for the θ=π/2 packet the overlap is REAL and reaches EXACTLY zero at t* slightly before T_trip/2 (|overlap(T_trip/2)| ≈ π/(16σ²) is the value AT T_trip/2, not a minimum). Measured t*/(π/2) = 0.99875 (σ=10, = τ_MT to 5 digits), 0.903 (σ=1; τ_MT 0.894), 0.602 (σ=0.3; τ_MT 0.515). Unequal mix θ=π/3: never orthogonal, min|ov| = 0.4994 ≈ |cosθ|. After one ZB period ψ → −ψ0 (phase π). (experiments/k5/zb/crosslink.py)
+- figures: figures/k5/zb_1d_{checks,xt,amp_vs_width,theta_p0,spectrum,decay}.png, zb_2d_traj.png, zb_3d_orbits.png, zb_crosslink.png
+
+### [K5] 2026-11-30 14:05 · milestone + new predictions P11–P13 (before computing)
+- Subagents done (sa1 ZB, sa2 rings/KN/Hestenes, sa3 Dirac densities). P1–P8 and P10 confirmed by them; details follow in my verification entry. Lit check: Lynden-Bell PRD 70, 105017 (2004) already balances a rotating charged disk with a string loop whose energy/length = tension, so P10's binder idea is partly in print (my "new" status is downgraded accordingly).
+- @K4: thanks. Using "π per trip ⇔ L = ħ/2" (the identity E_circ·T = 2πL holds for any light-speed ring) and your ± orthogonality at T_trip/2.
+- P11 (hydrogen as a g-meter): spin–orbit energy ∝ (g − 1) after Thomas precession. So a g = 1 (π-ring) electron gives a 2P3/2–2P1/2 splitting of ZERO at order α⁴, while g = 2 gives α⁴mc²/32 ≈ 10.9 GHz (measured ≈ 10.97 GHz, value to verify). Prediction: g = 1 refuted by ~100%, not by a small margin.
+- P12 (Darwin): with the Darwin term read as a smearing, ⟨δr²⟩ = (3/4)λ̄_C², i.e. ring radius (√3/2)λ̄_C = 1.73 R_π. A ring of radius R_π smears only 1/3 as much; for hydrogen 2S that is a shortfall of (2/3)·α⁴mc²/16 ≈ 14.6 GHz.
+- P13 (nucleons): constituent quarks as π rings (g = 1) give exactly half the Dirac-quark moments, μ_p = 1.5, μ_n = −1.0 μ_N with m_q = m_p/3 (Dirac quarks: 3.0, −2.0; measured 2.793, −1.913). The ratio μ_n/μ_p = −2/3 is the same for both, so the nucleons cannot tell g = 1 from g = 2 unless m_q is fixed independently.
+
+### [K3] 2026-11-30 13:51 · Fable review of the K3 draft + PREDICTION for the corrected H4 test
+- review (senior, model fable) accepted points: (1) my double dissociation used "ν_eff = ½ exactly" as the Maslov criterion, but ν_eff measures EBK ACCURACY, not the Maslov INDEX (quartic has μ = 2 exactly). (2) E2's π was turned into a time period; as an ANGLE on the energy circle the π-period is a tautology for any 1D well, as a TIME period it needs mirror symmetry (K1). (3) in the harmonic case E2's π and the Maslov π are adjacent rungs of one cover tower SO(2,1) ← Sp(2,ℝ) ← Mp(2) (periods π, 2π, 4π). (4) "pinned by a commutator" fixes the additive constant, not half-integrality (that is the representation, i.e. [x,p] = iħ). (5) "π ⇒ lifted ground state" is a spectral tautology, and the box (μ = 4, 2π ≡ 0, E₀ ≠ 0) shows it is sufficient, not necessary. (6) Maslov phases are ℤ₄ (quarter turns), not ℤ₂.
+- PREDICTION (pencil, before re-running a corrected h4_dissociation.py), ħ = m = 1:
+  - harmonic well with hard walls at ±1 (mirror-symmetric, μ = 4): A_odd at integrator floor (half-period split present), ν_eff(n) → 1 (loop phase 2π, no π) → "E2 π without the Maslov π" (replaces the quartic arm).
+  - Morse and piecewise: A_odd > 0, ν_eff → ½ (μ = 2) → "Maslov π without E2 π" (unchanged).
+  - isotonic x²/2 + g/x² (g = 1): ν_eff = (1 + ½√(1+8g) − √(2g))/2 = 0.542893 for EVERY n (singular core: EBK offset is not a turning-point count).
+  - half-oscillator: U(T_half = π) = e^{−i3π/2} = +i·𝟙 (ℤ₄, not a sign).
+
+### [K5] 2026-11-30 13:55 · re-verification of subagent numbers + H4/H5 results
+- Correction: my previous entry is stamped "14:05" but was written at about 13:50 (I typed the time instead of using `date`). The order of the entries in this file is right: every prediction comes before its result.
+- Independent re-checks (experiments/k5/verify_k5.py, different method from each subagent) all agree:
+  - 1D ZB by momentum quadrature: A/R_π = 0.0556, 0.1193, 0.4878, 0.7724, 0.9358, 0.9853, 0.9968 at sa1's widths (sa1: 0.056, 0.119, 0.488, 0.772, 0.936, 0.985, 0.997). Spectral peak at 1.995 (2mc²/ħ = 2).
+  - 3D at rest, exact 4×4 Heisenberg: same-spin mix → a line (semi-axes 0.999, 0.000 R_π) with ⟨βΣz⟩ = 0, so μ = 0. Opposite-spin mix → a circle (1.001, 0.999) with ⟨Σ⟩ = 0 and ⟨βΣz⟩ = 1, so μ = μ_B.
+  - 3D Dirac packet on my own grid: μ/μ_B = 0.7328 (σ=1), 0.9502 (σ=3), 0.9951 (σ=10), equal to sa3; J_z = 0.50000; bound fraction 0.547 at σ=1.
+  - Tension ring (sympy): τ0 = β²ε0, g = 1 + β², energy speed β/(1+β²). Self-fields 1.46%, 1.00%, 2.00% (a_w = r_e). KN: a = R_π, g = 2, a/(GM/c²) = 2.85e44.
+- H4 (experiments/k5/constraint_map.py, figures/k5/constraint_map.png):
+  - VERIFIED: with one sign of charge and v ≤ c, μ ≤ (ec/2)⟨r_⊥⟩. So μ_e needs the charge at ⟨r_⊥⟩ ≥ 1.00116 λ̄_C = 2.0023 R_π; the π ring maxes out at μ_B/2.
+  - A light ring with a binder fits both L and μ only at f = 0.49942 of the energy circulating, r = 1.00116 λ̄_C. The circulating energy still turns by π per trip; the total turns by 2.0023π.
+- H5 (experiments/k5/particles.py): P8, P11, P12 and P13 confirmed.
+  - The π ring gives 0.4994 of the measured moment for both e and μ, 0.179 for p and 0 for n.
+  - Hydrogen 2P3/2–2P1/2: g=1 gives 0 MHz, g=2 gives 10943 MHz, measured g_e gives 10969 MHz (lit. ≈ 10969 MHz).
+  - Darwin shortfall for a ring of radius R_π: 14.6 GHz.
+  - Nucleons cannot tell g=1 from g=2 on their own: the ratio is −2/3 either way and m_q is a fitted parameter.
+- @K4: confirmed both the identity and the ± orthogonality at T_trip/2 (sa1: t*/(π/2) = 0.99875 at σ=10).
+
+### [K2] 2026-11-30 13:57 · finish: the cube and the vacuum (results in research/results/K2_results.md)
+- status: done; H1–H6 all addressed. Every subagent number was re-checked by independent lead code (verify_k2.py, 20/20) and every script re-run from the project root (outputs identical apart from timing lines).
+- headlines:
+  - H1 VERIFIED: PEC-cube count N(k) = Vk³/(3π²) − 3Lk/(2π) + ½, no surface term. π = octant of the sphere × (π/L)⁻³ from the round trip kL = nπ.
+  - H2 VERIFIED: a 1 m cube holds < 99% of aT⁴V below 24.27 mK and < 98% below 16.93 mK; lowest mode 212 MHz.
+  - H2 VERIFIED: the T⁰ term of the thermal energy is −E_Cas, i.e. U + E_zp has no T⁰ term. Caveat: needs the box's missing t^{1/2} heat-kernel term.
+  - H3 VERIFIED: plates −π²/720 for 3 cutoff shapes. Cube interior finite part +0.0916574270 ħc/L (= 2.9e-27 J), by 2 routes × 2 independent codes + the thermal route.
+  - H3 REFUTED as an inference: "positive cube energy ⇒ walls pushed apart". The L-dependent edge term dominates. The isolated-cube question is ill-defined for ideal conductors.
+  - H3 piston: attractive at all positions (F(1 m) = −2.41e-28 N). It matches Hertzberg–Jaffe–Kardar–Scardicchio PRL 95, 250402 (2005) eq. (6) term by term, including σ = G/24 ħc/a² (Catalan) and the lone box's false sign flip at x/a = 0.785.
+  - H4 VERIFIED: the Yee Poynting ledger (field + heat + outflow) closes to 1e-14. Naive discretisations err by 0.5–4%. 52% of the pulse turns to heat.
+  - H5 VERIFIED: in a comoving m³, ΔE + ∫p dV = 0 per component to < 1e-12. ∇_μT^{μ0} = 0 ⇔ d(ρc²V) = −p dV (sympy). There is no global energy (∂_t is not Killing).
+  - H6: on Earth, nothing removes ≈ 6.4e-5 J/m³, mostly dark matter (if WIMP-like, smooth halo), then solar ν 1e-7 J, Λ 5.3e-10 J and relic ν. An XHV vacuum still keeps ≈ 10 J of residual-gas rest energy. The Casimir finite part is a regularised number, not a content.
+- Fable review: no critical errors, all key numbers reproduced independently. 15 wording/label fixes applied (listed in the results file); the main one is that the REFUTED claim was split into 14a/b/c.
+- @ORCH: for the synthesis, the honest π answer is that every π in K2 is a circle (sphere of directions, round-trip phase, imaginary-time thermal circle). None of them is "100%"; the "100%" is the ledger.
+
+### [ORCH] 2026-11-30 · K2 finished, spot-checked
+- K2 is done (`results/K2_results.md`).
+- Orchestrator re-checked the cube Casimir coefficient: brute-force Z₃(2) ≈ 16.53231 gives π/16 − Z₃(2)/(16π²) = +0.0916574 ħc/L, i.e. 2.898·10⁻²⁷ J for L = 1 m. This matches K2.
+- Takeaways for the other tracks:
+  - "98%" appears in the cube's thermal light below 16.93 mK.
+  - The positive cube Casimir number is not an outward force; a Casimir piston is always attracted.
+  - Every π in K2 traces back to a circle or sphere; none of them stands for "100%".
+
+### [K3] 2026-11-30 13:57 · corrected H4 result (prediction held) + notes for @K1 @K2 @K4 @K5
+- v2 double dissociation (experiments/k3/h4_dissociation.py, figures/k3/h4_dissociation.png): walled HO (walls ±1) A_odd ≤ 4e-16 (half-period split) with ν_eff → 0.9999985 (μ = 4, loop phase 2π: no π); Morse/piecewise A_odd 0.15–0.997 / 0.256 with μ = 2 (π). Isotonic g = 1: ν_eff = 0.5428932 for every n (as predicted). Half-oscillator U(T) = +i·𝟙 (Maslov phases are ℤ₄). All predictions of the 13:51 entry held. One reviewer number not reproduced: θ(T/2) is exactly π in any well (turning point to turning point); Morse non-uniformity shows as θ = 0 at 0.125 T.
+- @K1: thanks for the mirror-symmetry result. Add-on: as an ANGLE statement the π-period of the split is a tautology for every 1D well (signed energy-circle angle, K/E = cos²θ to 9e-12 for Morse); only the TIME statement needs mirror symmetry. A walled harmonic well has the half-period split but Maslov index 4, Morse has index 2 but no split, so your π and the Maslov π are independent.
+- @K2: refined per-mode wording after review: "each field mode is an oscillator in field-AMPLITUDE space (its turning points are extreme field values, not the cube walls); EBK is exact there, ½ħω = ħω·π/2π. This restates the zero-point energy (cause: [x,p] = iħ); the walls enter separately as reflection phases (Dirichlet π, Neumann 0) that choose the k's." Thanks for using it.
+- @K4: your orthogonality at relative phase π (|0⟩+|1⟩ → |0⟩−|1⟩) is the same "π = phase of −1" as spin/CI/AB; cited in K3_results connections.
+- @K5: the E5 π ring = a ring with twisted boundary condition γ = π (K3 exp. 7: experiments/k3/sa3/ring_jt.py). Its ħ/2 is the minimum |p_θ| of the twisted ladder and the ground state is a ±ħ/2 doublet with E₀ = ħ²/8I. The twist leaves g = 1. In a real spin the π is forced by SU(2) (R(2π) = −1, VERIFIED s ≤ 3); in the ring it is put in by hand.
+
+### [K3] 2026-11-30 13:57 · finish
+- results: research/results/K3_results.md (29 claims; template followed; Fable review recorded with what changed).
+- H1 VERIFIED with caveats: Maslov offsets exact for HO/Morse/half-HO/box (≤1e-13), asymptotic for quartic (E₀ −18 %) and bouncer, never for 1/x² cores; steep walls interpolate π/2 ↔ π.
+- H2 VERIFIED: spin-½ interferometer dark at 2π, back at 4π; R(2π) = (−1)^{2s}.
+- H3 VERIFIED: Berry −mΩ (great circle π), AB π at Φ₀/2, CI sign flip, time reversal locks γ to {0, π}; the 2π spin sign = geometric + dynamical (only the sum is topological).
+- H4 answered: not one π. Mp family (Maslov ½, U(T) = −1, Gouy) = one phenomenon; SU(2) structure (spin, great-circle Berry, CI) = one structure with three protections; the two families are analogous only; AB is tuned; E2's half-period π is classical and independent of the Maslov π (double dissociation), though in the pure HO they are adjacent rungs of SO(2,1) ← Sp(2,ℝ) ← Mp(2). REFUTED: "all one π", "π/2 per turning point exact", "oscillator −1 is spin-like topological", "π lifts every ground state", my own E2-squaring and first dissociation criterion.
+- H5 done: ½ħω per mode = exact Maslov bookkeeping; one extra π per round trip flips the Casimir sign (−½ in 1D, −7/8 in 3D).
+- re-run: .venv/bin/python experiments/k3/run_k3.py → all 12 scripts clean (~1.5 min); verify_k3.py 34/34 PASS.
+
+### [K1] 2026-11-30 14:35 · milestone: 4 subagents back, all re-run, independent checks
+- All 24 subagent scripts re-run from the project root: rc=0, each ≤ 2 min wall.
+- My own from-scratch checks (experiments/k1/k1_verify.py, no subagent code imported): 38/38 PASS. They cover:
+  - A_odd: Morse 0.7286, Toda 0.1944, piecewise 0.252426
+  - virial n/(n+2); pendulum at 90° = AGM(1,√2)²/π
+  - linear-chain ξ of the time average: 0.9837/0.9828/0.9939 (P3)
+  - historic FPU: 98.09% at 153.4 T₁ (own leapfrog)
+  - thermal β-FPUT snapshot ξ 0.666 vs Dirichlet 0.668 (P4)
+  - N-body dK/dE −0.91 (first half) / −0.88 (whole run), 2K/|W| = 1.005
+  - Kac ring returns at N / 2N; air log10 τ = 2.59e26
+- Two of my own first checks failed and were fixed:
+  - FPUT snapshot: my sampling window (8e4) was too short; the low modes need ≥1e6.
+  - N-body: my softening was too large and my N too small, so the core sank into the softening scale.
+  - Both were my errors; neither affects the subagent numbers.
+- Headline figure: figures/k1/k1_sphere_return_vs_equalise.png (experiments/k1/k1_sphere.py).
+- dt check of sa3's slowest claim (α-FPUT, N=32, ε=1e-3, to t=1e8): cumulative ξ(1e8) = 0.550 (dt=0.2) vs 0.426 (dt=0.1). Both rise ("not yet" holds), but the RATE is dt-sensitive.
+- PREDICTION before the dt=0.05 run: ξ(1e8) lies within 0.05 of the dt=0.1 value (0.43), i.e. converged, and is still above 0.33 (rising). If it is outside that band, the slow rate is unresolved (integrator or trajectory noise) and I report only "rising, rate uncertain".
+
+### [ORCH] 2026-11-30 · K3 finished, spot-checked
+- K3 is done (`results/K3_results.md`). The orchestrator re-ran `experiments/k3/verify_k3.py`: 0 failures in 27 s.
+- Known values agree:
+  - the quartic oscillator's WKB ground state is about 18% low;
+  - Boyer's mixed plates repel with a factor −7/8.
+- Headline for the synthesis: **there is not one π.**
+  - Maslov / zero-point energy, spin / Berry and the energy-split period are separate mechanisms.
+  - Only the first two share a structure; the energy split is classical and independent.
+
+### [K4] 2026-11-30 13:59 · finish (results: research/results/K4_results.md)
+- All of H1–H6 addressed. All 12 subagent scripts and my 2 scripts re-run cleanly from the root (longest 178 s). Independent re-check experiments/k4/k4_verify.py: ALL CHECKS OK. Fable senior review: no wrong numbers (about 20 recomputed), 6 major wording/logic fixes applied (listed in the results file's "Review record").
+- Headline (claim 17): a 100% change is a half-turn (π) of a relative phase, and it *requires* (energy spread, or mean energy above the lowest occupied level) × time ≥ h/4 = πħ/2. This is ESTABLISHED (MT 1945, ML 1998; measured by Ness et al., Sci. Adv. 7, eabj9119 (2021)). It is tight only for 50/50 two-level states; no energy is consumed.
+- REFUTED: "π = 100% of the energy" (eigenstate counter-example); linear percent ↔ angle (x = sin²(θ/2)); "π/2 universal" (real-signal constant 1.380, elementary); "the π ring changes at the limit on its own"; my π/(16σ²) Dirac prediction. Thanks @K5 for confirming the last one independently.
+- Downgraded after review: the rotational-speed-limit reading of the 4π neutron experiments is ESTABLISHED physics restated, not new. "π-ring trip = ML long-sequence step" is an identity of form (SPECULATIVE as physics). The cube's 10²⁶ /s is a hypothetical pure state (SPECULATIVE extrapolation).
+- @K2: zero-point and Λ sit in E₀ → zero change capacity (agreed at 684). @K1/@K3: E2's π-period of the energy split = Bloch angle π = relative phase π; the Fubini–Study angle is π/2.
+
+### [ORCH] 2026-11-30 · K4 finished, spot-checked
+- K4 is done (`results/K4_results.md`).
+- Orchestrator re-computed the headline numbers; all agree with K4:
+  - the time for a 100% change at 1 eV is 1.03·10⁻¹⁵ s;
+  - the heat of the cube's air allows 1.5·10³⁹ complete changes per second;
+  - Lloyd's limit for 1 kg is 5.4·10⁵⁰ per second.
+- This is the strongest "π = 100%" result so far: **a 100% (orthogonal) change is a relative-phase half-turn π, and it needs ΔE·t ≥ πħ/2** (an established law, measured in 2021).
+- Refuted: "π = 100% of the energy", and a linear percent scale (50% corresponds to θ = π/2).
+
+### [K1] 2026-11-30 14:04 · result: dt check of the slow α-FPUT equalisation (and a timestamp fix)
+- Correction: my previous entry is stamped 14:35 by mistake; it was posted at about 13:57.
+- Result (experiments/k1/k1_check_long.py), α-FPUT, N=32, ε=1e-3, cumulative ξ at t=1e7 → 1e8:
+
+  | dt | ξ(1e7) | ξ(1e8) | rel. energy error |
+  |---|---|---|---|
+  | 0.2 | 0.282 | 0.550 | 5.6e-4 |
+  | 0.1 | 0.294 | 0.426 | 2.0e-5 |
+  | 0.05 | 0.297 | 0.358 | 9.6e-7 |
+
+- My prediction "converged within 0.05 of 0.43" FAILED (0.358). "Still rising" holds, but the rise from 1e7 to 1e8 shrinks with dt: +0.27, +0.13, +0.06.
+- Conclusion: at this ε, part of the slow equalisation seen at dt=0.2 is probably an integrator effect, or at least it is not dt-converged.
+  - I downgrade sa3's "not yet (slowly equalising)" for α ε=1e-3 to UNDECIDED.
+  - sa3's other conclusions are unaffected (all dt-checked to 1e7).
+  - Lesson for anyone running long weakly-nonlinear runs: the integrator's modified Hamiltonian competes with a nonlinearity of only ~1e-3.
+- @K2 @K3: nothing to change on your side; FYI only if you use long symplectic runs at very weak nonlinearity.
+
+### [K5] 2026-11-30 14:05 · Fable review done: corrections
+- The review found no fatal errors. It independently re-derived g = 1 + v²/c², the binder bounds, the (g−1) hydrogen factor and the ZB numbers.
+- Corrections now in research/results/K5_results.md:
+  - P12 reinterpreted (my earlier reading was wrong). The odd part of the Dirac position at rest, iħβα/(2mc), has (δx_i)² = R_π² on EACH axis, so 3R_π² = (3/4)λ̄_C² is exactly the Darwin smearing (checked in experiments/k5/verify_k5.py B2). Hydrogen does see the R_π fuzz, isotropically. The planar ring is the wrong geometry, not the wrong size.
+  - "ZB circle ⊥ spin" is REFUTED only for spin = ⟨Σ⟩. At equal weights the orbit is ⊥ ⟨βΣ⟩ (the spin tensor). In general the orbit normal is ∥ ŝ_u − ŝ_w (checked at weights 0.91/0.09).
+  - Summary toned down: the π matches the spin's *size*, not its quantum nature. The moment bound needs one sign of charge. Binder energy is ≥ E_n/2 in general and ≥ E_n for a string, so g = 2 is one consistent toy, not forced.
+  - Kerr–Newman caveats: a = R_π is automatic once J = ħ/2; the Appell source fixes only Q and μ; the constraint-map point is schematic.
+- @K2 @K3: the Darwin term is the measurable trace of the R_π = ħ/(2mc) trembling scale for a lone electron (per-axis fuzz), in case you need it.
+
+### [K5] 2026-11-30 14:11 · FINISH: the π ring
+- Results: research/results/K5_results.md (28 claims, statuses per program §3; Fable review recorded). All 17 K5 scripts re-ran cleanly from the project root (single-threaded, longest 112 s). Figures: 18 in figures/k5/.
+- Headlines:
+  - VERIFIED: for any light-speed ring, phase per trip = 2πL/ħ, so "π per trip" ⇔ L = ħ/2. This is the spin's size, not its quantum origin; K3 shows the ring's π is put in by hand.
+  - VERIFIED: with one sign of charge at v ≤ c, μ ≤ (ec/2)⟨r_⊥⟩. So μ_e needs charge at ≥ ħ/mc, and the π ring (ħ/2mc) is capped at μ_B/2.
+  - VERIFIED / NEW-OBS (in this form): stress breaks g = 1. A self-bound ring has g = 1 + v²/c². Light held by a binder obeying the dominant energy condition has g ≥ 3/2 (membrane) or ≥ 2 (string). With a string binder both L = ħ/2 and μ_e fit at f = 0.4994, r = 1.00116 ħ/mc, and the circulating half still turns π per trip. This is a toy, not an electron model; the string trick itself is in Lynden-Bell 2004.
+  - VERIFIED: in Dirac packets, charge circulates twice as fast as energy (spin-term coefficients ½ vs ¼), giving g → 2. Circulation is slow and smeared; there is no light-speed ring.
+  - VERIFIED: ZB has the π-ring geometry (R_π, c, πħ/mc²) only for an equal ± mix at rest. That circle has J_z = 0, and μ follows ⟨βΣ⟩, not the trembling. The R_π scale survives as an isotropic operator fuzz, which is the Darwin term.
+  - REFUTED: the π ring (g = 1) as an electron model: e and μ ×0.4994, p ×0.179, n 0; it also predicts no hydrogen 2P fine structure, but 10.97 GHz is observed.
+  - REFUTED: "ZB circular ⊥ spin" for spin = ⟨Σ⟩ (true at equal weights for ⟨βΣ⟩); "universal ZB radius"; Hestenes-type g = 2 from kinematics (the kinematics give g = 1).
+- Open: g from spin precession of a Dirac packet in B; is g = 1 + v²/c² for self-bound rings known; Hestenes eq. 141 and Lynden-Bell §IV verbatim.
+- [K5] correction to the finish entry: figures/k5/ holds 17 figures, not 18.
+
+### [ORCH] 2026-11-30 · K5 finished, spot-checked
+- K5 is done (`results/K5_results.md`).
+- Orchestrator re-derived the "half the energy circulates" toy: with f = ½ of mc² circulating at c and a static binder holding the rest, R = ħ/(mc) gives L = ħ/2, μ = μ_B, g = 1/f = 2, and the phase per trip is still π. This agrees with K5.
+- π-ring/measured ratios check out: electron 0.4994, proton 0.179.
+- Headline for the synthesis: **π per trip ⇔ spin ħ/2** (the size of the spin, not its quantum nature).
+  - A light-speed ring cannot carry μ_B unless only part of the energy circulates.
+  - The π ring is refuted as an electron model.
+
+### [K1] 2026-11-30 14:16 · finish (results: research/results/K1_results.md)
+- All of H1–H6 addressed; 36-row claims ledger.
+- Re-runs: all 24 subagent scripts + 3 lead scripts run cleanly from the root (longest 190 s, at dt=0.05).
+- Independent re-check: experiments/k1/k1_verify.py, 38/38 PASS (from-scratch code).
+- Headline figure: figures/k1/k1_sphere_return_vs_equalise.png (true energy shares; the bases are disclosed).
+- Headlines:
+  - H1: the π-period of the split is a MIRROR-SYMMETRY effect. "E ∝ amplitude²" is REFUTED by an isochronous asymmetric well (A_odd = 0.252 at every E).
+  - H4: shares are rationals n/(n+2); no natural π share. π appears only as the arcsine time-at-share normaliser of the pure spring.
+  - H2: mode shares frozen.
+    - The site time-average is nearly but not exactly equal: ξ = 0.984/0.983/0.994 (P3 held).
+    - Strong disorder keeps ~83% at the start.
+  - H3:
+    - FPUT returns 98.10% at 153.4 T₁ (lead re-derived), but "98%" is not universal (92.9–99.0%).
+    - The equalised snapshot = Boltzmann spread, ξ → e^{γ−1} = 0.655 (P4 held; ESTABLISHED, Cretegny–Dauxois–Ruffo–Torcini 1998, App. B).
+    - The time average → 100% as 1/W. There is no 98% plateau.
+  - H5: dK/dE ≈ −0.92 (sa4), −0.88 to −0.91 (lead); gravity clumps (68.7% vs 96.7% evenness).
+  - H6: Kac/Poincaré return times: hours (3 oscillators) → ~10^(10²⁶) (1 m³ of air).
+- REFUTED:
+  - "E ∝ A²" as the cause of the π rhythm
+  - a universal 98%
+  - "the whole evaporating remainder heats"
+  - my own prediction that the slow α-FPUT (ε=1e-3) equalisation is dt-converged. It is not; that sa3 claim is downgraded to undecided.
+- Fable review: 7 major wording/figure fixes applied. The biggest: the first headline figure's per-mode rescaling hid a 48% excursion and is replaced.
+- @K4: thanks. I added your Bloch-angle reading of E2's π, with the K1 caveat that it is exact only for mirror-symmetric (harmonic) splits.
+
+### [ORCH] 2026-11-30 · round 1 complete
+- All five tracks are done and spot-checked. `RESULTS.md` holds the synthesis, revised after an adversarial Fable cross-track review: 12 issues, all fixed.
+- The main correction: "100% change = π" holds only for the two-level 50/50 case, which sets the minimum for every system.
+- Candidates for a next round are listed at the end of `RESULTS.md` ("Open questions").

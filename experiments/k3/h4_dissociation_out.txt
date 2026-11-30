@@ -1,0 +1,60 @@
+==============================================================================
+K3 / H4  double dissociation (v2): E2 half-period split  vs  Maslov index  (hbar = m = 1)
+==============================================================================
+A_odd = max_t |s(t+T/2) - s(t)|,  s = K/E   (0 <=> the energy split repeats every half period in time)
+  HO        E =    0.100  T =   6.28319   A_odd = 1.775e-11
+  HO        E =    1.000  T =   6.28319   A_odd = 1.201e-12
+  HO        E =   10.000  T =   6.28319   A_odd = 4.445e-12
+  quartic   E =    0.100  T =   6.59413   A_odd = 1.147e-10
+  quartic   E =    1.000  T =   3.70815   A_odd = 7.458e-11
+  quartic   E =   10.000  T =   2.08525   A_odd = 3.563e-11
+  piecewise E =    0.100  T =   5.49779   A_odd = 2.564e-01
+  piecewise E =    1.000  T =   5.49779   A_odd = 2.564e-01
+  piecewise E =   10.000  T =   5.49779   A_odd = 2.564e-01
+  walled    E =    0.750  T =   3.82127   A_odd = 4.441e-16
+  walled    E =    2.000  T =   2.09440   A_odd = 2.220e-16
+  walled    E =   10.000  T =   0.90205   A_odd = 1.110e-16
+  Morse     E =    0.500  T =   0.63148   A_odd = 1.534e-01
+  Morse     E =    2.500  T =   0.64464   A_odd = 3.385e-01
+  Morse     E =    5.000  T =   0.66231   A_odd = 4.705e-01
+  Morse     E =   10.000  T =   0.70248   A_odd = 6.416e-01
+  Morse     E =   15.000  T =   0.75098   A_odd = 7.562e-01
+  Morse     E =   25.000  T =   0.88858   A_odd = 8.983e-01
+  Morse     E =   35.000  T =   1.14715   A_odd = 9.697e-01
+  Morse     E =   45.000  T =   1.98692   A_odd = 9.972e-01
+  period checks: HO T = 6.283185307180 (2pi = 6.283185307180);  Morse T(E=25) = 0.8885765876 (exact 2pi/(a sqrt(2(D-E))) = 0.8885765876);  piecewise T = 5.4977871438 (exact pi/wR + pi/wL = 5.4977871438)
+  angle vs time (Morse, E = 25): signed energy-circle angle theta = atan2(sgn x sqrt(V/E), sgn p sqrt(K/E))
+     max |K/E - cos^2 theta| = 9.3e-12  (identity: the pi-period in ANGLE is automatic)
+     theta advances 2.000000 pi per period and exactly 1.000000 pi per half period (turning point to turning point takes T/2 in ANY well, by time reversal),
+     but it is not uniform: theta passes 0 (all energy kinetic) at t = 0.1250 T instead of 0.25 T; max |theta - uniform| = 0.2719 pi
+     -> the split repeats every pi of angle for any well; it repeats every T/2 of TIME only if mirror-symmetric
+
+nu_eff(n) = J(E_n)/2pi - n  ->  mu/4 (Maslov index mu; loop phase mu*pi/2)
+  HO        grid convergence max|dE/E| = 3.8e-13;  nu_eff(0,1,2,last) = 0.5000000 0.5000000 0.5000000 ... 0.5000000 (n=29)
+  Morse     grid convergence max|dE/E| = 2.0e-13;  nu_eff(0,1,2,last) = 0.5000000 0.5000000 0.5000000 ... 0.5000000 (n=9)
+  quartic   grid convergence max|dE/E| = 1.2e-12;  nu_eff(0,1,2,last) = 0.5814224 0.5142959 0.5105410 ... 0.5008991 (n=29)
+  piecewise grid convergence max|dE/E| = 4.6e-09;  nu_eff(0,1,2,last) = 0.5015796 0.4988402 0.5007260 ... 0.4999958 (n=29)
+  walled    basis convergence max|dE/E| = 1.1e-12;  E_0 = 1.2984598320;  nu_eff(0,1,2,last) = 0.9556160 0.9945150 0.9984259 ... 0.9999985
+  isotonic  g = 1.0: E_n = 2n + 1 + sqrt(1+8g)/2; sine-basis check max|dE| (n<5) = 1.8e-05; J closed form pi(E - sqrt(2g)) vs quadrature (n=3): 22.2606546174 vs 22.2606546173
+            nu_eff = 0.5428932 for EVERY n (predicted (1 + sqrt(1+8g)/2 - sqrt(2g))/2 = 0.5428932): EBK offset != turning-point count for a 1/x^2 core
+  half-oscillator (wall + smooth point, mu = 3): eigenphases of U(T = pi) = [-0.+1.j -0.+1.j -0.+1.j -0.+1.j] ... -> U(T) = +i * 1
+            (Maslov phases come in quarter turns, Z4: HO mu=2 -> -1, half-HO mu=3 -> +i, box mu=4 -> +1)
+
+quantum E2 check: <K>(t) contains frequencies E_m - E_n with <m|p^2|n> != 0
+  HO       max |<m|p^2|n>| over odd m-n = 7.4e-14;  level gaps E_n+1 - E_n = [1. 1. 1. 1. 1.]
+  quartic  max |<m|p^2|n>| over odd m-n = 7.9e-13;  level gaps E_n+1 - E_n = [1.725658 2.303151 2.638935 2.908578 3.135028]
+  Morse    max |<m|p^2|n>| over odd m-n = 1.6e+01;  level gaps E_n+1 - E_n = [9. 8. 7. 6. 5.]
+  -> <K>(t) has period T/2 for every state only in the HO (parity: even m-n only; equal gaps). The quartic keeps
+     the parity rule but its gaps are unequal, so <K>(t) is not periodic at all; Morse has odd m-n lines.
+
+verdict:  half-period split (E2 pi, in time)  vs  Maslov index mu (loop phase mu*pi/2; pi iff mu = 2)
+  HO         split: yes   nu_eff(highest n) = 0.50000  -> mu = 2  (pi per cycle)
+  Morse      split: no    nu_eff(highest n) = 0.50000  -> mu = 2  (pi per cycle)
+  quartic    split: yes   nu_eff(highest n) = 0.50090  -> mu = 2  (pi per cycle)
+  piecewise  split: no    nu_eff(highest n) = 0.50000  -> mu = 2  (pi per cycle)
+  walled     split: yes   nu_eff(highest n) = 1.00000  -> mu = 4  (2pi per cycle = no pi)
+  -> Morse and piecewise: Maslov pi WITHOUT the half-period split.  Walled HO: half-period split WITHOUT the
+     Maslov pi.  The two pi's occur independently (double dissociation).  In the pure HO they are adjacent
+     rungs of one tower of 2:1 covers (SO(2,1) <- Sp(2,R) <- Mp(2)); U(T/2) = e^{-i pi/2} * parity.
+
+tower: HO ground energy (DVR) E_0 = 0.4999999999999 -> GRIN fundamental-mode phase vs plane wave after one ray period = -1.000000000000 pi;  spin-1/2 I(2pi) = 1.1e-16, I(4pi) = 1.000000000000

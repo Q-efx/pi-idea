@@ -1,0 +1,75 @@
+H5 part 1: one cavity mode = one harmonic oscillator  (units hbar = m = 1 for the numerics)
+  statement: E_0 = hbar*omega * mu/4 with mu = 2 (two smooth turning points, phase pi/2 each);
+             equivalently E_0 = hbar*omega * (total Maslov phase per cycle = pi) / (2 pi) = hbar*omega/2,
+             and the ground-state orbit encloses J(E_0) = oint p dq = 2 pi E_0/omega = pi*hbar.
+  dimensions: [hbar*omega] = J s * 1/s = J;  [oint p dq] = kg m/s * m = J s = [hbar];  pi, mu/4 pure numbers.
+  sinc-DVR, omega = 2.7: max_n<=15 |E_n/(hbar omega) - (n+1/2)| = 1.8e-13;  max |nu_eff - 1/2| = 1.8e-13
+  ground state: E_0/(hbar omega) = 0.5000000000000,  J(E_0)/(pi hbar) = 1.0000000000000
+  (the potential-independent check for HO, Morse, half-HO, box is in ebk_spectra_out.txt)
+
+H5 part 2: Casimir energies, hbar = c = 1, scalar field; a = L = 1 (finite parts scale as 1/a, 1/L, 1/a^3)
+  closed-form sums checked against direct term-by-term summation (exp cutoff):
+     1D DD: |closed - direct| at eps=0.037: 3.98e-59
+     1D NN: |closed - direct| at eps=0.037: 3.98e-59
+     1D DN: |closed - direct| at eps=0.037: 7.97e-59
+     3D DD: |closed - direct| / value at eps=0.05: 2.96e-60
+     3D DN: |closed - direct| / value at eps=0.05: 1.87e-60
+
+  1D, exponential cutoff e^{-eps omega}: Laurent fit E(eps) = c_-2/eps^2 + c_-1/eps + c_0 + c_1 eps + ...
+  config                             c_-2       c_-1         c_0 (finite)            predicted      diff
+  plates DD                0.159154943092    2.7e-24   -0.130899693899575   -0.130899693899575  -3.2e-22
+  plates NN                0.159154943092    2.7e-24   -0.130899693899575   -0.130899693899575  -3.2e-22
+  plates DN                0.159154943092   -2.7e-24   0.0654498469497874   0.0654498469497874   3.2e-22
+  ring periodic            0.159154943092   -5.1e-18   -0.523598775598298   -0.523598775598299   6.1e-16
+  ring antiperiodic        0.159154943092    5.1e-18    0.261799387799149    0.261799387799149  -6.1e-16
+  a/(2 pi) = 0.159154943092: the divergent coefficient is the same within each pair (bulk energy density 1/(2 pi eps^2) times the length); c_-1 = 0.
+  ratios:  DN/DD = -0.5,  antiperiodic/periodic = -0.499999999999999
+  no subtraction needed for differences: E_DN(eps) - E_DD(eps) at eps = 0.1, 0.01, 0.001 = 0.195143321601, 0.196337429521, 0.196349419731  -> pi/(16a) = 0.196349540849
+
+  1D, Gaussian cutoff e^{-(eps omega)^2}: divergent part changes, finite part does not
+  plates DD              c_-2 = 0.0795774715459 (a/(4 pi) = 0.0795774715459), c_0 = -0.130899693897 (predicted -0.1308996939)
+  plates DN              c_-2 = 0.0795774715459 (a/(4 pi) = 0.0795774715459), c_0 = 0.0654498469474 (predicted 0.0654498469498)
+
+  3D parallel plates, per unit area, exponential cutoff in omega:
+  config               c_-4           c_-3      c_-2      c_-1         c_0 (finite)            predicted
+  DD           0.1519817755 -0.07957747155  -1.4e-25   1.1e-23  -0.0068538919452009  -0.0068538919452009
+  NN           0.1519817755  0.07957747155  -1.4e-25   1.1e-23  -0.0068538919452009  -0.0068538919452009
+  DN           0.1519817755 -1.103381801e-27   1.4e-25  -1.1e-23   0.0059971554520508   0.0059971554520508
+  bulk 3a/(2 pi^2) = 0.1519817755 (identical for all: a-dependent divergence); surface 1/(4 pi) = 0.07957747155:
+  the eps^-3 term is -1/(4pi) (DD), +1/(4pi) (NN), 0 (DN): a-INdependent, so it differs between the configurations
+  but cancels in the force -dE/da; only the a-dependent divergence must be (and is) identical.
+  ratio DN/DD = -0.875   (-7/8 = -0.875)
+
+  Hurwitz zeta check: zeta(s, 1/2) = (2^s - 1) zeta(s)
+     s =  -1.0: zeta(s,1/2) =   0.0416666666666667,  (2^s-1) zeta(s) =   0.0416666666666667
+     s =  -3.0: zeta(s,1/2) = -0.00729166666666667,  (2^s-1) zeta(s) = -0.00729166666666667
+     s =  0.37: zeta(s,1/2) =    -0.30924540723333,  (2^s-1) zeta(s) =    -0.30924540723333
+     s =   2.5: zeta(s,1/2) =     6.24711063456881,  (2^s-1) zeta(s) =     6.24711063456881
+  zeta-regularised: 1D E = (pi/2a) zeta(-1, theta): DD (theta=1) -0.1308996939, DN (theta=1/2) 0.0654498469498
+                    3D e = -(pi^2/12a^3) zeta(-3, theta): DD -0.0068538919452, DN 0.00599715545205;  ratio zeta(-3,1/2)/zeta(-3) = -0.875
+  EM (perfect plates): PEC-PEC = Dirichlet + Neumann scalar = 2 x (-pi^2/1440a^3) = -pi^2/(720 a^3) (Casimir 1948);
+  PEC facing an infinitely permeable plate: both polarisations get k_n = (n+1/2) pi/a -> 2 x (+7 pi^2/11520 a^3) = +(7/8) pi^2/(720 a^3), repulsive.
+  Literature: E = +(7/8) pi^2/(720 a^3) is called 'Boyer's repulsive result' in Milton et al., Int. J. Mod. Phys. A 27,
+  1260014 (2012), arXiv:1111.5367, citing T. H. Boyer, Phys. Rev. A 9, 2078 (1974) (primary paper not read).
+
+  General phase per round trip phi (sum of the two reflection phases, mod 2 pi): k_n = (n + theta) pi/a, theta = phi/2pi
+  (Dirichlet wall: reflection phase pi; Neumann wall: 0.  DD: phi = 2pi = 0, NN: 0, DN: pi.)
+  predicted finite parts: 1D -(pi/4a) B2(theta)  -> normalised E/|E_DD| = -6 B2(theta);  3D (pi^2/48a^3) B4(theta) -> e/|e_DD| = 30 B4(theta)
+   phi/pi    1D fit/|DD|      -6 B2  ring fit/|P|    3D fit/|DD|      30 B4
+      0.0           -1.0       -1.0          -1.0           -1.0       -1.0
+   0.1667  -0.5416666667  -0.541667 -0.5416666667  -0.8249421296  -0.824942
+   0.3333  -0.1666666667  -0.166667 -0.1666666667  -0.4212962963  -0.421296
+      0.5          0.125      0.125         0.125      0.0546875  0.0546875
+   0.6667   0.3333333333   0.333333  0.3333333333   0.4814814815   0.481481
+   0.8333   0.4583333333   0.458333  0.4583333333   0.7722800926    0.77228
+      1.0            0.5        0.5           0.5          0.875      0.875
+    1.167   0.4583333333   0.458333  0.4583333333   0.7722800926    0.77228
+    1.333   0.3333333333   0.333333  0.3333333333   0.4814814815   0.481481
+      1.5          0.125      0.125         0.125      0.0546875  0.0546875
+    1.667  -0.1666666667  -0.166667 -0.1666666667  -0.4212962963  -0.421296
+    1.833  -0.5416666667  -0.541667 -0.5416666667  -0.8249421296  -0.824942
+      2.0           -1.0       -1.0          -1.0           -1.0       -1.0
+  sign change of the 1D energy at theta = 1/2 - 1/(2 sqrt 3) = 0.211325 (phi = 0.4226 pi); 3D at theta = 0.240335 (phi = 0.4807 pi)
+
+  one-line remark for K2: the divergent bulk part (3D scalar: 3/(2 pi^2 eps^4) per volume, x2 for EM) is the same
+  in every configuration with the same volume; it is K2's 'full cube vacuum' and is not computed further here.

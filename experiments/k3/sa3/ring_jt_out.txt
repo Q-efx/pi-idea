@@ -1,0 +1,104 @@
+==============================================================================
+C1  particle on a ring, twisted BC psi(theta+2pi) = e^{i gamma} psi(theta), hbar = I = 1
+    exact: E_n = (n + gamma/2pi)^2 / 2 ; ground E0(pi) = 1/8 = hbar^2/(8I), doubly degenerate
+    reference: gamma = 0 (untwisted ring, E0 = 0)
+==============================================================================
+  N = 400 sites; max|E_FD - E_exact| (lowest 3 levels, all gamma) = 5.20e-05  (FD error O(1/N^2))
+  twisted-BC vs Peierls (vector potential) form: max level difference = 7.8e-12  (gauge equivalent)
+  gamma = 0.00 pi : E0 = 0.00000000, E1 = 0.49998972, E1-E0 = 5.00e-01   (exact E0 = 0.00000000)
+  gamma = 0.50 pi : E0 = 0.03124996, E1 = 0.28124675, E1-E0 = 2.50e-01   (exact E0 = 0.03125000)
+  gamma = 1.00 pi : E0 = 0.12499936, E1 = 0.12499936, E1-E0 = 2.71e-12   (exact E0 = 0.12500000)
+  gamma = 1.50 pi : E0 = 0.03124996, E1 = 0.28124675, E1-E0 = 2.50e-01   (exact E0 = 0.03125000)
+  gamma = pi, N = 1600: E0 = 0.1249999599 (1/8 = 0.125), degeneracy E1-E0 = 3.1e-10
+  -> the twist pi alone lifts the ground state from 0 to hbar^2/(8I): a phase-created zero-point energy
+==============================================================================
+C2  E(x)e Jahn-Teller: H = (p^2+x^2+y^2... )/2 + k (x sz + y sx), hbar = m = omega = 1
+    adiabatic picture: lower sheet rho^2/2 - k rho, trough radius rho0 = k, depth -k^2/2
+    prediction: E(j) ~ -k^2/2 + 1/2 + j^2/(2 k^2), j half-integer (pi Berry phase)
+==============================================================================
+  k = 2  (basis n_x+n_y <= 60, dim 3782):
+    max|[H, L_z + sy/2]| = 1.1e-13    max|[H, L_z - sy/2]| = 21.91  (sign convention check)
+    convergence of E0: Nmax=40 -1.445742610496, 60 -1.445742610496, 80 -1.445742610496
+     |j|   deg  j values(raw)   E_exact          E_adiab(GP,|j|)   j^2/(2k^2) formula   E-E_formula
+     0.5   2   [-0.5, 0.5]      -1.4457426105   -1.4341402626     -1.4687500000        +2.30e-02
+     1.5   2   [-1.5, 1.5]      -1.1596601406   -1.1495478434     -1.2187500000        +5.91e-02
+     2.5   2   [-2.5, 2.5]      -0.7408964767   -0.7307029039     -0.7187500000        -2.21e-02
+     3.5   2   [-3.5, 3.5]      -0.2432900846   -0.2330683687     0.0312500000        -2.75e-01
+     4.5   2   [-4.5, 4.5]      0.3079081432   0.3180742376     1.0312500000        -7.23e-01
+     5.5   2   [-5.5, 5.5]      0.8985472741   0.9086081794     2.2812500000        -1.38e+00
+     6.5   2   [-6.5, 6.5]      1.5197717087   1.5297014920     3.7812500000        -2.26e+00
+    band ratio (E_5/2 - E_1/2)/(E_3/2 - E_1/2) = 2.46379   (ideal rotor: 3 for half-integer j);  integer-m model (E_2-E_0)/(E_1-E_0) = 3.16280 (ideal 4)
+    counterfactual (adiabatic, NO geometric phase, integer m): E(m=0) = -1.4821185779 (non-degenerate), E(1) = -1.3146075459, E(2) = -0.9523146313
+    rotational zero-point energy  E_exact(j=1/2) - E_noGP(m=0) = 0.036376;  1/(8k^2) = 0.031250;  ratio 1.1640
+    E_exact(1/2) - (-k^2/2 + 1/2) = 0.054257  (vs 1/(8k^2) = 0.031250)
+    exact vs adiabatic+GP (|j|<=5/2): max |dE| = 1.16e-02;  vs adiabatic integer-m ground: 3.64e-02
+  k = 3  (basis n_x+n_y <= 60, dim 3782):
+    max|[H, L_z + sy/2]| = 1.7e-13    max|[H, L_z - sy/2]| = 32.86  (sign convention check)
+    convergence of E0: Nmax=40 -3.982884882769, 60 -3.982884882769, 80 -3.982884882769
+     |j|   deg  j values(raw)   E_exact          E_adiab(GP,|j|)   j^2/(2k^2) formula   E-E_formula
+     0.5   2   [-0.5, 0.5]      -3.9828848828   -3.9825933275     -3.9861111111        +3.23e-03
+     1.5   2   [-1.5, 1.5]      -3.8543517578   -3.8533883965     -3.8750000000        +2.06e-02
+     2.5   2   [-2.5, 2.5]      -3.6231200202   -3.6214729448     -3.6527777778        +2.97e-02
+     3.5   2   [-3.5, 3.5]      -3.3139553789   -3.3117694126     -3.3194444444        +5.49e-03
+     4.5   2   [-4.5, 4.5]      -2.9447911485   -2.9422005099     -2.8750000000        -6.98e-02
+     5.5   2   [-5.5, 5.5]      -2.5281625805   -2.5252696036     -2.3194444444        -2.09e-01
+     6.5   2   [-6.5, 6.5]      -2.0729922411   -2.0698720465     -1.6527777778        -4.20e-01
+    band ratio (E_5/2 - E_1/2)/(E_3/2 - E_1/2) = 2.79901   (ideal rotor: 3 for half-integer j);  integer-m model (E_2-E_0)/(E_1-E_0) = 3.74074 (ideal 4)
+    counterfactual (adiabatic, NO geometric phase, integer m): E(m=0) = -3.9998049159 (non-degenerate), E(1) = -3.9326359349, E(2) = -3.7485432699
+    rotational zero-point energy  E_exact(j=1/2) - E_noGP(m=0) = 0.016920;  1/(8k^2) = 0.013889;  ratio 1.2182
+    E_exact(1/2) - (-k^2/2 + 1/2) = 0.017115  (vs 1/(8k^2) = 0.013889)
+    exact vs adiabatic+GP (|j|<=5/2): max |dE| = 1.65e-03;  vs adiabatic integer-m ground: 1.69e-02
+  k = 4  (basis n_x+n_y <= 60, dim 3782):
+    max|[H, L_z + sy/2]| = 2.3e-13    max|[H, L_z - sy/2]| = 43.82  (sign convention check)
+    convergence of E0: Nmax=40 -7.491331385621, 60 -7.491331385621, 80 -7.491331385621
+     |j|   deg  j values(raw)   E_exact          E_adiab(GP,|j|)   j^2/(2k^2) formula   E-E_formula
+     0.5   2   [-0.5, 0.5]      -7.4913313856   -7.4913175894     -7.4921875000        +8.56e-04
+     1.5   2   [-1.5, 1.5]      -7.4228882438   -7.4227729969     -7.4296875000        +6.80e-03
+     2.5   2   [-2.5, 2.5]      -7.2902746480   -7.2899944464     -7.3046875000        +1.44e-02
+     3.5   2   [-3.5, 3.5]      -7.1001541786   -7.0996849602     -7.1171875000        +1.70e-02
+     4.5   2   [-4.5, 4.5]      -6.8596852024   -6.8590280514     -6.8671875000        +7.50e-03
+     5.5   2   [-5.5, 5.5]      -6.5754869468   -6.5746552544     -6.5546875000        -2.08e-02
+     6.5   2   [-6.5, 6.5]      -6.2532876077   -6.2522993201     -6.1796875000        -7.36e-02
+    band ratio (E_5/2 - E_1/2)/(E_3/2 - E_1/2) = 2.93757   (ideal rotor: 3 for half-integer j);  integer-m model (E_2-E_0)/(E_1-E_0) = 3.93301 (ideal 4)
+    counterfactual (adiabatic, NO geometric phase, integer m): E(m=0) = -7.5000001374 (non-degenerate), E(1) = -7.4654269986, E(2) = -7.3640237582
+    rotational zero-point energy  E_exact(j=1/2) - E_noGP(m=0) = 0.008669;  1/(8k^2) = 0.007812;  ratio 1.1096
+    E_exact(1/2) - (-k^2/2 + 1/2) = 0.008669  (vs 1/(8k^2) = 0.007812)
+    exact vs adiabatic+GP (|j|<=5/2): max |dE| = 2.80e-04;  vs adiabatic integer-m ground: 8.67e-03
+  k = 6  (basis n_x+n_y <= 90, dim 8372):
+    max|[H, L_z + sy/2]| = 6.8e-13    max|[H, L_z - sy/2]| = 80.50  (sign convention check)
+    convergence of E0: Nmax=70 -17.496373604051, 90 -17.496373604051, 110 -17.496373604051
+     |j|   deg  j values(raw)   E_exact          E_adiab(GP,|j|)   j^2/(2k^2) formula   E-E_formula
+     0.5   2   [-0.5, 0.5]      -17.4963736041   -17.4963732636     -17.4965277778        +1.54e-04
+     1.5   2   [-1.5, 1.5]      -17.4674217451   -17.4674147561     -17.4687500000        +1.33e-03
+     2.5   2   [-2.5, 2.5]      -17.4098287249   -17.4098088244     -17.4131944444        +3.37e-03
+     3.5   2   [-3.5, 3.5]      -17.3241903469   -17.3241519759     -17.3298611111        +5.67e-03
+     4.5   2   [-4.5, 4.5]      -17.2113419415   -17.2112804538     -17.2187500000        +7.41e-03
+     5.5   2   [-5.5, 5.5]      -17.0723017183   -17.0722134689     -17.0798611111        +7.56e-03
+     6.5   2   [-6.5, 6.5]      -16.9082121549   -16.9080944851     -16.9131944444        +4.98e-03
+    band ratio (E_5/2 - E_1/2)/(E_3/2 - E_1/2) = 2.98927   (ideal rotor: 3 for half-integer j);  integer-m model (E_2-E_0)/(E_1-E_0) = 3.98916 (ideal 4)
+    counterfactual (adiabatic, NO geometric phase, integer m): E(m=0) = -17.5000005000 (non-degenerate), E(1) = -17.4855014877, E(2) = -17.4421616686
+    rotational zero-point energy  E_exact(j=1/2) - E_noGP(m=0) = 0.003627;  1/(8k^2) = 0.003472;  ratio 1.0445
+    E_exact(1/2) - (-k^2/2 + 1/2) = 0.003626  (vs 1/(8k^2) = 0.003472)
+    exact vs adiabatic+GP (|j|<=5/2): max |dE| = 1.99e-05;  vs adiabatic integer-m ground: 3.63e-03
+  k = 8  (basis n_x+n_y <= 120, dim 14762):
+    max|[H, L_z + sy/2]| = 1.4e-12    max|[H, L_z - sy/2]| = 123.94  (sign convention check)
+    convergence of E0: Nmax=100 -31.497999473854, 120 -31.497999473854, 140 -31.497999473854
+     |j|   deg  j values(raw)   E_exact          E_adiab(GP,|j|)   j^2/(2k^2) formula   E-E_formula
+     0.5   2   [-0.5, 0.5]      -31.4979994739   -31.4979999720     -31.4980468750        +4.74e-05
+     1.5   2   [-1.5, 1.5]      -31.4820048846   -31.4820043089     -31.4824218750        +4.17e-04
+     2.5   2   [-2.5, 2.5]      -31.4500667487   -31.4500640432     -31.4511718750        +1.11e-03
+     3.5   2   [-3.5, 3.5]      -31.4022859040   -31.4022800476     -31.4042968750        +2.01e-03
+     4.5   2   [-4.5, 4.5]      -31.3388105726   -31.3388005943     -31.3417968750        +2.99e-03
+     5.5   2   [-5.5, 5.5]      -31.2598329386   -31.2598179305     -31.2636718750        +3.84e-03
+     6.5   2   [-6.5, 6.5]      -31.1655849243   -31.1655640519     -31.1699218750        +4.34e-03
+    band ratio (E_5/2 - E_1/2)/(E_3/2 - E_1/2) = 2.99681   (ideal rotor: 3 for half-integer j);  integer-m model (E_2-E_0)/(E_1-E_0) = 3.99680 (ideal 4)
+    counterfactual (adiabatic, NO geometric phase, integer m): E(m=0) = -31.5000006328 (non-degenerate), E(1) = -31.4919995952, E(2) = -31.4680220914
+    rotational zero-point energy  E_exact(j=1/2) - E_noGP(m=0) = 0.002001;  1/(8k^2) = 0.001953;  ratio 1.0246
+    E_exact(1/2) - (-k^2/2 + 1/2) = 0.002001  (vs 1/(8k^2) = 0.001953)
+    exact vs adiabatic+GP (|j|<=5/2): max |dE| = 2.71e-06;  vs adiabatic integer-m ground: 2.00e-03
+  summary:   k   ZPE_rot*8k^2   pred 1+3/2k^2+7/2k^4   band ratio (->3)   int-model ratio (->4)   |exact-GP model|   |exact-noGP ground|
+             2   1.16403        1.59375                2.46379            3.16280             1.2e-02           3.6e-02
+             3   1.21824        1.20988                2.79901            3.74074             1.6e-03           1.7e-02
+             4   1.10960        1.10742                2.93757            3.93301             2.8e-04           8.7e-03
+             6   1.04455        1.04437                2.98927            3.98916             2.0e-05           3.6e-03
+             8   1.02459        1.02429                2.99681            3.99680             2.7e-06           2.0e-03

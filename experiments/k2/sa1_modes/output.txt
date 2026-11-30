@@ -1,0 +1,157 @@
+
+==============================================================================
+0. constants
+==============================================================================
+hbar c = 3.161527e-26 J m;  energy unit hbar c pi/L = 9.932229e-26 J
+theta = hbar c pi/(k_B L) = 7.193884 mK
+a = pi^2 k^4/(15 hbar^3 c^3) = 7.565733e-16 J m^-3 K^-4;  4 sigma/c = 7.565733e-16
+
+==============================================================================
+A. polarisation rule (field forms) and Yee-lattice check
+==============================================================================
+Field forms (PEC box [0,L]^3, k_i = n_i pi/L, n_i >= 0):
+  E_x = A_x cos(k_x x) sin(k_y y) sin(k_z z)
+  E_y = A_y sin(k_x x) cos(k_y y) sin(k_z z)
+  E_z = A_z sin(k_x x) sin(k_y y) cos(k_z z)
+ Each tangential E component vanishes on the walls (a sin factor in each transverse coordinate).
+ div E = -(k.A) sin sin sin = 0  =>  k.A = 0.
+  all n_i >= 1      : A in the plane orthogonal to k            -> 2 modes (one TE_z + one TM_z)
+  exactly one n_i=0 : the two components carrying sin(0) vanish;
+                      the survivor is along the zero axis, k.A = 0 automatically -> 1 mode
+  two or three zeros: every component carries a sin(0)          -> 0 modes
+ (H follows from curl E; it obeys B_normal = 0 automatically.)
+M= 6: unknowns   450, zero modes 125 (expected (M-1)^3 = 125), nonzero 325 (rule predicts 325 = (M-1)^2(2M+1) = 325), max |lambda_Yee - lambda_rule| = 2.13e-14  [0.0s]
+M= 8: unknowns  1176, zero modes 343 (expected (M-1)^3 = 343), nonzero 833 (rule predicts 833 = (M-1)^2(2M+1) = 833), max |lambda_Yee - lambda_rule| = 5.86e-14  [0.1s]
+M=10: unknowns  2430, zero modes 729 (expected (M-1)^3 = 729), nonzero 1701 (rule predicts 1701 = (M-1)^2(2M+1) = 1701), max |lambda_Yee - lambda_rule| = 8.88e-14  [0.4s]
+M=16: 160 of 160 lowest eigenvectors are divergence-free (lowest gradient-mode eigenvalue predicted 4.612); max |lambda_Yee - lambda_rule| over them = 1.11e-14  [17.1s]
+
+lowest 26 Yee (M=16) degenerate groups vs the 2/1/0 rule (x_cont = |n|; x_Yee = M sqrt(lambda)/pi)
+  x_Yee    Yee mult | class (triple: rule mult)   |n|^2  x_cont   f_cont [MHz]  hbar w/k_B [mK]
+  1.4119     3     | (1, 1, 0):3                  3     2   1.414     211.99     10.174
+  1.7293     2     | (1, 1, 1):2                  2     3   1.732     259.63     12.460
+  2.2239     6     | (2, 1, 0):6                  6     5   2.236     335.18     16.086
+  2.4377     6     | (2, 1, 1):6                  6     6   2.449     367.17     17.621
+  2.8103     3     | (2, 2, 0):3                  3     8   2.828     423.97     20.347
+  2.9824     6     | (2, 2, 1):6                  6     9   3.000     449.69     21.582
+  3.1208     6     | (3, 1, 0):6                  6    10   3.162     474.01     22.749
+  3.2766     6     | (3, 1, 1):6                  6    11   3.317     497.15     23.859
+  3.4419     2     | (2, 2, 2):2                  2    12   3.464     519.26     24.920
+  3.5625     6     | (3, 2, 0):6                  6    13   3.606     540.46     25.938
+  3.6998    12     | (3, 2, 1):12                12    14   3.742     560.86     26.917
+  4.0238     6     | (4, 1, 0):6                  6    17   4.123     618.04     29.661
+  4.0793     6     | (3, 2, 2):6                  6    17   4.123     618.04     29.661
+  4.1458     6     | (4, 1, 1):6                  6    18   4.243     635.96     30.521
+  4.1816     3     | (3, 3, 0):3                  3    18   4.243     635.96     30.521
+  4.2991     6     | (3, 3, 1):6                  6    19   4.359     653.38     31.357
+  4.3753     6     | (4, 2, 0):6                  6    20   4.472     670.36     32.172
+  4.4878    12     | (4, 2, 1):12                12    21   4.583     686.91     32.967
+  4.6297     6     | (3, 3, 2):6                  6    22   4.690     703.08     33.742
+  4.8054     6     | (4, 2, 2):6                  6    24   4.899     734.34     35.243
+  4.8925     6     | (4, 3, 0):6                  6    25   5.000     749.48     35.969
+  4.9043     6     | (5, 1, 0):6                  6    26   5.099     764.32     36.682
+  4.9934    12     | (4, 3, 1):12                12    26   5.099     764.32     36.682
+  5.0049     6     | (5, 1, 1):6                  6    27   5.196     778.88     37.381
+  5.1214     2     | (3, 3, 3):2                  2    27   5.196     778.88     37.381
+  5.1966     6     | (5, 2, 0):6                  6    29   5.385     807.22     38.740
+groups whose Yee multiplicity == rule multiplicity: 26/26
+(continuum degeneracies that are accidental, e.g. |n|^2 = 17 = (4,1,0)+(3,2,2) or 18 = (4,1,1)+(3,3,0), split on the lattice into their rule-predicted parts)
+
+==============================================================================
+B. exact mode counting and the Weyl law
+==============================================================================
+shell counts to N = 4.0e+06 (x <= 2000) built in 0.7s; max FFT rounding offset 1.8e-11
+brute-force (all triples 0..40) vs convolution shell counts, N <= 1600: identical = True
+identity 4*modes(N) == r3(N) - 6[N=k^2,k>=1] - [N=0] holds for all N <= 4e+06: True
+  => N(x) = (1/4) #{n in Z^3 : |n| <= x} - (3/2) floor(x) - 1/4   (exact, for x >= 0)
+  x = kL/pi =    10: N =           1027   Weyl-only (pi/3)x^3 =            1047.20   +edge+corner =            1032.70   N - Weyl-only =     -20.20
+  x = kL/pi =   100: N =        1046814   Weyl-only (pi/3)x^3 =         1047197.55   +edge+corner =         1047048.05   N - Weyl-only =    -383.55
+  x = kL/pi =  1000: N =     1047193859   Weyl-only (pi/3)x^3 =      1047197551.20   +edge+corner =      1047196051.70   N - Weyl-only =   -3692.20
+  x = kL/pi =  2000: N =     8377569748   Weyl-only (pi/3)x^3 =      8377580409.57   +edge+corner =      8377577410.07   N - Weyl-only =  -10661.57
+
+heat trace K(t) = sum exp(-t x^2), fit on 1e-5 <= t <= 0.3 (relative LSQ), basis t^-3/2, t^-1, t^-1/2, 1, t^1/2:
+  volume  t^-3/2: fitted +1.392081999208   predicted +1.392081999208   diff +1.11e-15
+  surface t^-1  : fitted -0.000000000000   predicted +0.000000000000   diff -3.37e-15
+  edge    t^-1/2: fitted -1.329340388179   predicted -1.329340388179   diff +3.93e-14
+  corner  t^0   : fitted +0.500000000000   predicted +0.500000000000   diff -1.85e-13
+  (none)  t^+1/2: fitted +0.000000000000   predicted +0.000000000000   diff +2.34e-13
+  t = 0.000971: K - (3-term) = +7.276e-12   leading-image prediction +0.000e+00
+  t = 0.105: K - (3-term) = +7.105e-15   leading-image prediction +3.439e-39
+  t = 0.518: K - (3-term) = +9.921e-08   leading-image prediction +9.921e-08
+  t = 0.981: K - (3-term) = +2.523e-04   leading-image prediction +2.522e-04
+  t = 2.07: K - (3-term) = +8.509e-03   leading-image prediction +8.108e-03
+
+Gaussian-smoothed N (sigma = 1.0 in x), 20 <= x <= 400, residual after the smoothed volume term
+  quadratic fit: x^2 coef +5.868e-14 (surface; predicted 0), x coef -1.50000000 (edge; predicted -1.5), const +0.500000 (corner; predicted +0.5)
+  max |residual - (-1.5 x + 0.5)| = 5.07e-07
+  raw (unsmoothed) N(x): quadratic fit x^2 -3.33e-05, x -1.519, const +2.98; rms fluctuation about -1.5x+0.5 for 300<x<400: 573.1
+
+==============================================================================
+C. thermal light in the cube
+==============================================================================
+Epstein E3(2) = sum'|n|^-4 = 16.5323159598  (direct lattice sum + tail: 16.532316)
+Z(0) = 0.5000000000 (should be +1/2: corner term)
+Z(-1) = 0.0583509303  -> zeta-regularised zero-point energy E_Cas = (hbar/2) sum omega = 0.0291754652 hbar c pi/L = 0.0916574270 hbar c/L
+   closed form (hbar c/8L)[pi/2 - E3(2)/(2 pi^2)] = 0.0916574270 hbar c/L
+Z finite part at s=1: Z_fp = E3(1/2)/4 - (3/2) gamma_E = -1.5751478672  (E3(1/2) = -2.83729748, E3(1) = pi E3(1/2) = -8.91363292)
+Z(-3) = -2.204187e-03
+
+exact sums use all modes with x < 60 tau; feasible here for tau <= 33.3 (T <= 240 mK)
+
+  T [mK]    tau     U_exact/U_SB   (U_exact - U_4term)/U_exact   N_exact - N_weyl(6 terms)   C_exact/C_weyl - 1
+     1.00   0.139     0.02324702   -5.131e-01                  +1.233e-03              -6.009e-01
+     1.50   0.209     0.15848745   -4.200e-02                  +5.272e-05              +1.855e-02
+     2.00   0.278     0.33590131   -1.480e-03                  -2.370e-05              +1.692e-03
+     3.00   0.417     0.59520145   -3.225e-06                  -3.014e-06              +8.380e-06
+     5.00   0.695     0.81650457   -3.003e-11                  -1.340e-07              +1.657e-10
+     7.19   0.999     0.90204083   +0.000e+00                  -1.912e-08              +8.882e-16
+    10.00   1.390     0.94615082   -1.972e-16                  -3.478e-09              -1.110e-16
+    15.00   2.085     0.97480985   +3.024e-16                  -4.436e-10              +2.220e-16
+    24.00   3.336     0.98978208   +1.818e-16                  -4.172e-11              +2.220e-16
+    50.00   6.950     0.99756876   +0.000e+00                  -9.095e-13              +0.000e+00
+   100.00  13.901     0.99938318   +0.000e+00                  +7.276e-12              +2.220e-16
+   200.00  27.801     0.99984466   +1.529e-16                  +2.910e-11              +2.220e-16
+
+|U/aT^4V - 1| = 1% crossings on 0.3 mK..300 mK grid: 1 crossing(s); dev monotone in T: True
+T_1% (exact modes)                         = 24.2685 mK  (tau = 3.3735)
+T_1% (Weyl: edge term only, 15/(4pi^3 tau^2) = 0.01) = 25.0181 mK
+T_1% (Weyl: edge + corner + Casimir terms)  = 24.2685 mK
+highest T where |U_exact/U_4term - 1| >= 1% (lattice discreteness visible): 1.7075 mK (tau = 0.2374)
+|U_exact - U_4term| for 0.10 < tau < 0.75: pure exponential fit exp(-28.52 tau); fit A tau^p exp(b tau): p = 4.15, b = -40.22  (expectation b = -4 pi^2 = -39.48, i.e. exp(-2L * 2 pi k_B T/(hbar c)))
+
+lowest mode: (1,1,0) and permutations, 1 polarisation each -> 3 modes; x = sqrt2
+  omega_1 = c pi sqrt2 / L = 1.331943e+09 rad/s,  f_1 = 211.9853 MHz,  lambda = 1.4142 m
+  hbar omega_1 / k_B = 10.1737 mK
+  next: (1,1,1) x2 at 259.63 MHz (12.460 mK); (2,1,0) x6 at 335.18 MHz (16.086 mK)
+
+T^0 term: u_exact - (pi^5 tau^4/15 - pi^2 tau^2/4 + tau/2) for 1 <= tau <= 25:
+  mean -0.0291754649, spread 2.10e-09  (units hbar c pi/L)
+  -> -0.09165743 hbar c/L ;  predicted -E_Cas = -0.09165743 hbar c/L
+
+==============================================================================
+D. the 1 m cube at 20 C and at 2.725 K
+==============================================================================
+(exact-mode values from the corrected-Weyl/Mellin expansion, which matched the exact mode sums above;
+ U and C_V expansions have no further power-law terms, N_gamma's next term is quoted as its error)
+
+T = 293.15 K: tau = 40749.890353
+  U   continuum aT^4V = 5.587411e-06 J ; exact-mode = 5.587411e-06 J ; shift -4.069e-16 J (rel -7.28e-11); thermal sd of U = sqrt(k T^2 C) = 3.01e-13 J
+  N_g continuum 2 zeta3/pi^2 (kT/hbar c)^3 V = 5.110745e+14 ; exact-mode = 5.110745e+14 (+-4.5e-20) ; shift -7.1304e+05 (rel -1.40e-09); sd of N = 2.64e+07
+  C_V continuum 4aT^3V = 7.623962e-08 J/K ; exact-mode = 7.623962e-08 J/K ; rel shift -3.64e-11
+  a T^4 V check: 5.587411e-06 J ; 4 a T^3 V = 7.623962e-08 J/K
+
+T = 2.725 K: tau = 378.793966
+  U   continuum aT^4V = 4.171738e-14 J ; exact-mode = 4.171735e-14 J ; shift -3.514e-20 J (rel -8.42e-07); thermal sd of U = sqrt(k T^2 C) = 2.51e-18 J
+  N_g continuum 2 zeta3/pi^2 (kT/hbar c)^3 V = 4.105008e+08 ; exact-mode = 4.104969e+08 (+-5.6e-14) ; shift -3.9703e+03 (rel -9.67e-06); sd of N = 2.37e+04
+  C_V continuum 4aT^3V = 6.123652e-14 J/K ; exact-mode = 6.123650e-14 J/K ; rel shift -4.21e-07
+  a T^4 V check: 4.171738e-14 J ; 4 a T^3 V = 6.123652e-14 J/K
+
+==============================================================================
+E. figures
+==============================================================================
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa1_yee_staircase.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa1_weyl_residual.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa1_heat_trace.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa1_thermal_ratio.png
+  figure -> /home/rene/GIT/idea-pi/figures/k2/sa1_casimir_from_thermal.png
+
+total runtime 36.8s

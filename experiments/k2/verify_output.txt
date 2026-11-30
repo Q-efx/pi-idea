@@ -1,0 +1,110 @@
+
+==============================================================================
+1. Epstein lattice sum and the cube's Casimir finite part (my own Ewald code)
+==============================================================================
+  Z3(2) Ewald = 16.5323159597617   brute force |n|<=60 + tail 4pi/R = 16.532263
+  [OK ] Z3(2) vs subagent sa2 value 16.5323159597617: got 16.5323159598  want 16.5323159598  (rel err 2.1e-15, tol 1e-12)
+  E_EM(cube) = (1/8)[pi/2 - Z3(2)/(2 pi^2)] = 0.091657427012 hbar c/L   (SI, L = 1 m: 2.8978e-27 J)
+  [OK ] EM cube finite part (sa1, sa2: 0.0916574270): got 0.0916574270124  want 0.091657427  (rel err 1.3e-10, tol 1e-09)
+  square-lattice sum' |n|^-3 = 4 zeta(3/2) beta(3/2) = 9.0336216831
+  E_Dirichlet(cube) = -0.015732182510 hbar c/L
+  [OK ] scalar Dirichlet cube (sa2: -0.0157321825): got -0.01573218251  want -0.0157321825  (rel err 6.3e-10, tol 1e-08)
+
+==============================================================================
+2. Brute-force exponential-cutoff mode sum of the PEC cube (own shell counts)
+==============================================================================
+  first weights W(N), N = 0..12: [0, 0, 3, 2, 0, 6, 6, 0, 3, 6, 6, 6, 2]
+    eps = lam*pi/L = 0.300: E(lam) - volume - edge = 0.0915013524
+    eps = lam*pi/L = 0.250: E(lam) - volume - edge = 0.0915490986
+    eps = lam*pi/L = 0.200: E(lam) - volume - edge = 0.0915881268
+    eps = lam*pi/L = 0.160: E(lam) - volume - edge = 0.0916130872
+    eps = lam*pi/L = 0.130: E(lam) - volume - edge = 0.0916281607
+    eps = lam*pi/L = 0.100: E(lam) - volume - edge = 0.0916401120
+    eps = lam*pi/L = 0.080: E(lam) - volume - edge = 0.0916463462
+    eps = lam*pi/L = 0.065: E(lam) - volume - edge = 0.0916501123
+  extrapolated eps -> 0: 0.0916574272 (3-term fit), 0.0916574372 (2-term fit, small eps)
+  [OK ] brute-force finite part vs Ewald: got 0.0916574272142  want 0.0916574270124  (rel err 2.2e-09, tol 2e-06)
+
+==============================================================================
+3. Parallel PEC plates, exponential cutoff, closed form (mpmath 40 digits)
+==============================================================================
+    lam/d = 0.100: E/A - 3d/(pi^2 lam^4) = -0.013515698559
+    lam/d = 0.030: E/A - 3d/(pi^2 lam^4) = -0.013690399063
+    lam/d = 0.010: E/A - 3d/(pi^2 lam^4) = -0.013705851290
+    minus the O(lam^2) term pi^4 lam^2/5040: -0.013707784010
+  [OK ] plates finite part (lam/d = 0.01, lam^2 term removed) vs -pi^2/720: got -0.0137077840096  want -0.0137077838904  (rel err 8.7e-09, tol 1e-08)
+
+==============================================================================
+4. EM Casimir piston in a 1 x 1 PEC tube (own anisotropic Ewald, central differences)
+==============================================================================
+    x/a = 0.5: piston F = -4.34251484e-01 hbar c/a^2 ; lone box -dE_fin/dx = -3.960940e-01
+  [OK ] piston force at x = 0.5 (sa2 table): got -0.434251484018  want -0.43425148404  (rel err 5.0e-11, tol 3e-06)
+    x/a = 1.0: piston F = -7.61275742e-03 hbar c/a^2 ; lone box -dE_fin/dx = +3.055241e-02
+  [OK ] piston force at x = 1.0 (sa2 table): got -0.00761275742067  want -0.0076127574199  (rel err 1.0e-10, tol 3e-06)
+    x/a = 2.0: piston F = -8.38274278e-06 hbar c/a^2 ; lone box -dE_fin/dx = +3.815685e-02
+  [OK ] piston force at x = 2.0 (sa2 table): got -8.3827427777e-06  want -8.3827407037e-06  (rel err 2.5e-07, tol 1e-03)
+  slope of E_fin(1,1,c) for large c (the 'phantom outward pull' of a lone box) = -0.0381652331
+  [OK ] SIGMA = S2/(16 pi^2), S2 = 4 zeta(2) Catalan (E_fin ~ -SIGMA c): got 0.0381652330907  want 0.0381652330907  (rel err 1.6e-15, tol 1e-08)
+
+==============================================================================
+5. Exact Bose-Einstein sums over the 1 m cube's modes
+==============================================================================
+  theta = hbar c pi/(k_B L) = 7.193884 mK; lowest mode x = sqrt2: f = 211.9853 MHz, hbar w/k_B = 10.1737 mK
+  T_1% (exact mode sum, U/aT^4V = 0.99) = 24.2685 mK
+  [OK ] T_1% (sa1: 24.2685 mK): got 24.2684552403  want 24.2685  (rel err 1.8e-06, tol 2e-05)
+  the cube holds 98% of the infinite-space aT^4V at T = 16.932 mK
+  the cube holds 90% of the infinite-space aT^4V at T = 7.107 mK
+  the cube holds 50% of the infinite-space aT^4V at T = 2.562 mK
+  edge-term-only estimate 15/(4 pi^3 tau^2) = 1%: 25.018 mK (my pre-registered pencil value: 25 mK)
+    tau =  3.0: [U_exact - (T^4 + T^2 + T terms)] = -0.091657427 hbar c/L
+    tau =  6.0: [U_exact - (T^4 + T^2 + T terms)] = -0.091657427 hbar c/L
+    tau = 12.0: [U_exact - (T^4 + T^2 + T terms)] = -0.091657427 hbar c/L
+  [OK ] T^0 term of U(T) = -E_Cas: got -0.0916574270426  want -0.0916574270124  (rel err 3.3e-10, tol 1e-06)
+  T = 293.150 K: U = 5.587411e-06 J, photons = 5.110745e+14, C_V = 7.623962e-08 J/K
+  T =   2.725 K: U = 4.171738e-14 J, photons = 4.105008e+08, C_V = 6.123652e-14 J/K
+  [OK ] photons at 293.15 K (sa1 5.110745e14): got 5.11074519175e+14  want 5.110745e+14  (rel err 3.8e-08, tol 1e-06)
+  [OK ] C_V at 2.725 K (sa1 6.123652e-14): got 6.12365247836e-14  want 6.123652e-14  (rel err 7.8e-08, tol 1e-06)
+
+==============================================================================
+6. Why the T^0 term is -E_Cas: one oscillator, with and without zero-point energy
+==============================================================================
+  <E>/kT without zero point: -y**4/720 + y**2/12 - y/2 + 1
+  <E>/kT with    zero point: -y**4/720 + y**2/12 + 1   (no y^1 term = no T^0 term)
+  -> high T: each mode gives kT - hbar w/2 + ...; summed and regularised, sum(hbar w/2) = E_Cas,
+     and the 'number of modes' (zeta(0) = heat-kernel constant) = 1/2 gives the +kT/2 term.
+
+==============================================================================
+7. Casimir plates <-> blackbody (same zeta(4) = pi^4/90)
+==============================================================================
+  d = 1 um: Casimir energy density -4.3338e-04 J/m^3; blackbody at T = hbar c/(2 k_B d) = 1144.9 K: 1.3001e-03 J/m^3
+  [OK ] u_Casimir / u_blackbody(T = hbar c / 2 k d) = -1/3: got -0.333333333333  want -0.333333333333  (rel err 1.7e-16, tol 1e-12)
+  zeta(4) = 1.082323233711138 = pi^4/90 = 1.082323233711138
+
+==============================================================================
+8. Cosmology (independent quadrature; same inputs as sa4)
+==============================================================================
+  rho_crit c^2 x 1 m^3 = 7.6689e-10 J;  Omega_r = 9.2096e-05;  Omega_L = 0.684908
+  today in 1 m^3: radiation 7.0628e-14 J (photons 4.1748e-14 J), matter 2.4157e-10 J, Lambda 5.2525e-10 J
+  age = 13.7907 Gyr (Julian years); a_eq(r=m) = 2.9237e-04; a(m=L) = 0.77190
+  [OK ] age (sa4: 13.7907 Gyr): got 13.790686825  want 13.7907  (rel err 9.6e-07, tol 2e-05)
+  [OK ] total in comoving 1 m^3 today (sa4: 7.669e-10 J): got 7.66894776782e-10  want 7.669e-10  (rel err 6.8e-06, tol 2e-04)
+  [OK ] radiation today (sa4: 7.063e-14 J): got 7.06279831658e-14  want 7.063e-14  (rel err 2.9e-05, tol 2e-04)
+
+==============================================================================
+9. Mode-count identity N(x) = (1/4)#{Z^3: |n| <= x} - (3/2) floor(x) - 1/4 (brute force)
+==============================================================================
+  400 radii in 0.5..39.5: mismatches = 0
+
+==============================================================================
+10. One mode's energy as a sum around the thermal (imaginary-time) circle
+==============================================================================
+  hbar w/k_B T =   0.1: circle sum 1.0008331945  vs (hbar w/2) coth = 1.0008331945  (Bose part 0.950833, ZPE 0.050000)
+  hbar w/k_B T =   1.0: circle sum 1.0819767069  vs (hbar w/2) coth = 1.0819767069  (Bose part 0.581977, ZPE 0.500000)
+  hbar w/k_B T =  10.0: circle sum 5.0004540199  vs (hbar w/2) coth = 5.0004540199  (Bose part 0.000454, ZPE 5.000000)
+  [OK ] Matsubara circle sum = (hbar w/2) coth(hbar w/2kT) at hbar w = 10 kT: got 5.00045401991  want 5.00045401991  (rel err 1.3e-13, tol 1e-09)
+  -> as T -> 0 the circle's circumference hbar/k_B T grows without bound and only hbar w/2 survives.
+
+==============================================================================
+SUMMARY
+==============================================================================
+  20/20 checks passed; runtime 1.0 s

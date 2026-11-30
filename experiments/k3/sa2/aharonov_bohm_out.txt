@@ -1,0 +1,46 @@
+==============================================================================
+K3.sa2 / H3.3: Aharonov-Bohm (hbar = e = 1, Phi0 = 2pi)
+==============================================================================
+
+[a] Two-path interferometer around a solenoid (radius 0.1) at the origin.  Source (-2,0), detector (2,0).
+    reference arm = the lower path.  AB phase of an arm = int A.dl (numerical, 2e5 segments).
+    path 'upper semicircle': min distance to tube axis = 2.000, max |B| on path = 0.0
+    path 'upper wiggly': min distance to tube axis = 0.527, max |B| on path = 0.0
+    path 'lower rectangle': min distance to tube axis = 1.000, max |B| on path = 0.0
+    path 'lower ellipse': min distance to tube axis = 2.000, max |B| on path = 0.0
+    test flux Phi = 0.37 Phi0 -> expected loop phase 2pi*0.37 = 2.32477856
+      arm 'upper semicircle' (-1.162389) minus arm 'lower rectangle' (+1.162389) = -2.32477856
+      arm 'upper wiggly' (-1.162389) minus arm 'lower rectangle' (+1.162389) = -2.32477857
+      arm 'upper semicircle' (-1.162389) minus arm 'lower ellipse' (+1.162389) = -2.32477856
+      arm 'upper wiggly' (-1.162389) minus arm 'lower ellipse' (+1.162389) = -2.32477857
+      arm 'upper semicircle' (-1.162389) minus arm 'upper wiggly' (-1.162389) = +0.00000000
+      arm 'lower rectangle' (+1.162389) minus arm 'lower ellipse' (+1.162389) = -0.00000000
+    -> any upper-vs-lower pair gives -2pi Phi/Phi0 (sign: upper arm out, lower arm back = clockwise loop;
+       |relative phase| = 2pi Phi/Phi0, shape-independent; the arms differ, the loop
+       phase does not); two arms on the SAME side give 0.  B = 0 on every arm: the phase is from A.
+    intensity |(e^(i phase_1) + e^(i phase_2))/2|^2 vs cos^2(pi Phi/Phi0): max dev = 5.1e-09;  I(Phi0/2) = 2.08e-18, I(Phi0) = 1.000000
+
+[b] Tight-binding ring, N sites, hopping t = 1, Peierls phase 2pi Phi/(N Phi0) per bond
+    N= 4: E0(0) = -2.0000000000 (gap to next 2.0000),  E0(Phi0/2) = -1.4142135624, E1(Phi0/2) - E0(Phi0/2) = 6.7e-16;  lift = 0.5857864376, 2(1-cos(pi/N)) = 0.5857864376
+    N= 8: E0(0) = -2.0000000000 (gap to next 0.5858),  E0(Phi0/2) = -1.8477590650, E1(Phi0/2) - E0(Phi0/2) = 6.7e-16;  lift = 0.1522409350, 2(1-cos(pi/N)) = 0.1522409350
+    N=16: E0(0) = -2.0000000000 (gap to next 0.1522),  E0(Phi0/2) = -1.9615705608, E1(Phi0/2) - E0(Phi0/2) = 4.4e-16;  lift = 0.0384294392, 2(1-cos(pi/N)) = 0.0384294392
+    N=8: period in Phi: max|E(Phi+Phi0) - E(Phi)| = 2.0e-15
+    N=8 ground-state persistent current I = -dE0/dPhi just below/above Phi0/2: -0.09385 / +0.09385 (jumps sign: level crossing)
+    time reversal: H(Phi)* = H(-Phi).  Gauge-invariant Wilson loop W = prod of hopping phases = e^(i 2pi Phi/Phi0).
+      Phi = 0.00 Phi0: W = +1.000000+0.000000i   gauge with flux on one bond -> max|Im H| = 0.00e+00, that bond = -1.0000+0.0000i
+      Phi = 0.25 Phi0: W = +0.000000+1.000000i   gauge with flux on one bond -> max|Im H| = 1.00e+00, that bond = -0.0000-1.0000i
+      Phi = 0.50 Phi0: W = -1.000000-0.000000i   gauge with flux on one bond -> max|Im H| = 2.22e-16, that bond = +1.0000-0.0000i
+      Phi = 0.75 Phi0: W = -0.000000-1.000000i   gauge with flux on one bond -> max|Im H| = 1.00e+00, that bond = +0.0000+1.0000i
+      Phi = 1.00 Phi0: W = +1.000000-0.000000i   gauge with flux on one bond -> max|Im H| = 2.78e-16, that bond = -1.0000+0.0000i
+    -> a real (time-reversal-symmetric) hopping matrix has W = +1 or -1: flux 0 or Phi0/2 only.
+       Phi0/2 is the one nonzero flux (mod Phi0) compatible with time reversal; it is a sign (-1) on one bond.
+
+[c] Ring with two leads (Fisher-Lee).  Ring N = 10, lead coupling tc = 1, energies in the band.
+    symmetric (leads at sites 0 and 5): max_E T(Phi0/2) = 1.86e-30;  mean_E T(0) = 0.656
+    asymmetric (leads at sites 0 and 3): max_E T(Phi0/2) = 9.98e-01;  mean_E T(0) = 0.437
+    -> symmetric ring: T(Phi0/2) = 0 at every energy (exact, all multiple windings included).
+       Proof sketch: mirror symmetry gives G_0L(Phi) = G_0L(-Phi); shifting Phi by Phi0 is a gauge
+       transformation with phase e^(i 2pi L/N) = -1 at the far lead site, so G_0L(Phi + Phi0) = -G_0L(Phi);
+       at Phi0/2 both together give G_0L = -G_0L = 0.
+       Unlike the ideal two-path cos^2, the multiply-reflected ring has T(Phi) ≠ cos^2 in general
+       (higher harmonics), but the zero at Phi0/2 survives.
