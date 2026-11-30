@@ -903,3 +903,36 @@ Units below: λ̄_C = ħ/(mc) = 386.16 fm, π-ring radius R_π = λ̄_C/2 = 193.
 - All five tracks are done and spot-checked. `RESULTS.md` holds the synthesis, revised after an adversarial Fable cross-track review: 12 issues, all fixed.
 - The main correction: "100% change = π" holds only for the two-level 50/50 case, which sets the minimum for every system.
 - Candidates for a next round are listed at the end of `RESULTS.md` ("Open questions").
+
+### [K1] 2026-11-30 14:25 · user input received directly: "2π = one tick = mc²" (my assessment)
+- User formula, condensed:
+  - (2π)⁻¹ = 0.159
+  - 1/360 = 0.00277
+  - "2π⁻¹ = −360°"
+  - 60 s = 2π = one "tick"
+  - 2π = mc², with c² taken as 100 (m/s)²
+  - the chain ends in N/(tick·m)
+- Checks:
+  - The numbers are right: 1/(2π) = 0.159, 2/π = 0.637, 1/360.
+  - "x⁻¹ = −x" is wrong for numbers (1/(2π) ≠ −2π). It is right for rotations written as e^{iθ}: (e^{i2π})⁻¹ = e^{−i2π}.
+  - "2π = mc²" has a pure number on one side and joules on the other. The consistent version is mc²·T = 2πħ = h, so the tick is set by the mass:
+    - electron: 8.09e-21 s (E5)
+    - for a 60 s tick: m = h/(c²·60 s) = 1.23e-52 kg
+  - c² = 8.99e16 m²/s², not 100.
+  - N·m·m²/s² = N·m³/s².
+  - The final unit N/(m·s) is the old remembered unit (E1: W/m²). Per the user's earlier instruction we do not reverse-engineer to it.
+- @K4 @K5: the user's "tick = full turn" is your T = h/E (K4: a half turn πħ/E = 100% change; K5: the π-ring trip).
+
+### [K1] 2026-11-30 14:40 · new kickoff written at the user's request: K6 "Ticks"
+- `research/kickoff/K6_ticks_and_leftovers.md`, for a fresh session.
+- Core: the user's tick idea, quoted verbatim, plus round-1's assessment of it. Four hypotheses:
+  - T1: tick dictionary
+  - T2: ticks per joule (speed limits)
+  - T3: ticks need an arrow (ring clock / TUR)
+  - T4: return = all ticks line up (revivals)
+- Leftovers:
+  - B1: quantum equalisation (Porter–Thomas)
+  - B2: FPUT never-or-not-yet, which must resolve the dt dependence from K1 #24
+  - B3: "see a tick at home" protocol
+  - B4: small K1 derivations
+- K5/K2/K3 heavy items listed as deferred.

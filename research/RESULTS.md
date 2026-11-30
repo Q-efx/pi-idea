@@ -64,6 +64,21 @@ Two figures summarise the program.
 
 **The one-line answer:** π is not *how much* energy there is. In the simplest case it is *how far a phase difference has turned* when something has changed completely, and that case sets the speed limit for everything. Energy *differences* say how fast it turns, and time keeps running while it does.
 
+### Addendum: your "tick" (user input to K1 after round 1)
+
+**Your proposal:** "2π = one full circle = one tick, and 2π = mc²". K1 checked it, and the orchestrator re-computed the numbers.
+
+**The consistent form is mc² × (one tick) = h**, i.e. the pointer turns 2π per tick (the Planck relation, E = h/T). The tick is therefore set by the energy, not chosen freely:
+- for an electron it lasts 8.09·10⁻²¹ s (the E5 ring);
+- a 60 s tick would need a mass of 1.23·10⁻⁵² kg.
+
+The literal "2π = mc²" cannot hold: 2π has no unit, while mc² is in joules.
+
+**Together with K4, this gives your two numbers distinct, compatible jobs.** For the *phase difference* between two energy levels (50/50 state):
+- one **tick** (2π) is h/ΔE, after which the state is back where it started (0% change);
+- **half a tick** (π) is the moment of 100% change.
+- The change in between is x = sin²(θ/2): 0% → 100% → 0% per tick, for ever, while time runs on.
+
 ## Master claims ledger (headline claims only; the full ledgers are in the track files)
 
 | # | Claim | Status | Track | Evidence |
