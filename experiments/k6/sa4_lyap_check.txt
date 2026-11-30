@@ -1,0 +1,2 @@
+alpha eps=1e-3: lambda(t=1e7) tangent map 1.391e-05, two-trajectory (d0=1e-8, tau=10) 1.389e-05, ratio 0.998  (32 s)
+beta eps=0.01: lambda(t=1e7) tangent map 8.741e-07, two-trajectory (d0=1e-8, tau=10) 6.964e-07, ratio 0.797  (32 s)

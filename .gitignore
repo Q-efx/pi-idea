@@ -1,2 +1,43 @@
+# --- Python environment & caches ------------------------------------------
 .venv/
+venv/
 __pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+numba_cache/
+*.nbi
+*.nbc
+
+# --- Editor / OS noise ------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+*:Zone.Identifier
+
+# --- Regenerable numerical data ---------------------------------------------
+# Checkpoints of long-running campaigns (state + per-chain logs); rebuilt by
+# experiments/k6/sa4_drive.sh / sa4_chain.sh.
+experiments/**/*_ckpt/
+experiments/**/ckpt/
+
+# Raw numpy dumps are intermediate data: every one is written by a script in
+# the same folder (e.g. sa3_chain.py -> sa3_chain_results.npz) and the reports
+# keep the numbers that matter. Re-run the script to rebuild them.
+*.npz
+*.npy
+
+# Throwaway output of `sa1_home_analyse.py --demo` (synthetic scope/soundcard
+# recordings, re-created in ~1 s).
+experiments/k6/sa1_demo_*.wav
+experiments/k6/sa1_demo_scope_*.csv
+
+# Anything you mark as scratch
+scratch/
+tmp/
+*.tmp

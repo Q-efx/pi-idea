@@ -1,0 +1,23 @@
+[0] local structure at the N=3 site-1 start (strong coupling)
+    (K x0) = [ 2. -1.  0.]; omega . grad p_3 = -7.6e-16  (= -(K x0)_3 = 0: flow lies in the slab)
+    a0 = [0.866 0.5   0.   ]   (a_3 = 0: the start is on an edge of the share octant)
+    mismatch 1e-02: d along grad p3 = 6.124e-03, along u = omega x grad p3: 1.692e-05, along the flow = 6.365e-06
+    mismatch 1e-03: d along grad p3 = 6.124e-04, along u = omega x grad p3: 1.693e-07, along the flow = 6.365e-08
+    mismatch 1e-04: d along grad p3 = 6.124e-05, along u = omega x grad p3: 1.693e-09, along the flow = 6.365e-10
+
+[1] flux method (exact for small delta), site-1 start, N = 3
+    strong: 2 isolated preimages [array([3.142, 3.142, 6.283]), array([6.283, 6.283, 3.142])]
+            tau = 2.85e+03 1.74e+04 9.08e+04 5.53e+05 2.88e+06
+            local nu between successive deltas: 1.503 1.502 1.501 1.500
+    weak  : 2 isolated preimages [array([6.283, 6.283, 3.142]), array([3.142, 3.142, 6.283])]
+            tau = 4.91e+03 3.03e+04 1.57e+05 9.58e+05 4.98e+06
+            local nu between successive deltas: 1.510 1.502 1.500 1.501
+
+[3] p_1 = 0.3 control by the flux method (prediction nu = 2)
+    4 preimages; local nu: 2.082 2.010 1.999
+
+runtime 70 s
+
+real	1m10.253s
+user	0m59.891s
+sys	0m9.333s

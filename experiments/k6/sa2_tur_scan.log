@@ -1,0 +1,36 @@
+[1] 20000 random rings (N=2..50, A=0.01..100, 0-3 decades disorder, 25% bottlenecks)
+    float64 generator check on 11415 well-conditioned rings: max|J/V / lap accuracy - 1| = 6.5e-04; max|sigma/(J A) - 1| = 6.5e-04; max|affinity err| = 1.7e-12
+    (float64 agrees to < 1e-8 on 11129 of 11415; the rest are small-A rings where J is a small difference of large fluxes -> cancellation)
+    mpmath (200 digits) tilted-generator check on the 40 most disordered rings + the 10 worst float64 cases: max rel. dev. 3.7e-13
+    TUR ratio  prec/(Sigma/2): min 0.0203, max 0.9999999804, violations (>1+1e-9): 0
+    min-ratio ring: N=28 A=99.01 decades=2.89 bottleneck=0 prec=1.006
+    ratio to uniform ring (same N, A): max 1.0000000000 (>1+1e-9: 0), min 0.0265
+    max precision per tick / N: 0.9994
+    saturation: fraction of rings with TUR ratio > 0.99, binned by A:
+      A in [ 0.01,  0.1): n= 5048  frac>0.99 = 1.000  median ratio 0.9999  min 0.9992
+      A in [  0.1,    1): n= 4926  frac>0.99 = 0.616  median ratio 0.9943  min 0.9244
+      A in [    1,   10): n= 4937  frac>0.99 = 0.019  median ratio 0.6752  min 0.2005
+      A in [   10,  100): n= 5089  frac>0.99 = 0.000  median ratio 0.1252  min 0.0203
+    small A (<0.1): (1-ratio)/A^2 ranges 3.928e-05 .. 8.333e-02; uniform-ring value 1/(12 N^2) ranges 3.333e-05 .. 2.083e-02
+
+[2] finite-time TUR from the stationary start: S(t) / (sigma t / 2), 300 rings
+    1800 (ring, t) pairs (N=2..20, <=1 decade, well conditioned), t = 0.01..1000 mean lap times: max S(t)/(sigma t/2) = 0.999999739 at (N, A, t/lap) = (12, 0.020787715785824685, 1000.0)
+    closed form vs block expm (t <= 10 laps, A > 0.1): max rel. dev. of Var = 1.1e-05
+    consistency: at t = 1000 laps, (S/<n>) / lap accuracy - 1 is at most 8.0e-05 (finite-t correction O(1/t))
+
+[3] adversarial search: maximise precision per tick over all 2N log-rates at fixed (N, A)
+    (Nelder-Mead, 4 random starts, log-rates clipped to [-12, 12]; optimum re-checked in mpmath)
+    N=2 A=  0.5: best found 0.24870600, uniform N tanh(A/2N) = 0.24870600, ratio 1.00000000, TUR A/2 = 0.250
+    N=2 A=  5.0: best found 1.69656728, uniform N tanh(A/2N) = 1.69656728, ratio 1.00000000, TUR A/2 = 2.500
+    N=2 A= 50.0: best found 2.00000000, uniform N tanh(A/2N) = 2.00000000, ratio 1.00000000, TUR A/2 = 25.000
+    N=3 A=  0.5: best found 0.24942290, uniform N tanh(A/2N) = 0.24942290, ratio 1.00000000, TUR A/2 = 0.250
+    N=3 A=  5.0: best found 2.04678537, uniform N tanh(A/2N) = 2.04678537, ratio 1.00000000, TUR A/2 = 2.500
+    N=3 A= 50.0: best found 2.99999965, uniform N tanh(A/2N) = 2.99999965, ratio 1.00000000, TUR A/2 = 25.000
+    N=5 A=  0.5: best found 0.24979187, uniform N tanh(A/2N) = 0.24979187, ratio 1.00000000, TUR A/2 = 0.250
+    N=5 A=  5.0: best found 2.31058579, uniform N tanh(A/2N) = 2.31058579, ratio 1.00000000, TUR A/2 = 2.500
+    N=5 A= 50.0: best found 4.99954602, uniform N tanh(A/2N) = 4.99954602, ratio 1.00000000, TUR A/2 = 25.000
+    N=8 A=  0.5: best found 0.24991754, uniform N tanh(A/2N) = 0.24991865, ratio 0.99999556, TUR A/2 = 0.250
+    N=8 A=  5.0: best found 2.42167783, uniform N tanh(A/2N) = 2.42167783, ratio 1.00000000, TUR A/2 = 2.500
+    N=8 A= 50.0: best found 7.96917225, uniform N tanh(A/2N) = 7.96917225, ratio 1.00000000, TUR A/2 = 25.000
+
+runtime 86.2 s

@@ -1,0 +1,34 @@
+[1] finite-time precision S(t) = <n>^2/Var n: Gillespie vs exact  (M = 20000 runs)
+    uniform N=10, A=4.0: max |z| = 1.62; S(t)/t sim at t=100: 0.3958, exact 0.3896
+    random N=8, A=6.0, start stationary: max |z| = 1.48;  S(t)/(J t) at 100 laps: sim 1.3479, exact 1.3586, long-time J/V 1.3582
+    random N=8, A=6.0, start state 0   : max |z| = 1.22;  S(t)/(J t) at 100 laps: sim 1.3604, exact 1.3540, long-time J/V 1.3582
+
+[2] lap (first-passage) accuracy <tau>^2/Var tau vs exact, and vs precision per tick
+    uniform N=10 A=  4.0: sim lap accuracy  1.9885   exact  1.9738   uniform bound N tanh(A/2N)  1.9738   (z ~ +1.0)
+    uniform N=10 A= 40.0: sim lap accuracy  9.7041   exact  9.6403   uniform bound N tanh(A/2N)  9.6403   (z ~ +0.9)
+    uniform N= 3 A=  1.0: sim lap accuracy  0.4975   exact  0.4954   uniform bound N tanh(A/2N)  0.4954   (z ~ +0.6)
+    random  N= 8 A=  6.0: sim lap accuracy  1.1775   exact  1.1821   uniform bound N tanh(A/2N)  2.8669   (z ~ -0.5)
+    random  N=20 A= 10.0: sim lap accuracy  1.1726   exact  1.1697   uniform bound N tanh(A/2N)  4.8984   (z ~ +0.3)
+    random  N= 5 A= 50.0: sim lap accuracy  1.9200   exact  1.9378   uniform bound N tanh(A/2N)  4.9995   (z ~ -1.2)
+    renewal check (random N=8): lag-1 correlation of successive lap times = -0.0068 (s.e. ~ 0.0036)
+
+[3] the reversible circle, A = 0 (uniform N = 10, kp = km = 5)
+    t=     1: <n> = +0.0030 +- 0.0022,  Var n =    0.100 (exact t/N =    0.100)
+    t=    10: <n> = +0.0040 +- 0.0071,  Var n =    1.006 (exact t/N =    1.000)
+    t=   100: <n> = -0.0180 +- 0.0223,  Var n =    9.923 (exact t/N =   10.000)
+    t=  1000: <n> = +0.0005 +- 0.0708,  Var n =  100.322 (exact t/N =  100.000)
+    first lap (first passage to winding +1), 20000 runs capped at t = 1e5:
+      reached: 0.9923; median 21.6; mean of the reached ones 720, max 9.98e+04
+      tail: P(tau >   1e+01) = 0.6830   (s^-1/2 law from the 1e2 value: 0.7898);  sample mean of laps <= cap:       5.2
+      tail: P(tau >   1e+02) = 0.2497   (s^-1/2 law from the 1e2 value: 0.2497);  sample mean of laps <= cap:      21.8
+      tail: P(tau >   1e+03) = 0.0831   (s^-1/2 law from the 1e2 value: 0.0790);  sample mean of laps <= cap:      77.0
+      tail: P(tau >   1e+04) = 0.0230   (s^-1/2 law from the 1e2 value: 0.0250);  sample mean of laps <= cap:     260.4
+      tail: P(tau >   1e+05) = 0.0076   (s^-1/2 law from the 1e2 value: 0.0079);  sample mean of laps <= cap:     719.5
+
+[4] sample trajectories for the figure (uniform N = 10, rate_sum = 10)
+    A=  0.0: drift 0.0000 laps/time, precision/tick 0.000, entropy/tick 0.0 k_B
+    A=  2.0: drift 0.0997 laps/time, precision/tick 0.997, entropy/tick 2.0 k_B
+    A= 20.0: drift 0.7616 laps/time, precision/tick 7.616, entropy/tick 20.0 k_B
+
+  data -> /home/rene/GIT/idea-pi/experiments/k6/sa2_gillespie.npz
+runtime 24.3 s

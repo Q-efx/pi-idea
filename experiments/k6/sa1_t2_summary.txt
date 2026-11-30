@@ -1,0 +1,49 @@
+[random] states: 8400  (d = 2..8); complete ticks (orthogonal within a period): 0
+   return ticks beating 2<E-E0>/h (r > 1): 638 (7.6%); max r = 1.08e+03; closest approach of non-complete states min sqrt(Fmin) = 1.39e-05
+   envelope r <= 1/(1-sqrt Fmin): violations 0; min slack env/r = 1.000000
+   range bound g <= n_max: True; equality iff two occupied levels: True
+   MT: two-level curve r_MT <= 1/sqrt(1-Fmin) violations 0 (min slack 1.000000); MT-twice violations 0
+[dominant-ground] states: 2800  (d = 2..8); complete ticks (orthogonal within a period): 0
+   return ticks beating 2<E-E0>/h (r > 1): 724 (25.9%); max r = 328; closest approach of non-complete states min sqrt(Fmin) = 8.47e-04
+   envelope r <= 1/(1-sqrt Fmin): violations 0; min slack env/r = 1.000000
+   range bound g <= n_max: True; equality iff two occupied levels: True
+   MT: two-level curve r_MT <= 1/sqrt(1-Fmin) violations 0 (min slack 1.000000); MT-twice violations 0
+[polynomial (complete)] states: 3000  (d = 2..8); complete ticks (orthogonal within a period): 3000
+   return ticks beating 2<E-E0>/h (r > 1): 0 (0.0%); max r = 1; closest approach of non-complete states min sqrt(Fmin) = nan
+   envelope r <= 1/(1-sqrt Fmin): violations 0; min slack env/r = 1.000000
+   range bound g <= n_max: True; equality iff two occupied levels: True
+   MT: two-level curve r_MT <= 1/sqrt(1-Fmin) violations 0 (min slack 1.000000); MT-twice violations 0
+   complete ticks: max r = 1.000000000000 (bound 1), max r_MT = 1.000000000000 (bound 1); violations r>1: 0, r_MT>1: 0
+   ML first leg t_first<E>/(pi/2) min = 1.000000000; return leg (T - t_last) min = 1.000000000; max | |A(t)| - |A(T-t)| | on the grid = 4.3e-15; first zero recovered from its mirror partner in 0 states
+   states with r > 1 - 1e-9: 593; all of them 50/50 two-level: True
+   median r of complete ticks = 0.407; max |A| at the detected zeros = 1.8e-10
+   first zero NOT at T/2: 1978 states, max r = 0.500000000000 (predicted <= 1/2), violations 0; at r = 1/2: 735 states, all support {0,g,2g} with p0 = p2: True
+   first zero exactly at T/2: 1022 states, max r = 1.000000000000
+[LP-tuned (complete)] states: 1500  (d = 3..8); complete ticks (orthogonal within a period): 1500
+   return ticks beating 2<E-E0>/h (r > 1): 0 (0.0%); max r = 0.5; closest approach of non-complete states min sqrt(Fmin) = nan
+   envelope r <= 1/(1-sqrt Fmin): violations 0; min slack env/r = 2.000000
+   range bound g <= n_max: True; equality iff two occupied levels: True
+   MT: two-level curve r_MT <= 1/sqrt(1-Fmin) violations 0 (min slack 1.414234); MT-twice violations 0
+   complete ticks: max r = 0.500000000000 (bound 1), max r_MT = 0.707096515311 (bound 1); violations r>1: 0, r_MT>1: 0
+   ML first leg t_first<E>/(pi/2) min = 1.005291345; return leg (T - t_last) min = 1.005291345; max | |A(t)| - |A(T-t)| | on the grid = 1.4e-14; first zero recovered from its mirror partner in 3 states
+   states with r > 1 - 1e-9: 0; all of them 50/50 two-level: True
+   median r of complete ticks = 0.052; max |A| at the detected zeros = 2.4e-10
+   first zero NOT at T/2: 1500 states, max r = 0.500000000000 (predicted <= 1/2), violations 0; at r = 1/2: 24 states, all support {0,g,2g} with p0 = p2: True
+   first zero exactly at T/2: 0 states, max r = nan
+[50/50 two-level] states: 4  (d = 2..2); complete ticks (orthogonal within a period): 4
+   return ticks beating 2<E-E0>/h (r > 1): 0 (0.0%); max r = 1; closest approach of non-complete states min sqrt(Fmin) = nan
+   envelope r <= 1/(1-sqrt Fmin): violations 0; min slack env/r = 1.000000
+   range bound g <= n_max: True; equality iff two occupied levels: True
+   MT: two-level curve r_MT <= 1/sqrt(1-Fmin) violations 0 (min slack 1.000000); MT-twice violations 0
+   complete ticks: max r = 1.000000000000 (bound 1), max r_MT = 1.000000000000 (bound 1); violations r>1: 0, r_MT>1: 0
+   ML first leg t_first<E>/(pi/2) min = 1.000000000; return leg (T - t_last) min = 1.000000000; max | |A(t)| - |A(T-t)| | on the grid = 7.9e-16; first zero recovered from its mirror partner in 0 states
+   states with r > 1 - 1e-9: 4; all of them 50/50 two-level: True
+   median r of complete ticks = 1.000; max |A| at the detected zeros = 6.1e-17
+   first zero NOT at T/2: none
+   first zero exactly at T/2: 4 states, max r = 1.000000000000
+99/1 two-level: Fmin = 0.9604, r = 50.000 (return ticks per second = 50 x 2<E-E0>/h), envelope 1/(1-sqrt Fmin) = 50.000
+random ensemble, fraction with r > 1 by d: d=2: 0.494, d=3: 0.034, d=4: 0.003, d=5: 0.000, d=6: 0.000, d=7: 0.000, d=8: 0.000
+random + dominant ensembles: accidental exact orthogonality in 0 states
+1 J above E0: complete ticks/s <= 2E/h = 3.0184e+33; single 100% changes/s <= 4E/h = 6.0368e+33 (= Lloyd's 2E/(pi hbar)); cycling rate 2E/h = E/(pi hbar)
+complete 60 s tick: needs <E-E0> >= h/(2*60 s) = 5.5217e-36 J and dE >= 5.5217e-36 J; saturated by a 50/50 pair split by h/60 s = 1.1043e-35 J
+return tick of 60 s with 1% excited weight: <E-E0> = 0.01 h/60 s = 1.104e-37 J (below the complete-tick minimum by 50x)

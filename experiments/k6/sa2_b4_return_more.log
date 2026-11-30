@@ -1,0 +1,29 @@
+
+[4] N = 4 site-1 start, strong coupling, flux method (prediction nu = N - 3/2 = 2.5)
+    2 preimages; tau = 2.87e+05 5.84e+06 9.13e+07; local nu: 2.504 2.502
+
+[5] generic p = 0 start (all shares > 0): logarithmic correction?  (prediction posted first:
+    1/(tau delta) = c1 + c2 ln(1/delta), c1 ~ 0.16, c2 ~ 1.1; local nu ~ 0.86 at 1e-3, 0.88 at 3e-4)
+    fit on delta in [0.005, 0.025]: c1 = 0.062, c2 = 1.132
+    delta 0.0250: tau     9.61  entries  416337  1/(tau delta) =  4.163  (log law  4.238)
+    delta 0.0180: tau       12  entries  332171  1/(tau delta) =  4.613  (log law  4.610)
+    delta 0.0130: tau     15.2  entries  262433  1/(tau delta) =  5.047  (log law  4.979)
+    delta 0.0100: tau     18.7  entries  213893  1/(tau delta) =  5.347  (log law  5.276)
+    delta 0.0070: tau     25.1  entries  159152  1/(tau delta) =  5.684  (log law  5.680)
+    delta 0.0050: tau     33.4  entries  119757  1/(tau delta) =  5.988  (log law  6.061)
+    delta 0.0035: tau     45.2  entries   88425  1/(tau delta) =  6.316  (log law  6.464)
+    delta 0.0025: tau     60.5  entries   66062  1/(tau delta) =  6.606  (log law  6.845)
+    delta 0.0018: tau     81.2  entries   49280  1/(tau delta) =  6.844  (log law  7.217)
+    delta 0.0013: tau      110  entries   36332  1/(tau delta) =  6.987  (log law  7.586)
+    delta 0.0010: tau      144  entries   27781  1/(tau delta) =  6.945  (log law  7.883)
+    delta 0.0007: tau      202  entries   19817  1/(tau delta) =  7.077  (log law  8.287)
+    delta 0.0005: tau      280  entries   14307  1/(tau delta) =  7.154  (log law  8.668)
+    delta 0.0003: tau      455  entries    8793  1/(tau delta) =  7.328  (log law  9.246)
+    local nu over [0.0007, 0.0013]: 0.979
+    local nu over [0.0003, 0.0005]: 0.953
+
+runtime 157 s
+
+real	2m37.455s
+user	2m20.609s
+sys	0m14.591s

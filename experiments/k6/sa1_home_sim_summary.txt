@@ -1,0 +1,23 @@
+Experiment simulations, 20 noise realisations each (mean +- std, [min, max])
+  scope RC pair: pointer tick (ms)                        20.0002 +- 0.0010   [19.9979, 20.0021]
+  scope RC pair: ch2/ch1 amplitude                         1.0330 +- 0.0248   [0.9862, 1.0830]
+  scope RC pair: phase ch2-ch1 (deg)                      90.0287 +- 0.9945   [88.3245, 91.9359]
+  scope sine: first 100% (ms)                              4.9999 +- 0.0010   [4.9979, 5.0011]
+  scope sine: peak change (%)                            100.0000 +- 0.0000   [100.0000, 100.0000]
+  scope sine: return time (ms)                            10.0000 +- 0.0000   [10.0000, 10.0000]
+  scope sine: change left at return (%)                    0.1553 +- 0.0343   [0.1023, 0.2348]
+  scope DC+sine: first 100% (ms)                           7.4245 +- 0.0962   [7.2546, 7.5757]
+  scope DC+sine: K4 limit 1.380/<w> (ms)                   7.4229 +- 0.0963   [7.2546, 7.5696]
+  scope DC+sine: first 100% / K4 limit                     1.0002 +- 0.0007   [0.9988, 1.0015]
+  scope DC+sine: change at 10 ms (%)                      96.6016 +- 0.5778   [95.5283, 97.4430]
+  scope DC+sine: return time (ms)                         20.0000 +- 0.0000   [20.0000, 20.0000]
+  scope DC+sine: DC power share (%)                       40.8141 +- 0.7711   [39.4537, 41.9754]
+  sound card quadrature: pointer tick (ms)                20.0000 +- 0.0000   [20.0000, 20.0000]
+  sound card quadrature: phase R-L (deg)                  90.9788 +- 0.0000   [90.9787, 90.9788]
+  sound card sine: first 100% (ms)                         5.0000 +- 0.0000   [5.0000, 5.0000]
+  sound card sine: return time (ms)                       10.0000 +- 0.0000   [10.0000, 10.0000]
+  sound card sine: change left at return (%)               0.0000 +- 0.0000   [0.0000, 0.0000]
+  sound card DC+sine (DC blocked): first 100% (ms)         5.0000 +- 0.0000   [5.0000, 5.0000]
+  sound card DC+sine (DC blocked): return time (ms)       10.0000 +- 0.0000   [10.0000, 10.0000]
+figure runs: pointer tick 20.000 ms; scope sine 100% at 5.002 ms, back at 10.000 ms; DC+sine 100% at 7.370 ms (K4 limit 7.366 ms); sound card DC+sine 100% at 5.000 ms (DC lost)
+frames per flicker: 240 fps -> 2.4, 960 fps -> 9.6; in 30 fps playback the flicker appears at 12.5 Hz and 3.12 Hz
