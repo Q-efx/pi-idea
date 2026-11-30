@@ -1,8 +1,8 @@
 """K6.sa4 summary mode: rebuild all B2 tables and figures from the checkpoints (no integration).
 
-    OMP_NUM_THREADS=1 .venv/bin/python experiments/k6/sa4_analyze.py        # ~10 s
+    OMP_NUM_THREADS=1 .venv/bin/python experiments/k6/sa4_analyze.py        # ~5 s, ~0.3 GB
 Writes experiments/k6/sa4_summary.txt and figures/k6/sa4_*.png (only for campaigns that exist).
-Campaigns are produced by experiments/k6/sa4_drive.sh (see sa4_runs.py for names and costs).
+Campaigns are produced by experiments/k6/sa4_chain.sh (see sa4_runs.py for names and costs).
 """
 import sys
 from pathlib import Path
@@ -129,7 +129,7 @@ def anchor_section():
 
 
 # ------------------------------------------------------------------ (2) near-anchor ensembles
-ENS_A = ["a_ulp_y4_0.2", "a_m1n_y4_0.2", "a_m1n_y4_0.1", "a_m1n_y4_0.05", "a_m1n_y6a_0.1", "a_lowk_y4_0.2", "a_long_y4_0.2", "a_long_y6a_0.2"]
+ENS_A = ["a_ulp_y4_0.2", "a_m1n_y4_0.2", "a_m1n_y4_0.05", "a_m1n_y6a_0.1", "a_lowk_y4_0.2", "a_long_y4_0.2", "a_long_y6a_0.2"]
 ENS_B = ["b_m1n_y4_0.1", "b_m1n_y6a_0.2", "b_lowk_y4_0.1", "b_long_y4_0.2"]
 
 
@@ -413,7 +413,9 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
     if r is None:
         return
     p("")
-    p(f"## (5) {label}, pushed to t = 1e9 ({name}, 8 seeds, y4 dt=0.2; reached t={r['t'][-1]:.3g})")
+    sp = S[name]
+    p(f"## (5) {label}, pushed to t = {sp['t_max']:.0e} ({name}, {len(sp['seeds'])} seeds, {sp['scheme']} dt={sp['dt']}; "
+      f"reached t={r['t'][-1]:.3g})")
     ref = load(refname) if refname else None
     if ref is not None and r["t"][-1] >= 1e8:
         same = np.max(np.abs(at(r, 1e8) - at(ref, 1e8)[:8]))
@@ -421,7 +423,7 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
         kind = "determinism check (same scheme and dt)" if same_alg else "consistency check (different dt)"
         p(f"   {kind} vs {refname} seeds 0-7 at t=1e8: max |diff xi_cum| = {same:.1e}")
     h = high_fraction_window(r)
-    for T in (1e7, 3e7, 1e8, 2e8, 3e8, 5e8, 1e9):
+    for T in (1e7, 3e7, 1e8, 2e8, 3e8, 4e8, 5e8, 1e9):
         if T > r["t"][-1] * 1.0001:
             break
         i = np.searchsorted(r["t"], T * 0.9999)
@@ -441,6 +443,11 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
     ax.semilogx(r["t"], r["xi_cum"].mean(axis=1), color=SERIES[0], lw=2.2, label="cumulative xi (mean of 8; thin: single seeds)")
     wxs = np.array([window_xi(r, T / 2, T) for T in r["t"]])
     ax.semilogx(r["t"], np.nanmean(wxs, axis=1), color=SERIES[1], lw=2.0, label="window xi, [t/2, t] (mean of 8)")
+    rc = load("a_long_y6a_0.2") if name == "a_long_y4_0.2" else None
+    if rc is not None and rc["t"].size > 10:
+        wc = np.array([window_xi(rc, T / 2, T) for T in rc["t"]])
+        ax.semilogx(rc["t"], np.nanmean(wc, axis=1), "--", color=SERIES[4], lw=1.6,
+                    label=f"window xi, y6a accuracy control (mean of {wc.shape[1]})")
     ax.semilogx(r["t"], r["xi_snap"].mean(axis=1), color=SERIES[2], lw=1.0, alpha=0.8,
                 label="snapshot xi (mean of 8)")
     ax.axhline(1.0, color=INK2, lw=0.8, ls=":")
@@ -450,7 +457,7 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
     ax.set_ylabel("equality meter xi")
     ax.set_title(f"{label}, N = 32, mode-1 start: the long run")
     ax.set_xlim(1e2, 1.2e9)
-    ax.set_ylim(0, 1.05)
+    ax.set_ylim(0, 1.18)
     ax.legend(fontsize=7, loc="upper left")
     save(fig, fig_name)
 
@@ -496,7 +503,7 @@ def main():
     long_section("a_long_y6a_0.2", None, "alpha-FPUT, eps = 1e-3, y6a accuracy control (4 seeds)", None)
     ra = ensemble_section(ENS_A, "(2) alpha, eps=1e-3: ensembles (thick: mean; thin: single seeds)", "k6/sa4_ensemble_alpha.png")
     rb = ensemble_section(ENS_B, "(3) beta, eps=0.01: ensembles (thick: mean; thin: single seeds)", "k6/sa4_ensemble_beta.png")
-    lyap_section(["a_anchor_y4_0.05", "a_anchor_y6a_0.1", "a_m1n_y4_0.1", "a_m1n_y4_0.05", "a_m1n_y6a_0.1",
+    lyap_section(["a_anchor_y4_0.05", "a_anchor_y6a_0.1", "a_m1n_y4_0.05", "a_m1n_y6a_0.1",
                   "a_lowk_y4_0.2", "b_m1n_y4_0.1", "b_m1n_y6a_0.2", "b_lowk_y4_0.1"], "k6/sa4_lyapunov.png")
     leak_section(ENS_A, "k6/sa4_leak_alpha.png", "alpha, eps=1e-3: energy leaking to short waves")
     leak_section(ENS_B, "k6/sa4_leak_beta.png", "beta, eps=0.01: energy leaking to short waves")

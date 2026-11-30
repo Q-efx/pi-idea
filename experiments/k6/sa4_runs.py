@@ -5,12 +5,20 @@ NUMBA_NUM_THREADS=1):
     .venv/bin/python experiments/k6/sa4_runs.py run <name> [budget_s]   # one chunk; exit 0 done, 3 more
     .venv/bin/python experiments/k6/sa4_runs.py status [pattern]        # progress of all campaigns
     .venv/bin/python experiments/k6/sa4_runs.py list
-    experiments/k6/sa4_drive.sh <name> [<name> ...]                    # chains chunks until done
+    experiments/k6/sa4_chain.sh <name> [<name> ...]                    # chains chunks until done
+                                                                       # (SA4_GATE=2.5: wait for load < 2.5)
 
 Naming: <model>_<family>_<scheme>_<dt>[_eps]
     model a = alpha-FPUT (alpha=1, beta=0); b = beta-FPUT (alpha=0, beta=1); N = 32, energy = eps*N.
     family anchor (mode 1, p=0, no noise; K1's anchor), m1n (mode 1 + 1e-8 random-phase noise,
-    fput.py convention, seeds 0-7), lowk (modes 1-4 equal energy, random phases, seeds 0-7).
+    fput.py convention, seeds 0-7), lowk (modes 1-4 equal energy, random phases, seeds 0-7),
+    ulp (mode 1 + 1e-28 noise), long (m1n pushed to 1e9 / 5e8).
+    Scans: a_scan_<eps>, b_scan_<eps> (m1n) and bl_scan_<eps> (lowk), y6a dt=0.2, 8 seeds, early stop.
+Full campaign as run for the report (about 6 core-hours; two chains at a time):
+    sa4_chain.sh a_anchor_y4_0.2 a_anchor_y4_0.1 a_anchor_y4_0.05 a_anchor_y4_0.025 a_anchor_y6a_0.2 \\
+        a_anchor_y6a_0.1 a_anchor_y6a_0.05 a_anchor_y4_0.2_nt a_m1n_y4_0.2 a_m1n_y4_0.05 a_m1n_y6a_0.1 \\
+        b_m1n_y4_0.1 b_lowk_y4_0.1 b_m1n_y6a_0.2 a_lowk_y4_0.2 a_ulp_y4_0.2 a_long_y4_0.2 a_long_y6a_0.2 \\
+        b_long_y4_0.2 $(sa4_runs.py list | grep scan)
 Wall-time per campaign (single core, this machine) is roughly
     t_max * (1/dt) * M * {y4: 0.066, y6a: 0.144} us, times ~1.6 with the tangent map (lyap).
 """
@@ -45,12 +53,10 @@ def specs():
             add(f"a_anchor_{sch}_{dt}", "a", "anchor", sch, dt, 1e-3, 1e8, [0])
     # round-off sensitivity: same IC, same scheme and dt, but the code path without the tangent map
     add("a_anchor_y4_0.2_nt", "a", "anchor", "y4", 0.2, 1e-3, 1e8, [0], lyap=False)
-    add("a_anchor_y4_0.1_nt", "a", "anchor", "y4", 0.1, 1e-3, 1e8, [0], lyap=False)
     # round-off-scale perturbations of the anchor: energy fraction 1e-28 (~1e-14 relative in q)
     add("a_ulp_y4_0.2", "a", "m1noise", "y4", 0.2, 1e-3, 1e8, [0, 1, 2, 3], lyap=False, noise=1e-28)
     # (2) near-anchor ensembles (mode 1 + 1e-8 noise), alpha eps = 1e-3, t = 1e8
     add("a_m1n_y4_0.2", "a", "m1noise", "y4", 0.2, 1e-3, 1e8, list(range(16)), lyap=False)
-    add("a_m1n_y4_0.1", "a", "m1noise", "y4", 0.1, 1e-3, 1e8, SEEDS8)
     add("a_m1n_y4_0.05", "a", "m1noise", "y4", 0.05, 1e-3, 1e8, SEEDS8)
     add("a_m1n_y6a_0.1", "a", "m1noise", "y6a", 0.1, 1e-3, 1e8, SEEDS8)
     # (3) random-phase low-mode ensembles

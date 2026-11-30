@@ -20,13 +20,14 @@ predictability horizon: first t where the snapshot shares differ from y6a dt=0.0
    y6a dt=0.2: 2.1e+05 / 4.7e+05
    y6a dt=0.1: 5.6e+05 / 7.5e+05
 
-## (5) alpha-FPUT, eps = 1e-3, pushed to t = 1e9 (a_long_y4_0.2, 8 seeds, y4 dt=0.2; reached t=1e+09)
+## (5) alpha-FPUT, eps = 1e-3, pushed to t = 1e+09 (a_long_y4_0.2, 8 seeds, y4 dt=0.2; reached t=1e+09)
    determinism check (same scheme and dt) vs a_m1n_y4_0.2 seeds 0-7 at t=1e8: max |diff xi_cum| = 0.0e+00
    t=1e+07: cum xi 0.275 [0.269,0.281]  window[t/2,t] xi 0.279  E(k>=9) 0.054  snapshot xi 0.205  relerr 4.8e-05
    t=3e+07: cum xi 0.289 [0.282,0.308]  window[t/2,t] xi 0.297  E(k>=9) 0.070  snapshot xi 0.190  relerr 1.2e-04
    t=1e+08: cum xi 0.386 [0.304,0.454]  window[t/2,t] xi 0.464  E(k>=9) 0.217  snapshot xi 0.435  relerr 4.3e-04
    t=2e+08: cum xi 0.581 [0.407,0.696]  window[t/2,t] xi 0.736  E(k>=9) 0.447  snapshot xi 0.589  relerr 7.0e-04
    t=3e+08: cum xi 0.708 [0.554,0.835]  window[t/2,t] xi 0.866  E(k>=9) 0.574  snapshot xi 0.675  relerr 9.4e-04
+   t=4e+08: cum xi 0.781 [0.667,0.877]  window[t/2,t] xi 0.912  E(k>=9) 0.632  snapshot xi 0.644  relerr 9.5e-04
    t=5e+08: cum xi 0.821 [0.730,0.896]  window[t/2,t] xi 0.929  E(k>=9) 0.659  snapshot xi 0.638  relerr 9.6e-04
    t=1e+09: cum xi 0.927 [0.884,0.957]  window[t/2,t] xi 0.972  E(k>=9) 0.718  snapshot xi 0.694  relerr 1.0e-03
    per seed T_A (cum xi>=0.9): [9.44060876e+08 7.07945784e+08            nan 5.95662144e+08
@@ -34,16 +35,29 @@ predictability horizon: first t where the snapshot shares differ from y6a dt=0.0
    per seed T_B (window xi>=0.9): [4.73151259e+08 3.98107171e+08 4.73151259e+08 2.98538262e+08
  4.46683592e+08 2.11348904e+08 6.30957344e+08 3.16227766e+08]
 
-## (5) beta-FPUT, eps = 0.01, pushed to t = 1e9 (b_long_y4_0.2, 8 seeds, y4 dt=0.2; reached t=5.96e+08)
+## (5) beta-FPUT, eps = 0.01, pushed to t = 1e+09 (b_long_y4_0.2, 8 seeds, y4 dt=0.2; reached t=1e+09)
    consistency check (different dt) vs b_m1n_y4_0.1 seeds 0-7 at t=1e8: max |diff xi_cum| = 5.0e-05
    t=1e+07: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.041  relerr 5.0e-06
    t=3e+07: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.081  relerr 7.7e-06
    t=1e+08: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.050  relerr 7.7e-06
    t=2e+08: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.069  relerr 7.7e-06
    t=3e+08: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.069  relerr 8.2e-06
+   t=4e+08: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.072  relerr 8.2e-06
    t=5e+08: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.074  relerr 8.2e-06
+   t=1e+09: cum xi 0.076 [0.076,0.076]  window[t/2,t] xi 0.076  E(k>=9) 0.005  snapshot xi 0.077  relerr 8.2e-06
    per seed T_A (cum xi>=0.9): [nan nan nan nan nan nan nan nan]
    per seed T_B (window xi>=0.9): [nan nan nan nan nan nan nan nan]
+
+## (5) alpha-FPUT, eps = 1e-3, y6a accuracy control (4 seeds), pushed to t = 5e+08 (a_long_y6a_0.2, 4 seeds, y6a dt=0.2; reached t=5e+08)
+   t=1e+07: cum xi 0.289 [0.288,0.291]  window[t/2,t] xi 0.299  E(k>=9) 0.072  snapshot xi 0.164  relerr 5.1e-07
+   t=3e+07: cum xi 0.310 [0.301,0.322]  window[t/2,t] xi 0.324  E(k>=9) 0.096  snapshot xi 0.249  relerr 9.2e-07
+   t=1e+08: cum xi 0.418 [0.365,0.467]  window[t/2,t] xi 0.500  E(k>=9) 0.243  snapshot xi 0.344  relerr 2.8e-06
+   t=2e+08: cum xi 0.582 [0.496,0.682]  window[t/2,t] xi 0.725  E(k>=9) 0.437  snapshot xi 0.613  relerr 5.5e-06
+   t=3e+08: cum xi 0.709 [0.644,0.793]  window[t/2,t] xi 0.878  E(k>=9) 0.574  snapshot xi 0.678  relerr 5.8e-06
+   t=4e+08: cum xi 0.789 [0.727,0.844]  window[t/2,t] xi 0.928  E(k>=9) 0.644  snapshot xi 0.648  relerr 5.8e-06
+   t=5e+08: cum xi 0.829 [0.780,0.869]  window[t/2,t] xi 0.943  E(k>=9) 0.675  snapshot xi 0.692  relerr 6.2e-06
+   per seed T_A (cum xi>=0.9): [nan nan nan nan]
+   per seed T_B (window xi>=0.9): [2.50115767e+08 3.96911510e+08 3.53635241e+08 3.74649032e+08]
 
 ## (2) alpha, eps=1e-3: ensembles (thick: mean; thin: single seeds)
 campaign            M  xi_cum(1e6) mean±se   xi_cum(1e7) mean±se   xi_cum(1e8) mean±se (sd)   rise 1e7->1e8 mean±se   window xi[1e7,1e8]   lam(1e8) mean [min,max]   max relerr
@@ -67,6 +81,9 @@ a_lowk_y4_0.2       8  0.306±0.011          0.353±0.025          0.644±0.034 
 a_long_y4_0.2       8  0.267±0.000          0.275±0.001          0.386±0.019 (0.055)          +0.111±0.020           0.398                  -   1.0e-03
    per seed xi_cum(1e8): [0.31  0.423 0.304 0.454 0.424 0.408 0.403 0.364]
    snapshot xi over records in [1e7,1e8]: mean 0.249, per-seed means [0.221 0.26  0.206 0.292 0.262 0.245 0.262 0.248] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
+a_long_y6a_0.2      4  0.262±0.000          0.289±0.001          0.418±0.022 (0.043)          +0.129±0.022           0.432                  -   6.2e-06
+   per seed xi_cum(1e8): [0.467 0.365 0.436 0.405]
+   snapshot xi over records in [1e7,1e8]: mean 0.274, per-seed means [0.294 0.253 0.283 0.265] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
    compare xi_cum(1e8): a_ulp_y4_0.2 - a_m1n_y4_0.2 = -0.010 +- 0.042  (-0.2 s.e.)
    compare rise 1e7->1e8: a_ulp_y4_0.2 - a_m1n_y4_0.2 = -0.012 +- 0.042  (-0.3 s.e.)
    compare xi_cum(1e8): a_ulp_y4_0.2 - a_m1n_y4_0.05 = -0.029 +- 0.046  (-0.6 s.e.)
@@ -77,6 +94,8 @@ a_long_y4_0.2       8  0.267±0.000          0.275±0.001          0.386±0.019 
    compare rise 1e7->1e8: a_ulp_y4_0.2 - a_lowk_y4_0.2 = -0.174 +- 0.041  (-4.2 s.e.)
    compare xi_cum(1e8): a_ulp_y4_0.2 - a_long_y4_0.2 = +0.009 +- 0.043  (+0.2 s.e.)
    compare rise 1e7->1e8: a_ulp_y4_0.2 - a_long_y4_0.2 = +0.006 +- 0.042  (+0.1 s.e.)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_long_y6a_0.2 = -0.023 +- 0.044  (-0.5 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_long_y6a_0.2 = -0.012 +- 0.043  (-0.3 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.2 - a_m1n_y4_0.05 = -0.019 +- 0.031  (-0.6 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.2 - a_m1n_y4_0.05 = -0.001 +- 0.031  (-0.0 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.2 - a_m1n_y6a_0.1 = -0.006 +- 0.028  (-0.2 s.e.)
@@ -85,18 +104,28 @@ a_long_y4_0.2       8  0.267±0.000          0.275±0.001          0.386±0.019 
    compare rise 1e7->1e8: a_m1n_y4_0.2 - a_lowk_y4_0.2 = -0.163 +- 0.026  (-6.4 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.2 - a_long_y4_0.2 = +0.019 +- 0.027  (+0.7 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.2 - a_long_y4_0.2 = +0.018 +- 0.027  (+0.7 s.e.)
+   compare xi_cum(1e8): a_m1n_y4_0.2 - a_long_y6a_0.2 = -0.013 +- 0.028  (-0.5 s.e.)
+   compare rise 1e7->1e8: a_m1n_y4_0.2 - a_long_y6a_0.2 = -0.000 +- 0.028  (-0.0 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.05 - a_m1n_y6a_0.1 = +0.013 +- 0.033  (+0.4 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.05 - a_m1n_y6a_0.1 = -0.001 +- 0.032  (-0.0 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.05 - a_lowk_y4_0.2 = -0.220 +- 0.042  (-5.2 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.05 - a_lowk_y4_0.2 = -0.162 +- 0.031  (-5.3 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.05 - a_long_y4_0.2 = +0.038 +- 0.032  (+1.2 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.05 - a_long_y4_0.2 = +0.019 +- 0.032  (+0.6 s.e.)
+   compare xi_cum(1e8): a_m1n_y4_0.05 - a_long_y6a_0.2 = +0.006 +- 0.033  (+0.2 s.e.)
+   compare rise 1e7->1e8: a_m1n_y4_0.05 - a_long_y6a_0.2 = +0.001 +- 0.033  (+0.0 s.e.)
    compare xi_cum(1e8): a_m1n_y6a_0.1 - a_lowk_y4_0.2 = -0.233 +- 0.040  (-5.9 s.e.)
    compare rise 1e7->1e8: a_m1n_y6a_0.1 - a_lowk_y4_0.2 = -0.161 +- 0.027  (-6.0 s.e.)
    compare xi_cum(1e8): a_m1n_y6a_0.1 - a_long_y4_0.2 = +0.025 +- 0.028  (+0.9 s.e.)
    compare rise 1e7->1e8: a_m1n_y6a_0.1 - a_long_y4_0.2 = +0.020 +- 0.028  (+0.7 s.e.)
+   compare xi_cum(1e8): a_m1n_y6a_0.1 - a_long_y6a_0.2 = -0.007 +- 0.030  (-0.2 s.e.)
+   compare rise 1e7->1e8: a_m1n_y6a_0.1 - a_long_y6a_0.2 = +0.002 +- 0.030  (+0.1 s.e.)
    compare xi_cum(1e8): a_lowk_y4_0.2 - a_long_y4_0.2 = +0.258 +- 0.039  (+6.6 s.e.)
    compare rise 1e7->1e8: a_lowk_y4_0.2 - a_long_y4_0.2 = +0.181 +- 0.027  (+6.7 s.e.)
+   compare xi_cum(1e8): a_lowk_y4_0.2 - a_long_y6a_0.2 = +0.226 +- 0.040  (+5.6 s.e.)
+   compare rise 1e7->1e8: a_lowk_y4_0.2 - a_long_y6a_0.2 = +0.163 +- 0.028  (+5.8 s.e.)
+   compare xi_cum(1e8): a_long_y4_0.2 - a_long_y6a_0.2 = -0.032 +- 0.029  (-1.1 s.e.)
+   compare rise 1e7->1e8: a_long_y4_0.2 - a_long_y6a_0.2 = -0.018 +- 0.029  (-0.6 s.e.)
 
 ## (3) beta, eps=0.01: ensembles (thick: mean; thin: single seeds)
 campaign            M  xi_cum(1e6) mean±se   xi_cum(1e7) mean±se   xi_cum(1e8) mean±se (sd)   rise 1e7->1e8 mean±se   window xi[1e7,1e8]   lam(1e8) mean [min,max]   max relerr
@@ -109,15 +138,21 @@ b_m1n_y6a_0.2       4  0.076±0.000          0.076±0.000          0.076±0.000 
 b_lowk_y4_0.1       8  0.342±0.023          0.774±0.018          0.982±0.003 (0.009)          +0.209±0.019           0.991            1.81e-04 [1.8e-04,1.9e-04]   8.0e-05
    per seed xi_cum(1e8): [0.996 0.963 0.984 0.982 0.983 0.989 0.978 0.985]
    snapshot xi over records in [1e7,1e8]: mean 0.665, per-seed means [0.672 0.672 0.665 0.659 0.669 0.65  0.668 0.665] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
-b_long_y4_0.2       8  0.076±0.000          0.076±0.000          0.076±0.000 (0.000)          +0.000±0.000           0.076                  -   8.2e-06  (running, t=6e+08)
+b_long_y4_0.2       8  0.076±0.000          0.076±0.000          0.076±0.000 (0.000)          +0.000±0.000           0.076                  -   8.2e-06
    per seed xi_cum(1e8): [0.076 0.076 0.076 0.076 0.076 0.076 0.076 0.076]
    snapshot xi over records in [1e7,1e8]: mean 0.066, per-seed means [0.066 0.065 0.066 0.066 0.067 0.066 0.067 0.065] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
    compare xi_cum(1e8): b_m1n_y4_0.1 - b_m1n_y6a_0.2 = -0.000 +- 0.000  (-94.7 s.e.)
    compare rise 1e7->1e8: b_m1n_y4_0.1 - b_m1n_y6a_0.2 = +0.000 +- 0.000  (+3.9 s.e.)
    compare xi_cum(1e8): b_m1n_y4_0.1 - b_lowk_y4_0.1 = -0.906 +- 0.003  (-274.4 s.e.)
    compare rise 1e7->1e8: b_m1n_y4_0.1 - b_lowk_y4_0.1 = -0.209 +- 0.019  (-10.9 s.e.)
+   compare xi_cum(1e8): b_m1n_y4_0.1 - b_long_y4_0.2 = +0.000 +- 0.000  (+491.4 s.e.)
+   compare rise 1e7->1e8: b_m1n_y4_0.1 - b_long_y4_0.2 = -0.000 +- 0.000  (-5.1 s.e.)
    compare xi_cum(1e8): b_m1n_y6a_0.2 - b_lowk_y4_0.1 = -0.906 +- 0.003  (-274.4 s.e.)
    compare rise 1e7->1e8: b_m1n_y6a_0.2 - b_lowk_y4_0.1 = -0.209 +- 0.019  (-10.9 s.e.)
+   compare xi_cum(1e8): b_m1n_y6a_0.2 - b_long_y4_0.2 = +0.000 +- 0.000  (+467.7 s.e.)
+   compare rise 1e7->1e8: b_m1n_y6a_0.2 - b_long_y4_0.2 = -0.000 +- 0.000  (-8.3 s.e.)
+   compare xi_cum(1e8): b_lowk_y4_0.1 - b_long_y4_0.2 = +0.906 +- 0.003  (+274.4 s.e.)
+   compare rise 1e7->1e8: b_lowk_y4_0.1 - b_long_y4_0.2 = +0.209 +- 0.019  (+10.9 s.e.)
 
 ## Finite-time maximal Lyapunov exponent lambda(t) (tangent map), mean over seeds
 a_anchor_y4_0.05     1e+04:1.21e-04  1e+05:3.27e-05  1e+06:1.39e-05  1e+07:1.32e-05  1e+08:1.73e-05
@@ -136,6 +171,7 @@ a_m1n_y4_0.05      mean over seeds  1e+05: 0.038  1e+06: 0.057  1e+07: 0.077  1e
 a_m1n_y6a_0.1      mean over seeds  1e+05: 0.038  1e+06: 0.047  1e+07: 0.060  1e+08: 0.238
 a_lowk_y4_0.2      mean over seeds  1e+05: 0.076  1e+06: 0.083  1e+07: 0.135  1e+08: 0.450
 a_long_y4_0.2      mean over seeds  1e+05: 0.038  1e+06: 0.047  1e+07: 0.054  1e+08: 0.217
+a_long_y6a_0.2     mean over seeds  1e+05: 0.038  1e+06: 0.040  1e+07: 0.072  1e+08: 0.243
 
 ## beta, eps=0.01: energy leaking to short waves: window-averaged energy fraction in modes k >= 9 (equipartition: 24/32 = 0.75)
 b_m1n_y4_0.1       mean over seeds  1e+05: 0.005  1e+06: 0.005  1e+07: 0.005  1e+08: 0.005
