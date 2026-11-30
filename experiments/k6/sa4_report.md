@@ -225,3 +225,22 @@ Mode 1 plus 1e-8 random-phase noise, t = 1e8.
 - **Integrator cross-check at ε = 0.01, same seeds:** y6a dt 0.2 gives T_A 2.1e7, y4 dt 0.1 (`b_lowk_y4_0.1`) gives 2.5e7.
 - **A third criterion,** the ensemble-averaged snapshot spectrum with ξ ≥ 0.9 (close to Onorato's procedure), gives 1.0e7 at ε = 0.01, consistent with T_B.
 - **λ ∝ ε^1.96** (ε = 0.01–0.05), the ε² of the β literature (Benettin–Pasquali–Ponno, large N; qualitative).
+
+## 9. Predictions vs outcomes (all predictions were posted to `research/SCRATCHPAD.md` before the comparison)
+
+| # | prediction (time posted) | outcome |
+|---|---|---|
+| S1 (14:59) | my y4 dt 0.05 does not reproduce K1's 0.358 exactly, but lands within ±0.06 | ✓ 0.394 |
+| S2 (14:59) | the dt = 0.2 ensemble mean is ≥ 0.45 and > 2 s.e. above the converged ensembles, i.e. K1's dt = 0.2 rise is an integrator artefact | **FAILED**: 0.405 ± 0.018 vs 0.411 / 0.424 (≤ 0.6 s.e. apart) |
+| S3 (14:59) | converged mean ξ(1e8) = 0.40 ± 0.08; seed s.d. 0.03–0.10; rise +0.03…+0.15 | ✓ 0.411 / 0.424; s.d. 0.06–0.07; rise +0.130 |
+| S4-α (14:59) | λ ≈ 3e-6 (1e-6…1e-5), dt-converged within 30% | **FAILED on size**: 1.65e-5. dt-convergence ✓ (2%) |
+| S4-β (14:59) | λ(1e8) < 1e-6, still falling ∝ ln t/t | ✓ 9.7e-8, ∝ 1/t (mode-1 start). It does not hold for the random-phase start (1.8e-4), which I had not considered |
+| S5-α (14:59) | T_eq ∝ ε^−a with a = 3 ± 1; T_eq(1e-3) ≈ 1e8.5–1e9.5 → "not yet" | ✓ a = 3.25 (T_A) / 3.21 (T_B); measured directly T_B ≈ 2–6e8 |
+| S5-β (14:59) | local slopes keep steepening; no reliable power law to 0.01; "frozen on reachable times" | ✓ for the mode-1 start; the random-phase start instead follows ε^−4 and equalises at 0.01 |
+| S6 (14:59) | y4 dispersion error ≥ 1e-4 for the upper half of the modes at dt 0.2; ≤ 1e-6 at dt 0.05 | half ✓: 3.9e-4 at k = 16 for dt 0.2; **FAILED** at dt 0.05 (up to 6.6e-6) |
+| refined (15:07) | the three ensembles agree within 2 s.e.; means 0.33–0.42; s.d. ≥ 0.05; rise ≥ +0.03; λ 1–2e-5, dt-independent within 20% | ✓ (the y4 dt 0.05 mean 0.424 is just above 0.42) |
+| long α (15:58) | window ξ ≥ 0.9 in ≥ 6/8 seeds by 1e9; median T_B ≈ 3e8 (1.5e8–1e9); cumulative ξ(1e9) 0.75–0.90 | ✓ 8/8; T_B 2.1–6.3e8 (median ≈ 4.6e8); cumulative ξ(1e9): see §8 |
+| scans (15:58) | α exponent 3 ± 1 ✓; β local slopes steepen below 0.03 ✓; T_eq(β 0.012) > 1e8 for most seeds ✓ (8/8) | ✓ |
+| bl (16:09) | exponent 4 ± 1.5; T_A(0.01) ≈ 1e7; T(0.005) > 1e8; λ ∝ ε² | ✓ 4.05; T_A(0.01) = 2.1e7 (factor 2); λ ∝ ε^1.96. The 0.005 point was not run; 0.007 gives > 1e8 |
+| β long (16:36) | no break-out by 1e9 in ≥ 7/8 seeds | see §8 |
+| **lead P8** (K6 START) | converged ξ(1e8) ≤ 0.36 and rise ≤ +0.06; "K1's dt = 0.2 rise was mostly integrator"; λ 1e-6…1e-4; "not yet, far beyond 1e8"; β frozen | **FAILED** on ξ (0.41), on the rise (+0.13) and on the integrator attribution. ✓ on the λ range and on "β frozen" for the mode-1 start. "Far beyond 1e8" is half right: T_B ≈ 4e8 |

@@ -417,7 +417,9 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
     ref = load(refname) if refname else None
     if ref is not None and r["t"][-1] >= 1e8:
         same = np.max(np.abs(at(r, 1e8) - at(ref, 1e8)[:8]))
-        p(f"   determinism check vs {refname} seeds 0-7 at t=1e8: max |diff xi_cum| = {same:.1e}")
+        same_alg = (S[name]["scheme"], S[name]["dt"]) == (S[refname]["scheme"], S[refname]["dt"])
+        kind = "determinism check (same scheme and dt)" if same_alg else "consistency check (different dt)"
+        p(f"   {kind} vs {refname} seeds 0-7 at t=1e8: max |diff xi_cum| = {same:.1e}")
     h = high_fraction_window(r)
     for T in (1e7, 3e7, 1e8, 2e8, 3e8, 5e8, 1e9):
         if T > r["t"][-1] * 1.0001:
@@ -436,7 +438,7 @@ def long_section(name="a_long_y4_0.2", refname="a_m1n_y4_0.2", label="alpha-FPUT
     fig, ax = plt.subplots(figsize=(6.8, 4.2))
     for m in range(r["xi_cum"].shape[1]):
         ax.semilogx(r["t"], r["xi_cum"][:, m], color=SERIES[0], lw=0.6, alpha=0.4)
-    ax.semilogx(r["t"], r["xi_cum"].mean(axis=1), color=SERIES[0], lw=2.2, label="cumulative xi (mean of 8)")
+    ax.semilogx(r["t"], r["xi_cum"].mean(axis=1), color=SERIES[0], lw=2.2, label="cumulative xi (mean of 8; thin: single seeds)")
     wxs = np.array([window_xi(r, T / 2, T) for T in r["t"]])
     ax.semilogx(r["t"], np.nanmean(wxs, axis=1), color=SERIES[1], lw=2.0, label="window xi, [t/2, t] (mean of 8)")
     ax.semilogx(r["t"], r["xi_snap"].mean(axis=1), color=SERIES[2], lw=1.0, alpha=0.8,
