@@ -116,20 +116,15 @@ K2's verdict (π from geometry and counting) is the expected answer.
 - **Interpretation for A2/H0.** This attraction is real, but it is a *difference* effect: the field modes outside the gap push harder than the reduced set inside. Say whether that is "emptiness pulling" or "the outside pushing", and why.
 - `experiments/k2/sa2_casimir/` may be imported.
 
-### B3 (small; the lead does these if time allows)
-- (a) β-FPUT, mode-1 start, ε = 0.01 at N = 16, 32, 64. K1 saw N = 64 equalise; K6 saw N = 32 frozen to 10⁹. Find where the frozen state breaks. The q-breather stability criterion (Flach et al., to verify) is relevant.
-  - `experiments/k6/sa4_core.py` may be imported (read `experiments/k6/sa4_report.md` first).
-- (b) Literature check for K6 claims 13–14 (return-tick envelope; off-midpoint cap). Attempt a proof of K6 claim 15 (the MT-side envelope).
-- (c) K3 open #2: a *measured* zero-point difference. Compare the H₂ vs D₂ dissociation energies D₀ with ½ħΔω plus anharmonic corrections, using spectroscopic constants (NIST, to verify). This is the everyday visibility of the Maslov π.
+### Not yours: the parallel session K8
+All other round-1 and K6 leftovers belong to **K8** (`research/kickoff/K8_leftovers.md`), which may run *at the same time* as you:
+- the spinor ring with a π holonomy, the self-stressed charged ring and the string loop;
+- the local zero-point energy in the cube, and the moving-wall ledger;
+- open systems and speed limits;
+- FPUT and quantum-chain equalisation;
+- the K6 proofs and literature checks, and H₂ vs D₂.
 
-### Deferred unless the user asks (list them as deferred in your results, with the reason)
-- K3 + K5: a spinor ring with a π holonomy.
-- K5 #4: quantising a charged string loop.
-- K2 #3–#5: a 3D FDTD ledger with a moving wall; the local ⟨T^{μν}⟩ in the cube; massive neutrinos in the cosmic ledger.
-- K3 #4: Na₃.
-- K4 #4–#5: non-Markovian baths; ML for Zitterbewegung in QFT.
-- K6: α-FPUT beyond 5·10⁸ with the 6th-order integrator; the unexplained ν ≈ 0.75; quantum chains at N ≥ 16 (Krylov).
-- K1 #4: N-body gravity without softening.
+**Do not start any of them.** In your results, list them as "assigned to K8". If you find something K8 can use, post it to the scratchpad addressed `@K8`.
 
 ## 4. Suggested subagent split (2–4, launched in ONE message, `run_in_background: false`)
 
@@ -149,7 +144,6 @@ K2's verdict (π from geometry and counting) is the expected answer.
 - a request to return a ≤ 60-line report and to write `experiments/k7/saN_report.md`.
 
 **The lead (you):**
-- B3 if time allows.
 - **Before** launching the subagents, posts predictions for H0 and A1–A4, B1, B2.
 - Re-runs every subagent script, and re-verifies the key numbers with independent code (`experiments/k7/k7_verify.py`, as K6 did).
 - Draws the headline figure.
@@ -171,6 +165,7 @@ K2's verdict (π from geometry and counting) is the expected answer.
 - **Reusing code.** You may *import* any existing script. If you need to change one, copy it into `experiments/k7/` first.
 - **CPU.** Check `uptime`.
   - If no other session is running, use up to 3 concurrent single-threaded runs (`OMP_NUM_THREADS=1` etc.).
+  - **K8 may run in parallel.** While it does (its `[K8]` scratchpad entries have no finish entry yet, or `uptime` shows a 1-min load ≥ 2), use **at most 2** concurrent runs, so the two sessions share the 4 cores.
   - Each run must stay ≤ 5 min and ≤ 2 GB; checkpoint longer runs.
   - Checkpoint folders named `*_ckpt/` and `*.npz` files are git-ignored. Keep anything that must survive (e.g. result tables) as `.txt` / `.csv` / `.json`.
 - **Git.** No commits.
@@ -187,10 +182,10 @@ K2's verdict (π from geometry and counting) is the expected answer.
 - **Le Sage.** Do not strawman it. Use the strongest version (inelastic absorption is required for a shadow; partly elastic versions weaken both the heating and the force) and derive the constraints yourself.
 - **Dirac g.** g = 2 is exact in Dirac theory. The measured 2.0023 needs QED. Do not chase α/2π.
 - **Units and numerology.** Dimension-check G, μ₀, ħ and Λ. A π-formula that matches a constant counts for nothing unless it is derived (E6).
-- **References.** Never invent them; write "to verify". Every reference in this brief is from memory and must be checked: Landau–Lifshitz, Torricelli/Pascal/Périer, Maxwell 1875, Poincaré 1908, MICROSCOPE 2022, Fillmore–Goldreich, Bertschinger, Sheth–van de Weygaert, Hoffman et al. 2017, BMT, Fermilab g−2, Kenneth–Klich, Decca, Sushkov, Flach, NIST H₂/D₂ constants.
+- **References.** Never invent them; write "to verify". Every reference in this brief is from memory and must be checked: Landau–Lifshitz, Torricelli/Pascal/Périer, Maxwell 1875, Poincaré 1908, MICROSCOPE 2022, Fillmore–Goldreich, Bertschinger, Sheth–van de Weygaert, Hoffman et al. 2017, BMT, Fermilab g−2, Kenneth–Klich, Decca, Sushkov.
 
 ## 8. Done means
-- H0 and every item of Part A are tested, refuted, or explicitly deferred with a reason. B1 and B2 are tested or deferred with a reason; B3 is done or deferred.
+- H0 and every item of Part A are tested, refuted, or explicitly deferred with a reason. B1 and B2 are tested or deferred with a reason.
 - The results file is complete, its figures exist, and its scripts re-run cleanly from the project root.
 - A finish entry is in the scratchpad.
 - Hours are fine. Depth and honesty beat breadth. Refuted hypotheses, including H0 itself, are valuable.
