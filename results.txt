@@ -1,0 +1,161 @@
+==============================================================================
+E1  What do the remembered units mean?
+==============================================================================
+  N*m/s     = kg*m^2*s^-3        -> watt = power (just P = U*I again)
+  N*s       = kg*m*s^-1          -> momentum (e.g. E/c = m*c)
+  N*m*s     = kg*m^2*s^-1        -> action / angular momentum  <- unit of Planck's constant h
+  N/(m*s)   = kg*s^-3            -> W/m^2 = intensity, energy flux (sunlight per m^2)
+  N/s       = kg*m*s^-3          -> 'yank' = rate of change of force
+  N*s/m     = kg*s^-1            -> kg/s = damping coefficient / mass flow
+  N         = kg*m*s^-2          -> force
+  N*m       = kg*m^2*s^-2        -> energy (joule) or torque
+
+Brute force: monomials P^a m^b c^d r^f T^g, exponents in -2..2
+  3124 candidate formulas scanned
+  N*m/s    :   9 formulas, simplest: P(=UI), m*c^2/T, P(=UI)*r/(c*T)
+  N*s      :   8 formulas, simplest: m*c, m*r/T, P(=UI)*T/c
+  N*m*s    :   7 formulas, simplest: m*c*r, P(=UI)*T^2, m*r^2/T
+  N/(m*s)  :   6 formulas, simplest: P(=UI)/r^2, P(=UI)/(c*r*T), m*c/(r*T^2)
+  N/s      :   8 formulas, simplest: P(=UI)/r, P(=UI)/(c*T), m*c/T^2
+  N*s/m    :   8 formulas, simplest: m/T, m*c/r, P(=UI)/c^2
+  N        :   8 formulas, simplest: P(=UI)/c, m*c/T, P(=UI)*T/r
+  N*m      :   8 formulas, simplest: P(=UI)*T, m*c^2, P(=UI)*r/c
+  -> every remembered unit is reachable many ways; the units alone
+     cannot identify the original formula (and prove nothing).
+
+Candidate chains (each dimension-checked):
+  [OK ] F = U*I*T/(2*pi*r) = m c^2/(2*pi*r) units kg*m*s^-2      | P = U*I = E/t, E = m c^2, distance = one circle 2*pi*r, P = F*v
+  [OK ] F/T = m c^2/(2*pi*r*T)             units kg*m*s^-3      | same, divided by the time T once more
+  [OK ] S = U*I/(pi r^2)                   units kg*s^-3        | energy per area per time through a circle
+  [OK ] E*T = m c^2 * T                    units kg*m^2*s^-1    | energy * period of one turn (phase-space area)
+  [BROKEN] P = pi/(2*pi*r) = 1/(2r)           units m^-1           | naive: E -> pi, t -> 2*pi*r inside P = E/t
+  The naive substitution breaks units; it only becomes consistent if you
+  restore the two constants physicists set to 1 on purpose:
+     time <-> length   needs a speed:   t = 2*pi*r / c       (c = 1)
+     energy <-> angle  needs hbar:      E*t = phase * hbar   (hbar = 1)
+  That consistent version is followed up in e5_ring.py.
+
+==============================================================================
+E2  The energy circle (LC circuit at 50 Hz)
+==============================================================================
+  L = 1.0 H, C = 10.132 uF, E_total = 0.5351 J
+  max |E_C/E + E_L/E - 1| (exact)        = 2.2e-16
+  current/voltage repeat at f = 50 Hz (a full turn, 2*pi)
+  the ENERGY SPLIT repeats at   100 Hz (a half turn, pi)
+    -> this is why a lamp on 50 Hz mains flickers at 100 Hz:
+       p(t) = U0*I0*cos^2(wt) = (U0*I0/2)(1 + cos 2wt)
+  area of the phase-space circle  = 1.070029e-02 J*s
+  E_total * T                     = 1.070205e-02 J*s   (ratio 0.99984)
+    -> energy x time of one turn = area of the circle. Unit J*s = N*m*s.
+       In quantum physics this area comes in steps of h = 6.626e-34 J*s.
+  after 3 turns: Euler total = 180.7%   leapfrog total = 100.0000% (max dev 0.025%)
+  figure -> /home/rene/GIT/idea-pi/figures/e2_energy_circle.png
+
+==============================================================================
+E4  Quantum circle: particle in a box (hbar = m = L = 1)
+==============================================================================
+  energy shares |c_n|^2 = [0.52  0.303 0.177] (sum 1.000000000000), never change
+  total probability: min 1.000000000  max 1.000000000  -> 100% always
+  probability inside the 'cube' [0, 1/3]: from 1.5% to 78.0%
+  ledger: inside + flowed out - start = 6.4e-07
+  add +1000 to every energy: max change in |psi|^2 = 1.7e-13
+    -> absolute energy is invisible; only differences E_m - E_n show up:
+       sloshing frequencies (E_m-E_n)/2pi; the whole pattern repeats every
+       4/pi = 1.2732 (checked: max difference 1.0e-14); 'beat period' = 2pi/(E2-E1) = 0.4244
+  harmonic oscillator ground state: E0 = hbar*w/2, its circle in phase space
+    encloses area 2*pi*E0/w = pi*hbar  -> even the 'empty' state fills an area pi.
+  figure -> /home/rene/GIT/idea-pi/figures/e4_quantum_circle.png
+
+==============================================================================
+E5a A ring of circulating energy m_e c^2 with charge e
+==============================================================================
+                                         full turn per trip  half turn (pi) per trip
+  radius r                                    3.862e-13 m              1.931e-13 m   
+  time for one trip T                         8.093e-21 s              4.047e-21 s   
+  voltage U = E/e                                   511 kV                   511 kV  
+  current I = e/T                                  19.8 A                  39.59 A   
+  power P = U*I                                   10.12 MW                 20.23 MW  
+  force holding it on the circle F                0.212 N                  0.424 N   
+  angular momentum L (unit N*m*s)                     1 hbar                 0.5 hbar
+  magnetic moment mu = I * pi r^2                     1 mu_B                 0.5 mu_B
+
+  measured electron:  spin = 0.5 hbar,  magnetic moment = 1.001160 mu_B
+  ring model g-factor = 1.000 for ANY radius;  measured g = 2.00231930
+  -> full-turn ring: magnetic moment right (0.1%), spin twice too big
+     pi ring:        spin right (exactly hbar/2), magnetic moment half too small
+     A classical ring cannot get both: that factor 2 is what Dirac's equation (1928)
+     explained. The remaining 0.116% is quantum electrodynamics; its first term is
+     alpha/(2*pi) = 0.0011614  vs measured (g-2)/2 = 0.0011597
+  The pi reading is the real spin-1/2 property: turn an electron or neutron once
+  around (2*pi) and its quantum state picks up e^(i*pi) = -1 (neutron experiments, 1975).
+
+==============================================================================
+E5b Bohr's hydrogen: a closed circle holds a whole number of waves
+==============================================================================
+  2*pi*r = n*lambda + Coulomb force  ->  r1 = 52.918 pm,  v1 = alpha*c = 2188 km/s
+  ionisation energy: 13.6057 eV, with proton recoil 13.59829 eV,  measured 13.59843 eV
+  red Balmer line H-alpha: 656.470 nm,  measured 656.461 nm
+
+==============================================================================
+E5c The Sun from W/m^2 = N/(m*s)
+==============================================================================
+  sigma = 2 pi^5 k^4 / (15 h^3 c^2) = 5.67037e-08 W/(m^2 K^4)  (CODATA 5.67037e-08)
+  1361 W/m^2 at Earth -> 62.9 MW/m^2 at the Sun's surface -> T = 5772 K   (IAU nominal 5772 K)
+  figure -> /home/rene/GIT/idea-pi/figures/e5_ring_vs_measured.png
+
+==============================================================================
+E6  Numerology calibrator
+==============================================================================
+  formula space: 2640 expressions of pi and small integers with values 1..10,000
+  proton/electron mass ratio   1836.15267343 : 1 match(es) within 0.01%: 6/1*pi^5 (0.0019%)
+  1/fine-structure constant    137.035999177 : 1 match(es) within 0.01%: 4pi^3+1pi^2+1pi+0 (0.0002%)
+  random numbers matched within 0.1%:  35.1%
+  random numbers matched within 0.01%:   5.6%
+  random numbers matched within 0.001%:   0.5%
+  -> with a few thousand formulas, a 'match' to a few digits is expected by chance.
+     Confession: the third formula family (a*pi^3+b*pi^2+d*pi+f) was added BECAUSE
+     I knew 4pi^3+pi^2+pi ~ 137 - choosing the search after seeing the answer is
+     exactly the trap. Famous coincidences come from huge searches; only hits get told.
+     A real law predicts NEW numbers before you look (like E5's hydrogen and Sun).
+
+==============================================================================
+E3a The 1 m^3 cube ledger (3D diffusion + chemical -> heat)
+==============================================================================
+  cube at start: 1100.0 J  (1000 J chemical + 100 J heat)
+  t=   0s  inside=100.00%  [chem  90.9% heat   9.1%]  exported=  0.00%  sum=100.0000000000%
+  t=  60s  inside= 35.90%  [chem  12.2% heat  23.7%]  exported= 64.10%  sum=100.0000000000%
+  t= 200s  inside= 13.11%  [chem   0.1% heat  13.0%]  exported= 86.89%  sum=100.0000000000%
+  t= 600s  inside= 12.46%  [chem   0.0% heat  12.5%]  exported= 87.54%  sum=100.0000000000%
+  worst ledger error (inside + exported vs start): 6.2e-15
+  whole closed room total drift:                   7.4e-16
+  figure -> /home/rene/GIT/idea-pi/figures/e3_cube_ledger.png
+
+==============================================================================
+E3b Pump the cube empty - what refills it?  (1 m^3)
+==============================================================================
+  air at 20 C, 1 atm (thermal energy of the gas)       253 kJ
+  open an evacuated cube: work the atmosphere does     72.4 kJ  -> inflowing air ends at 137 C
+  hard vacuum, walls at 20 C: thermal light refills it 5.59 uJ  (within ~3 ns)
+  deep space, 2.725 K microwave background             4.17e-14 J
+  dark energy (if a cosmological constant)             5.3e-10 J  - the same in EVERY m^3, always
+  absolute zero: zero-point energy of fields           not measurable alone, only differences:
+     Casimir pull between plates 1 um apart            1.30 mPa
+     Casimir pull between plates 10 nm apart           1.28 atm
+  -> you can never make the cube 'empty'. The one entry that is literally the
+     same in every cube at every time is dark energy; because of it, the TOTAL
+     energy of the expanding universe is not conserved (more cubes, same density).
+
+==============================================================================
+E3c Equalisation and the '98%'
+==============================================================================
+  total energy drift: 0.0e+00 (exactly 100% throughout)
+  cube A share at the end: small cubes (2,500 particles) 50.5%, large (250,000) 50.02%
+  small cube's own energy wobbles by +/- 1.20% around equilibrium
+  relative fluctuation of a cube's energy  ~ 1/sqrt(n):
+     n =      1:   99.957%   (1/sqrt(n) = 100.000%)
+     n =     18:   23.609%   (1/sqrt(n) =  23.570%)
+     n =    189:    7.270%   (1/sqrt(n) =   7.274%)
+     n =   1941:    2.277%   (1/sqrt(n) =   2.270%)
+     n =  19952:    0.605%   (1/sqrt(n) =   0.708%)
+  2% wobble ('98%') <=> n = 2,500 particles;  1 m^3 of air has n = 2.5e+25 -> wobble 2e-11%
+  figure -> /home/rene/GIT/idea-pi/figures/e3_equalise.png
