@@ -1,0 +1,119 @@
+## D1: beta-FPUT, mode-1 start (+1e-8 noise, 8 seeds), beta*eps = 0.01: N scan
+R = 6 beta E (N+1)/pi^2 (FIK); lam_deloc = 3 beta E (N+1)/(8 pi^2) (= R/16 for q0 = 1)
+N   R      t_end   T_A gmean [min,max]            T_B gmean [min,max]            T_even>1e-3 gmean     lambda(t_end) mean       xi_cum(end) mean   shares 1/3/5/7 (cum. mean)   max relerr
+ 16   1.65 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 1.00e+08 (8 nr)  1.07e-07 [9.6e-08,1.1e-07]  0.072   0.970/0.029/0.000/0.000   7.5e-08   [K8]
+ 24   3.65 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 8.47e+07 [6.0e+07, 1.0e+08] (1 not reached: lower bound) 3.35e+04 (0 nr)  1.13e-04 [9.8e-05,1.3e-04]  0.643   0.276/0.071/0.035/0.026   7.2e-05   [K8]
+ 31   6.03 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (4 not reached: lower bound) 1.00e+08 [1.0e+08, 1.0e+08] (4 not reached: lower bound) 1.00e+08 (4 nr)  9.14e-08 [8.2e-08,9.8e-08]  0.076   0.672/0.256/0.055/0.013   4.2e-07   [K8]
+ 32   6.42 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 1.00e+08 (8 nr)  9.71e-08 [8.4e-08,1.0e-07]  0.076   0.658/0.262/0.061/0.015   4.1e-07   [K6]
+ 33   6.82 5.3e+07  1.82e+07 [1.1e+07, 3.3e+07]    8.54e+06 [5.3e+06, 2.0e+07]    2.25e+04 (0 nr)  1.86e-04 [1.8e-04,1.9e-04]  0.967   0.065/0.041/0.034/0.030   7.4e-05   [K8]
+ 34   7.23 5.0e+07  2.37e+07 [1.7e+07, 3.2e+07]    1.06e+07 [7.1e+06, 1.8e+07]    3.81e+04 (0 nr)  1.86e-04 [1.8e-04,1.9e-04]  0.957   0.076/0.041/0.030/0.029   7.6e-05   [K8]
+ 36   8.10 3.8e+07  1.42e+07 [8.4e+06, 2.4e+07]    7.72e+06 [4.0e+06, 1.5e+07]    3.50e+04 (0 nr)  2.16e-04 [2.1e-04,2.3e-04]  0.968   0.067/0.037/0.030/0.027   7.2e-05   [K8]
+ 37   8.55 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (4 not reached: lower bound) 1.00e+08 [1.0e+08, 1.0e+08] (4 not reached: lower bound) 1.00e+08 (4 nr)  9.04e-08 [8.3e-08,1.0e-07]  0.076   0.602/0.273/0.087/0.026   5.1e-07   [K8]
+ 40   9.97 4.5e+07  1.58e+07 [8.9e+06, 2.8e+07]    6.83e+06 [3.5e+06, 2.2e+07]    3.55e+04 (0 nr)  2.06e-04 [2.0e-04,2.1e-04]  0.957   0.070/0.036/0.028/0.025   6.3e-05   [K8]
+ 48  14.30 2.0e+07  6.93e+06 [4.2e+06, 1.3e+07]    3.30e+06 [2.0e+06, 7.5e+06]    2.19e+04 (0 nr)  2.34e-04 [2.2e-04,2.4e-04]  0.971   0.046/0.033/0.026/0.021   6.3e-05   [K8]
+ 64  25.29 7.5e+06  3.52e+06 [2.1e+06, 4.7e+06]    1.72e+06 [1.0e+06, 2.7e+06]    2.74e+04 (0 nr)  2.58e-04 [2.5e-04,2.7e-04]  0.949   0.045/0.033/0.024/0.018   5.6e-05   [K8]
+ 32   7.70 1.0e+08  1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 1.00e+08 [1.0e+08, 1.0e+08] (8 not reached: lower bound) 2.49e+07 (0 nr)  7.59e-06 [3.8e-07,5.3e-05]  0.098   0.609/0.265/0.074/0.021   5.4e-06   [K6 scan, eps=0.012]
+ 32   9.63 1.1e+07  5.00e+06 [3.2e+06, 6.7e+06]    2.09e+06 [1.4e+06, 2.8e+06]    6.24e+04 (0 nr)  4.12e-04 [4.0e-04,4.4e-04]  0.960   0.074/0.050/0.034/0.030   1.0e-05   [K6 scan, eps=0.015]
+ 32  12.84 2.8e+06  1.10e+06 [7.9e+05, 1.8e+06]    4.63e+05 [3.0e+05, 9.4e+05]    2.86e+04 (0 nr)  7.53e-04 [7.0e-04,8.7e-04]  0.969   0.064/0.045/0.037/0.032   1.4e-05   [K6 scan, eps=0.02]
+ 32  19.26 6.7e+05  2.42e+05 [1.5e+05, 4.2e+05]    8.95e+04 [5.0e+04, 2.5e+05]    4.99e+03 (0 nr)  1.61e-03 [1.5e-03,1.7e-03]  0.962   0.073/0.047/0.037/0.032   1.5e-05   [K6 scan, eps=0.03]
+ 32  32.10 1.1e+05  3.87e+04 [3.0e+04, 6.7e+04]    2.00e+04 [1.3e+04, 3.2e+04]    1.55e+03 (0 nr)  4.14e-03 [3.9e-03,4.4e-03]  0.971   0.062/0.048/0.039/0.033   2.5e-05   [K6 scan, eps=0.05]
+ 32  64.20 1.5e+04  7.97e+03 [6.7e+03, 9.5e+03]    4.26e+03 [3.4e+03, 5.6e+03]    8.26e+02 (0 nr)  1.13e-02 [1.1e-02,1.2e-02]  0.955   0.067/0.055/0.053/0.038   5.6e-05   [K6 scan, eps=0.1]
+K6 N = 32 to t = 1e+09 (8 seeds, y4 dt 0.2): xi_cum 0.076, even-mode snapshot fraction max 3.8e-07
+b36_m1n_y6a_0.2 (second integrator, seeds 0-3): T_A [14.96 10.   12.59  7.08], T_B [3.76 4.47 7.08 2.99], T_even [0.047 0.038 0.038 0.038] (1e6); lambda [20.44 21.83 20.57 21.23] e-5
+
+## D1: even-mode ENERGY growth rate of the 8-seed ensembles vs the QB's Floquet energy rate 2 ln|mu|/T (beta*eps = 0.01)
+N    R      observed rate mean [min,max]                       QB: max|mu| (mode)   2 ln|mu|/T   observed / QB
+ 16   1.65   no growth to 1e-2                                  1.00441 (2)   2.62e-04       nan
+ 24   3.65   4.20e-04 [4.1e-04, 4.2e-04] (8 seeds)              1.00912 (2)   3.67e-04       1.14
+ 31   6.03   no growth to 1e-2                                  1.00000 (4)   -3.17e-17      nan
+ 32   6.42   no growth to 1e-2                                  1.00000 (4)   -3.41e-18      nan
+ 33   6.82   5.80e-04 [5.6e-04, 6.2e-04] (8 seeds)              1.00000 (4)   -3.32e-18      nan
+ 34   7.23   3.18e-04 [3.1e-04, 3.3e-04] (8 seeds)              1.02165 (4)   6.22e-04       0.51
+ 36   8.10   3.76e-04 [3.2e-04, 4.1e-04] (8 seeds)              no QB found / n.c.           nan
+ 37   8.55   no growth to 1e-2                                  1.00000 (2)   8.50e-16       nan
+ 40   9.97   3.36e-04 [3.2e-04, 3.5e-04] (8 seeds)              1.06525 (20)   1.57e-03      0.21
+ 48  14.30   5.45e-04 [4.9e-04, 6.2e-04] (8 seeds)              no QB found / n.c.           nan
+ 64  25.29   5.96e-04 [5.0e-04, 6.7e-04] (8 seeds)              no QB found / n.c.           nan
+
+## D1 fine N scan (experiments/k8/sa4_qb.py scan nscan): 4 seeds per N, mode-1 start + 1e-8 noise, y4 dt 0.1, t <= 6e5
+N   R      #broken (even > 1e-3)  t_even median   energy rate mean   max even (median)   QB at eps=0.01: max|mu| (mode)  2ln|mu|/T   rate/QB   verdict
+16   1.65   0/4                          nan           nan          4.05e-08          1.00441 (2)                     2.62e-04     nan   frozen / QB unstable
+17   1.86   4/4                     2.53e+04      6.33e-04          2.22e-01          1.01235 (2)                     6.88e-04    0.92   broken / QB unstable
+18   2.08   4/4                     2.13e+04      7.27e-04          3.86e-01          1.01454 (2)                     7.67e-04    0.95   broken / QB unstable
+19   2.31   4/4                     2.13e+04      7.21e-04          5.06e-01          1.01497 (2)                     7.51e-04    0.96   broken / QB unstable
+20   2.55   4/4                     2.22e+04      6.72e-04          5.92e-01          1.01447 (2)                     6.91e-04    0.97   broken / QB unstable
+21   2.81   4/4                     2.41e+04      6.05e-04          6.55e-01          1.01343 (2)                     6.13e-04    0.99   broken / QB unstable
+22   3.08   4/4                     2.68e+04      5.40e-04          6.99e-01          1.01189 (2)                     5.19e-04    1.04   broken / QB unstable
+23   3.36   4/4                        3e+04      4.72e-04          7.27e-01          1.01061 (2)                     4.45e-04    1.06   broken / QB unstable
+24   3.65   4/4                     3.33e+04      4.16e-04          7.54e-01          1.00912 (2)                     3.67e-04    1.13   broken / QB unstable
+25   3.95   4/4                      3.9e+04      3.32e-04          8.23e-01          1.00718 (2)                     2.78e-04    1.19   broken / QB unstable
+26   4.27   4/4                     4.24e+04      2.91e-04          7.74e-01          1.00588 (2)                     2.20e-04    1.32   broken / QB unstable
+27   4.60   4/4                     6.75e+04      1.61e-04          8.22e-01          1.00285 (2)                     1.03e-04    1.56   broken / QB unstable
+28   4.94   4/4                     4.06e+04      2.88e-04          8.46e-01          1.00639 (2)                     2.23e-04    1.29   broken / QB unstable
+29   5.29   4/4                     4.27e+04      2.71e-04          8.86e-01          1.00619 (2)                     2.08e-04    1.30   broken / QB unstable
+30   5.65   4/4                      3.4e+04      3.13e-04          8.21e-01          1.01282 (4)                     4.17e-04    0.75   broken / QB unstable
+31   6.03   0/4                          nan           nan          2.26e-07          1.00000 (4)                    -3.17e-17     nan   frozen / QB stable
+32   6.42   0/4                          nan           nan          1.31e-07          1.00000 (4)                    -3.41e-18     nan   frozen / QB stable
+33   6.82   4/4                     2.22e+04      5.83e-04          9.27e-01          1.00000 (4)                    -3.32e-18     nan   broken / QB stable
+34   7.23   4/4                     3.82e+04      3.23e-04          8.89e-01          1.02165 (4)                     6.22e-04    0.52   broken / QB unstable
+35   7.66   4/4                     3.98e+04      3.13e-04          9.10e-01          1.02051 (4)                     5.73e-04    0.55   broken / QB unstable
+36   8.10   4/4                     3.39e+04      3.84e-04          8.81e-01          no QB on the continued branch        nan     nan   broken / QB none
+37   8.55   0/4                          nan           nan          1.45e-07          1.00000 (2)                     8.50e-16     nan   frozen / QB stable
+38   9.01   4/4                     1.07e+05      1.44e-04          8.96e-01          no QB on the continued branch        nan     nan   broken / QB none
+39   9.48   4/4                     2.26e+04      6.19e-04          9.11e-01          1.00000 (2)                    -3.84e-16     nan   broken / QB unstable
+40   9.97   4/4                     3.39e+04      3.49e-04          9.05e-01          1.06525 (20)                    1.57e-03    0.22   broken / QB unstable
+41  10.47   4/4                      2.5e+04      5.05e-04          9.31e-01          QB not computed                      nan     nan   broken / QB nc
+42  10.98   4/4                     2.84e+04      1.88e-04          8.67e-01          QB not computed                      nan     nan   broken / QB nc
+43  11.50   4/4                      9.3e+04      1.83e-04          8.87e-01          QB not computed                      nan     nan   broken / QB nc
+44  12.04   4/4                     7.22e+04      1.72e-04          9.25e-01          QB not computed                      nan     nan   broken / QB nc
+45  12.58   4/4                     3.15e+04      4.25e-04          9.37e-01          QB not computed                      nan     nan   broken / QB nc
+46  13.14   4/4                      1.9e+04      6.25e-04          9.14e-01          QB not computed                      nan     nan   broken / QB nc
+47  13.71   4/4                     2.25e+04      5.53e-04          8.91e-01          QB not computed                      nan     nan   broken / QB nc
+48  14.30   4/4                     2.11e+04      5.69e-04          9.29e-01          no QB on the continued branch        nan     nan   broken / QB none
+frozen <=> QB linearly stable: agrees in 21 of 23 N where the QB was found
+
+## D1: q-breather (q0 = 1) Floquet stability vs R (own Newton/Floquet code, experiments/k8/sa4_qb.py)
+validation (FIK q0 = 3, N = 32): experiments/k8/sa4_qb_validate.csv
+   R 0.50: transverse max|mu| 1.000000  (mode 8)  FIK formula 1.000000
+   R 0.80: transverse max|mu| 1.000000  (mode 2)  FIK formula 1.000000
+   R 0.90: transverse max|mu| 1.000000  (mode 2)  FIK formula 1.000000
+   R 0.95: transverse max|mu| 1.000000  (mode 4)  FIK formula 1.000000
+   R 1.00: transverse max|mu| 1.000000  (mode 4)  FIK formula 1.000000
+   R 1.02: transverse max|mu| 1.000000  (mode 4)  FIK formula 1.001007
+   R 1.05: transverse max|mu| 1.000984  (mode 4)  FIK formula 1.001592
+   R 1.10: transverse max|mu| 1.001832  (mode 4)  FIK formula 1.002251
+   R 1.20: transverse max|mu| 1.002850  (mode 4)  FIK formula 1.003183
+   R 1.50: transverse max|mu| 1.004722  (mode 4)  FIK formula 1.005033
+   R 2.00: transverse max|mu| 1.006745  (mode 4)  FIK formula 1.007118
+   R 3.00: transverse max|mu| 1.009501  (mode 4)  FIK formula 1.010066
+N =  16: unstable (|mu| > 1 + 1e-05) transverse for R in [1.75, 30.00]; in-class for R in [15.00, 30.00]; scanned up to R = 30.0.  At eps = 0.01 (R = 1.65; nearest grid R = 1.75): max|mu| tr 1.00968 (mode 2), in 1.00000; QB shares 1/3/5/7 = 0.981/0.019/0.000/0.000
+N =  24: unstable (|mu| > 1 + 1e-05) transverse for R in [1.75, 30.00]; in-class for R in [19.00, 30.00]; scanned up to R = 30.0.  At eps = 0.01 (R = 3.65; nearest grid R = 3.50): max|mu| tr 1.00946 (mode 2), in 1.00000; QB shares 1/3/5/7 = 0.872/0.117/0.010/0.001
+N =  32: unstable (|mu| > 1 + 1e-05) transverse for R in [1.50, 5.00] [11.00, 30.00]; in-class for R in [16.00, 30.00]; scanned up to R = 30.0.  At eps = 0.01 (R = 6.42; nearest grid R = 6.50): max|mu| tr 1.00000 (mode 4), in 1.00000; QB shares 1/3/5/7 = 0.611/0.276/0.083/0.022
+N =  34: unstable (|mu| > 1 + 1e-05) transverse for R in [1.50, 10.00] [12.00, 26.00]; in-class for R in [12.00, 26.00]; scanned up to R = 26.0.  At eps = 0.01 (R = 7.23; nearest grid R = 7.00): max|mu| tr 1.01763 (mode 4), in 1.00000; QB shares 1/3/5/7 = 0.576/0.287/0.097/0.028
+N =  36: unstable (|mu| > 1 + 1e-05) transverse for R in [1.50, 4.50] [6.50, 6.50]; in-class for R in none; scanned up to R = 6.5.  At eps = 0.01 (R = 8.10; nearest grid R = 6.50): max|mu| tr 1.01776 (mode 2), in 1.00000; QB shares 1/3/5/7 = 0.538/0.135/0.024/0.003
+N =  40: unstable (|mu| > 1 + 1e-05) transverse for R in [1.50, 11.00] [16.00, 30.00]; in-class for R in [15.00, 30.00]; scanned up to R = 30.0.  At eps = 0.01 (R = 9.97; nearest grid R = 10.00): max|mu| tr 1.06253 (mode 20), in 1.00000; QB shares 1/3/5/7 = 0.432/0.296/0.155/0.069
+
+## D2: alpha-FPUT, eps = 1e-3, mode-1 start (+1e-8 noise)
+K6 y4 dt 0.2, 8 seeds: t_end = 1e+09
+   t=1e+08: cum xi 0.386 [0.304,0.454]  window xi 0.464  modes 9-32 0.217  snapshot xi 0.435  max relerr 4.3e-04
+   t=2e+08: cum xi 0.581 [0.407,0.696]  window xi 0.743  modes 9-32 0.447  snapshot xi 0.589  max relerr 7.0e-04
+   t=3e+08: cum xi 0.708 [0.554,0.835]  window xi 0.866  modes 9-32 0.574  snapshot xi 0.675  max relerr 9.4e-04
+   t=5e+08: cum xi 0.821 [0.730,0.896]  window xi 0.929  modes 9-32 0.659  snapshot xi 0.638  max relerr 9.6e-04
+   t=7e+08: cum xi 0.884 [0.821,0.929]  window xi 0.950  modes 9-32 0.706  snapshot xi 0.681  max relerr 1.0e-03
+   t=1e+09: cum xi 0.927 [0.884,0.957]  window xi 0.972  modes 9-32 0.718  snapshot xi 0.694  max relerr 1.0e-03
+   per seed T_A: [9.44 7.08  nan 5.96 7.94 5.31  nan 6.31] (1e8);  T_B: [4.73 3.98 4.73 2.99 4.47 2.11 6.31 3.16] (1e8); T_B gmean 3.87e+08 [2.1e+08, 6.3e+08]
+y6a dt 0.2, seeds 0-3 (K6 to 5e8, K8 5e8 -> 1e9): t_end = 1e+09
+   t=1e+08: cum xi 0.418 [0.365,0.467]  window xi 0.500  modes 9-32 0.243  snapshot xi 0.344  max relerr 2.8e-06
+   t=2e+08: cum xi 0.582 [0.496,0.682]  window xi 0.725  modes 9-32 0.437  snapshot xi 0.613  max relerr 5.5e-06
+   t=3e+08: cum xi 0.709 [0.644,0.793]  window xi 0.878  modes 9-32 0.574  snapshot xi 0.678  max relerr 5.8e-06
+   t=5e+08: cum xi 0.829 [0.780,0.869]  window xi 0.943  modes 9-32 0.675  snapshot xi 0.692  max relerr 6.2e-06
+   t=7e+08: cum xi 0.881 [0.854,0.914]  window xi 0.942  modes 9-32 0.700  snapshot xi 0.630  max relerr 6.2e-06
+   t=1e+09: cum xi 0.924 [0.899,0.953]  window xi 0.956  modes 9-32 0.715  snapshot xi 0.706  max relerr 6.6e-06
+   per seed T_A: [7.49 9.44 6.3   nan] (1e8);  T_B: [2.5  3.97 3.54 3.75] (1e8); T_B gmean 3.39e+08 [2.5e+08, 4.0e+08]
+N dependence (y6a dt 0.2, 4 seeds; tangent map at N = 16 only):
+   N = 16: t_end 5e+08; T_A 5.00e+08 [5.0e+08, 5.0e+08] (4 not reached: lower bound); T_B 5.00e+08 [5.0e+08, 5.0e+08] (4 not reached: lower bound); cum xi [0.244 0.244 0.244 0.244]; window xi(end) [0.244 0.244 0.244 0.244]; energy in modes > N/4 (window) 0.033 (equipartition 0.75); lambda [0.002 0.003 0.003 0.002] e-5; max relerr 6.0e-08
+   N = 64: t_end 1.68e+08; T_A 8.18e+07 [7.1e+07, 1.1e+08]; T_B 4.47e+07 [3.5e+07, 5.3e+07]; cum xi [0.97  0.964 0.961 0.959]; window xi(end) [0.984 0.983 0.981 0.983]; energy in modes > N/4 (window) 0.727 (equipartition 0.75); lambda [0. 0. 0. 0.] e-5; max relerr 7.0e-06
+Modified-Hamiltonian scale: non-Toda remainder sum alpha^2 r^4/6 relative to H on the harmonic mode-1 orbit:
+   N = 16: 3.53e-04
+   N = 32: 3.64e-04
+   N = 64: 3.69e-04

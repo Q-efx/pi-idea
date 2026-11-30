@@ -1,0 +1,48 @@
+
+==============================================================================
+Part 1  ledger with a moving mirror (C2 compression 1 -> 1/2, v_max = 0.05 c)
+==============================================================================
+quadrature refinement: max |dE| = 1.6e-13, max |dW| = 6.7e-15
+E(0) = 1.750000000000000  (set to 1.75 = 1 + 0.5 + 0.25)
+  force 'exact          ': max |E + W - E0| / E0 = 1.14e-13   (final W = -1.750194154359)
+  force 'static         ': max |E + W - E0| / E0 = 1.52e-03   (final W = -1.752854840931)
+  force 'energy_density ': max |E + W - E0| / E0 = 3.04e-03   (final W = -1.755515527502)
+  E(end) = 3.500194154359;  E(end) L1 / (E0 L0) - 1 = +5.547e-05
+  C0 (sudden) ramp, force 'exact': max |E + W - E0|/E0 = 1.17e-14
+  C0 (sudden) ramp, force 'static': max |E + W - E0|/E0 = 2.48e-03
+  C0 (sudden) ramp, force 'energy_density': max |E + W - E0|/E0 = 4.96e-03
+  F_exact / [2 g_in^2 (1-v)/(1+v)] - 1 = 9.2e-14  (equals the pressure in the mirror's rest frame)
+  mode 1: E_n 1.0000 -> 1.999885 (x1.999885); E_n/w_n: max |rel. change| during = 2.51e-02, after stop = -5.74e-05
+  mode 2: E_n 0.5000 -> 1.000120 (x2.000241); E_n/w_n: max |rel. change| during = 4.22e-02, after stop = +1.20e-04
+  mode 3: E_n 0.2500 -> 0.500188 (x2.000753); E_n/w_n: max |rel. change| during = 1.50e-01, after stop = +3.76e-04
+
+==============================================================================
+Part 3  parametric pumping: L = 1 +- eps sin(Omega t), Omega = 2 omega_1 = 2 pi, eps = 0.005
+==============================================================================
+  quadrature refinement on t = 100..120: max |dE|/E = 4.7e-13; |d(W(120)-W(100))| = 6.1e-13
+  E(0) = 1.000000000000; E(120) = 10.8716788877; W(120) = -9.8716788877
+  ledger: max |E + W - E0| = 2.03e-11 (relative to E0: 2.0e-11, to max E: 1.9e-12)
+  initial slope dE/dt (t < 2): -0.01473 ; -eps*w1*E0 = -0.01571
+  late energies (uniform grid, 6e4 pts; change vs 3e4 pts 1e-10): E(120) = 10.8717, E(140) = 20.3595, E(160) = 38.1585, E(180) = 71.5347, E(200) = 134.1128
+  E(120) uniform grid vs GL: -9.5e-11
+  inward-first run: initial slope dE/dt = +0.01671; E(120) = 32.5743
+  growth rate of ln E on [  0, 10]: outward-first -0.743 eps w1, inward-first +1.212 eps w1
+  growth rate of ln E on [ 10, 30]: outward-first +0.155 eps w1, inward-first +1.642 eps w1
+  growth rate of ln E on [ 30, 60]: outward-first +1.365 eps w1, inward-first +1.916 eps w1
+  growth rate of ln E on [ 60, 90]: outward-first +1.887 eps w1, inward-first +1.987 eps w1
+  growth rate of ln E on [ 90,120]: outward-first +1.983 eps w1, inward-first +1.999 eps w1
+  growth rate on [120,200] (outward-first): +1.9995 eps w1
+  prediction (late): ln[(1+v)/(1-v)]/(2 L0/c) = 2.0007 eps w1 (v_max = 0.0314 c); (early: +-eps w1, sign set by the pump phase)
+  t = 60: max R' = 6.5901e+00; ln(max R')/t = 2.0007 eps w1
+  t = 120: max R' = 4.3430e+01; ln(max R')/t = 2.0007 eps w1
+  t = 200: max R' = 5.3660e+02; ln(max R')/t = 2.0007 eps w1
+  check: sum of DST mode energies / E: min 1.000000, max 1.000000
+  mode energies at t = 120 (fraction of E): n=1: 0.001, n=2: 0.000, n=3: 0.006, n=4: 0.000, n=5: 0.010, n=6: 0.000, n=7: 0.015; n <= 41: 0.527
+  even modes at the sampled times t = 0, 2, 4, ... (whole round trips): max fraction 4.4e-20 (they vanish exactly there; observed, not explained)
+  even modes between round trips (GL, 8 modes): fraction of E = t=30.25: 5.1e-04, t=30.5: 3.3e-04, t=60.5: 2.5e-04, t=90.75: 2.9e-03, t=119.5: 2.2e-04
+  total action sum_n E_n/w_n (classical 'number of quanta' x hbar): min x0.410, at t=120 x0.410, while E x10.87
+  inward-first run: total action at t = 0, 30, 60, 90, 120: x1.000, x1.569, x2.268, x3.015, x3.776 while E x32.6 at 120
+  total action at t = 160, 200 (N = 32768): x0.406, x0.405 while E x38.2, x134.1
+  figure -> /home/rene/GIT/idea-pi/figures/k8/sa2_moving_wall_ledger.png
+
+run time 117.2 s

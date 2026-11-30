@@ -1,0 +1,7 @@
+exact (Moore): E(end) = 2.0000073069, J1(end)/J1(0) - 1 = +3.526e-06
+N =   8: max |E_N - E_exact| = 2.23e-04;  max |J1_N - J1_exact| (relative) = 4.20e-05;  max |E1_N - E1_exact| = 5.96e-05
+N =  16: max |E_N - E_exact| = 1.14e-04;  max |J1_N - J1_exact| (relative) = 2.14e-05;  max |E1_N - E1_exact| = 3.01e-05
+N =  32: max |E_N - E_exact| = 5.76e-05;  max |J1_N - J1_exact| (relative) = 1.09e-05;  max |E1_N - E1_exact| = 1.52e-05
+N =  64: max |E_N - E_exact| = 2.90e-05;  max |J1_N - J1_exact| (relative) = 5.50e-06;  max |E1_N - E1_exact| = 7.64e-06
+N = 128: max |E_N - E_exact| = 1.46e-05;  max |J1_N - J1_exact| (relative) = 2.76e-06;  max |E1_N - E1_exact| = 3.83e-06
+run time 5.4 s

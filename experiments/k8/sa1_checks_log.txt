@@ -1,0 +1,165 @@
+========================================================================================
+(a) infinite-mass BC as the limit of a finite mass step M (same sign as m)
+========================================================================================
+  R=3, w=1, nu=+0.5 (alpha=0.0): infinite-mass E = 2.2588525098
+    M =     10: E = 2.1127510966, E - E_inf = -1.461e-01, M*(E-E_inf) = -1.4610;  wall ratios g/f: inner -0.79025, outer +0.81865
+    M =     30: E = 2.2088275331, E - E_inf = -5.002e-02, M*(E-E_inf) = -1.5007;  wall ratios g/f: inner -0.92266, outer +0.93332
+    M =    100: E = 2.2436769933, E - E_inf = -1.518e-02, M*(E-E_inf) = -1.5176;  wall ratios g/f: inner -0.97585, outer +0.97921
+    M =    300: E = 2.2537769085, E - E_inf = -5.076e-03, M*(E-E_inf) = -1.5227;  wall ratios g/f: inner -0.99185, outer +0.99299
+    M =   1000: E = 2.2573279977, E - E_inf = -1.525e-03, M*(E-E_inf) = -1.5245;  wall ratios g/f: inner -0.99755, outer +0.99789
+    M =   3000: E = 2.2583441634, E - E_inf = -5.083e-04, M*(E-E_inf) = -1.5250;  wall ratios g/f: inner -0.99918, outer +0.99930
+    M =  10000: E = 2.2586999874, E - E_inf = -1.525e-04, M*(E-E_inf) = -1.5252;  wall ratios g/f: inner -0.99975, outer +0.99979
+  R=3, w=1, nu=-0.5 (alpha=0.0): infinite-mass E = 2.2772983251
+    M =     10: E = 2.1329551574, E - E_inf = -1.443e-01, M*(E-E_inf) = -1.4434;  wall ratios g/f: inner -0.82225, outer +0.79371
+    M =     30: E = 2.2278047855, E - E_inf = -4.949e-02, M*(E-E_inf) = -1.4848;  wall ratios g/f: inner -0.93457, outer +0.92390
+    M =    100: E = 2.2622764606, E - E_inf = -1.502e-02, M*(E-E_inf) = -1.5022;  wall ratios g/f: inner -0.97959, outer +0.97623
+    M =    300: E = 2.2722733843, E - E_inf = -5.025e-03, M*(E-E_inf) = -1.5075;  wall ratios g/f: inner -0.99312, outer +0.99198
+    M =   1000: E = 2.2757889524, E - E_inf = -1.509e-03, M*(E-E_inf) = -1.5094;  wall ratios g/f: inner -0.99793, outer +0.99758
+    M =   3000: E = 2.2767950196, E - E_inf = -5.033e-04, M*(E-E_inf) = -1.5099;  wall ratios g/f: inner -0.99931, outer +0.99919
+    M =  10000: E = 2.2771473144, E - E_inf = -1.510e-04, M*(E-E_inf) = -1.5101;  wall ratios g/f: inner -0.99979, outer +0.99976
+  R=3, w=1, nu=+0.0 (alpha=0.5): infinite-mass E = 2.2618263341
+    M =     10: E = 2.1161440263, E - E_inf = -1.457e-01, M*(E-E_inf) = -1.4568;  wall ratios g/f: inner -0.80665, outer +0.80665
+    M =     30: E = 2.2119181293, E - E_inf = -4.991e-02, M*(E-E_inf) = -1.4972;  wall ratios g/f: inner -0.92880, outer +0.92880
+    M =    100: E = 2.2466833051, E - E_inf = -1.514e-02, M*(E-E_inf) = -1.5143;  wall ratios g/f: inner -0.97778, outer +0.97778
+    M =    300: E = 2.2567613129, E - E_inf = -5.065e-03, M*(E-E_inf) = -1.5195;  wall ratios g/f: inner -0.99251, outer +0.99251
+    M =   1000: E = 2.2603049696, E - E_inf = -1.521e-03, M*(E-E_inf) = -1.5214;  wall ratios g/f: inner -0.99774, outer +0.99774
+    M =   3000: E = 2.2613190344, E - E_inf = -5.073e-04, M*(E-E_inf) = -1.5219;  wall ratios g/f: inner -0.99925, outer +0.99925
+    M =  10000: E = 2.2616741255, E - E_inf = -1.522e-04, M*(E-E_inf) = -1.5221;  wall ratios g/f: inner -0.99977, outer +0.99977
+  -> E(M) - E_inf ~ 1/M and g/f -> -1 (inner), +1 (outer): the BC used in sa1_ringcore.
+
+========================================================================================
+(b) independent staggered finite-difference solver (finite M), E and mu
+    FD error is first order in M*h (staggered wall offset); linear Richardson at M*h = 0.01, 0.005
+========================================================================================
+  nu = +0.5 (alpha = 0.0): exact infinite-mass E = 2.25885251, mu/mu_B = 0.38505370
+    M =    25: FD E = 2.19900278 | finite-step Bessel E = 2.19900233 | diff +4.5e-07;  FD mu/mu_B: direct 0.3965867, -dE/dB 0.3965867
+    M =    50: FD E = 2.22865023 | finite-step Bessel E = 2.22864973 | diff +5.0e-07;  FD mu/mu_B: direct 0.3907293, -dE/dB 0.3907293
+    M =   100: FD E = 2.24367752 | finite-step Bessel E = 2.24367699 | diff +5.3e-07;  FD mu/mu_B: direct 0.3878692, -dE/dB 0.3878692
+    M =   200: FD E = 2.25124613 | finite-step Bessel E = 2.25124559 | diff +5.4e-07;  FD mu/mu_B: direct 0.3864563, -dE/dB 0.3864563
+    M -> inf (quadratic in 1/M) FD mu/mu_B (direct) = 0.3850548  vs exact 0.3850537  (diff +1.1e-06)
+    M -> inf (quadratic in 1/M) FD mu/mu_B (-dE/dB) = 0.3850548  vs exact 0.3850537  (diff +1.1e-06)
+  nu = +0.0 (alpha = 0.5): exact infinite-mass E = 2.26182633, mu/mu_B = 0.16350935
+    M =    25: FD E = 2.20211958 | finite-step Bessel E = 2.20211912 | diff +4.5e-07;  FD mu/mu_B: direct 0.1689878, -dE/dB 0.1689878
+    M =    50: FD E = 2.23169124 | finite-step Bessel E = 2.23169074 | diff +5.1e-07;  FD mu/mu_B: direct 0.1661711, -dE/dB 0.1661711
+    M =   100: FD E = 2.24668384 | finite-step Bessel E = 2.24668331 | diff +5.3e-07;  FD mu/mu_B: direct 0.1648206, -dE/dB 0.1648206
+    M =   200: FD E = 2.25423592 | finite-step Bessel E = 2.25423538 | diff +5.5e-07;  FD mu/mu_B: direct 0.1641602, -dE/dB 0.1641602
+    M -> inf (quadratic in 1/M) FD mu/mu_B (direct) = 0.1635092  vs exact 0.1635093  (diff -1.6e-07)
+    M -> inf (quadratic in 1/M) FD mu/mu_B (-dE/dB) = 0.1635092  vs exact 0.1635093  (diff -1.6e-07)
+  nu = +1.0 (alpha = 0.5): exact infinite-mass E = 2.26827457, mu/mu_B = 0.60298276
+    M =    25: FD E = 2.20863150 | finite-step Bessel E = 2.20863102 | diff +4.8e-07;  FD mu/mu_B: direct 0.6202647, -dE/dB 0.6202647
+    M =    50: FD E = 2.23817877 | finite-step Bessel E = 2.23817823 | diff +5.3e-07;  FD mu/mu_B: direct 0.6115222, -dE/dB 0.6115221
+    M =   100: FD E = 2.25315368 | finite-step Bessel E = 2.25315312 | diff +5.6e-07;  FD mu/mu_B: direct 0.6072281, -dE/dB 0.6072281
+    M =   200: FD E = 2.26069547 | finite-step Bessel E = 2.26069490 | diff +5.7e-07;  FD mu/mu_B: direct 0.6051000, -dE/dB 0.6051000
+    M -> inf (quadratic in 1/M) FD mu/mu_B (direct) = 0.6029851  vs exact 0.6029828  (diff +2.3e-06)
+    M -> inf (quadratic in 1/M) FD mu/mu_B (-dE/dB) = 0.6029851  vs exact 0.6029828  (diff +2.3e-06)
+
+========================================================================================
+(c) Hellmann-Feynman: dE/d alpha = -<sigma_phi / r>  (alpha = flux in units of h/q)
+========================================================================================
+  j=+0.5 alpha=0.00: dE/dalpha = -0.015023524, -<sigma_phi/r> = -0.015023525, diff +6.0e-10
+  j=+0.5 alpha=0.25: dE/dalpha = +0.013514229, -<sigma_phi/r> = +0.013514229, diff +3.5e-10
+  j=+0.5 alpha=0.50: dE/dalpha = +0.042323814, -<sigma_phi/r> = +0.042323813, diff +3.8e-10
+  j=-0.5 alpha=0.00: dE/dalpha = +0.099615793, -<sigma_phi/r> = +0.099615793, diff -3.4e-11
+  j=-0.5 alpha=0.25: dE/dalpha = +0.127539944, -<sigma_phi/r> = +0.127539944, diff +1.2e-12
+  j=-0.5 alpha=0.50: dE/dalpha = +0.154644668, -<sigma_phi/r> = +0.154644668, diff +5.2e-11
+  j=+1.5 alpha=0.00: dE/dalpha = -0.121444104, -<sigma_phi/r> = -0.121444104, diff -2.7e-10
+  j=+1.5 alpha=0.25: dE/dalpha = -0.096419486, -<sigma_phi/r> = -0.096419486, diff -5.8e-11
+  j=+1.5 alpha=0.50: dE/dalpha = -0.070219973, -<sigma_phi/r> = -0.070219973, diff -1.3e-10
+
+========================================================================================
+(d) exact identity E <r sigma_phi> = <L_kin + sigma_z>  <=>  2 E mu / q = J_kin + <sigma_z>/2
+    (from {H, (r x sigma)_z} = 2 (L_kin + sigma_z); sigma_phi psi obeys the same wall BC)
+========================================================================================
+  R=  9.236 w/R=0.627 alpha=0.482 nu=-3.982 radial n=2: 2E mu/q = -3.556932903262, J + <sz>/2 = -3.556932903262
+  R=  2.427 w/R=0.973 alpha=0.500 nu=-1.000 radial n=2: 2E mu/q = -0.807055898888, J + <sz>/2 = -0.807055898888
+  R= 54.465 w/R=1.714 alpha=0.600 nu=+0.900 radial n=1: 2E mu/q = +1.399101045561, J + <sz>/2 = +1.399101045561
+  R= 10.654 w/R=1.389 alpha=0.500 nu=-3.000 radial n=2: 2E mu/q = -2.593684112296, J + <sz>/2 = -2.593684112296
+  R=  0.202 w/R=0.795 alpha=0.060 nu=+2.440 radial n=2: 2E mu/q = +2.504446813203, J + <sz>/2 = +2.504446813203
+  R=  0.537 w/R=0.178 alpha=0.500 nu=+0.000 radial n=1: 2E mu/q = +0.115221834932, J + <sz>/2 = +0.115221834932
+  40 random states: max relative deviation = 1.1e-13
+  => g_E = 2 E mu/(q J) = 1 + <sigma_z>/(2 J_kin) EXACTLY; for J = 1/2: g_E = 1 + <sigma_z> <= 2.
+
+========================================================================================
+(e) thin-ring theory: strip mode tan(k w) = -k/m, E^2 = m^2 + k^2 + kappa^2 (kappa-independent k)
+========================================================================================
+  w= 0.05: strip E_perp=32.05554649, s=<sz>/2=0.321303; annulus R=200, nu=  0.5: E=32.05554646 vs sqrt(E_perp^2+(nu/R)^2)=32.05554658; g_E=1.642605 vs 1+s/J=1.642605
+  w= 0.05: strip E_perp=32.05554649, s=<sz>/2=0.321303; annulus R=200, nu= 30.5: E=32.05590159 vs sqrt(E_perp^2+(nu/R)^2)=32.05590923; g_E=1.010534 vs 1+s/J=1.010535
+  w= 0.50: strip E_perp=3.80688286, s=<sz>/2=0.346241; annulus R=200, nu=  0.5: E=3.80688255 vs sqrt(E_perp^2+(nu/R)^2)=3.80688369; g_E=1.692481 vs 1+s/J=1.692481
+  w= 0.50: strip E_perp=3.80688286, s=<sz>/2=0.346241; annulus R=200, nu= 30.5: E=3.80986679 vs sqrt(E_perp^2+(nu/R)^2)=3.80993614; g_E=1.011343 vs 1+s/J=1.011352
+  w= 2.00: strip E_perp=1.51980256, s=<sz>/2=0.405670; annulus R=400, nu=  0.5: E=1.51980224 vs sqrt(E_perp^2+(nu/R)^2)=1.51980308; g_E=1.811340 vs 1+s/J=1.811340
+  w= 2.00: strip E_perp=1.51980256, s=<sz>/2=0.405670; annulus R=400, nu= 30.5: E=1.52166325 vs sqrt(E_perp^2+(nu/R)^2)=1.52171413; g_E=1.013284 vs 1+s/J=1.013301
+  w=10.00: strip E_perp=1.04017050, s=<sz>/2=0.484023; annulus R=2000, nu=  0.5: E=1.04017047 vs sqrt(E_perp^2+(nu/R)^2)=1.04017053; g_E=1.968047 vs 1+s/J=1.968047
+  w=10.00: strip E_perp=1.04017050, s=<sz>/2=0.484023; annulus R=2000, nu= 30.5: E=1.04027874 vs sqrt(E_perp^2+(nu/R)^2)=1.04028228; g_E=1.015868 vs 1+s/J=1.015870
+  massless strip: k w = 1.570796 (pi/2 = 1.570796), s = 0.31830989 (1/pi = 0.31830989)
+  NR strip (m w = 1e4): s = 0.49999998 (-> 1/2)
+
+========================================================================================
+(f) NR limit vs the Schroedinger/Pauli annulus (Dirichlet walls), mu_Pauli = mu_B (l_kin + 2 s_z)
+========================================================================================
+  w=   2.0 R=   4.0 nu=+0.5 (a=0.0): E-m = 5.165179e-01, Schr. = 1.225690e+00, ratio-1 = -5.7859e-01 | mu/mu_B = 0.597370 vs Pauli 1.0 (diff -4.03e-01)
+  w=   2.0 R=   4.0 nu=+1.0 (a=0.5): E-m = 5.238011e-01, Schr. = 1.233701e+00, ratio-1 = -5.7542e-01 | mu/mu_B = 0.920981 vs Pauli 1.5 (diff -5.79e-01)
+  w=   2.0 R=   4.0 nu=+0.0 (a=0.5): E-m = 5.198026e-01, Schr. = 1.233701e+00, ratio-1 = -5.7866e-01 | mu/mu_B = 0.266923 vs Pauli 0.5 (diff -2.33e-01)
+  w=   5.0 R=  10.0 nu=+0.5 (a=0.0): E-m = 1.311654e-01, Schr. = 1.961103e-01, ratio-1 = -3.3117e-01 | mu/mu_B = 0.847547 vs Pauli 1.0 (diff -1.52e-01)
+  w=   5.0 R=  10.0 nu=+1.0 (a=0.5): E-m = 1.324956e-01, Schr. = 1.973921e-01, ratio-1 = -3.2877e-01 | mu/mu_B = 1.287480 vs Pauli 1.5 (diff -2.13e-01)
+  w=   5.0 R=  10.0 nu=+0.0 (a=0.5): E-m = 1.321117e-01, Schr. = 1.973921e-01, ratio-1 = -3.3071e-01 | mu/mu_B = 0.404947 vs Pauli 0.5 (diff -9.51e-02)
+  w=  10.0 R=  20.0 nu=+0.5 (a=0.0): E-m = 3.988142e-02, Schr. = 4.902758e-02, ratio-1 = -1.8655e-01 | mu/mu_B = 0.946399 vs Pauli 1.0 (diff -5.36e-02)
+  w=  10.0 R=  20.0 nu=+1.0 (a=0.5): E-m = 4.021099e-02, Schr. = 4.934802e-02, ratio-1 = -1.8515e-01 | mu/mu_B = 1.426608 vs Pauli 1.5 (diff -7.34e-02)
+  w=  10.0 R=  20.0 nu=+0.0 (a=0.5): E-m = 4.017050e-02, Schr. = 4.934802e-02, ratio-1 = -1.8598e-01 | mu/mu_B = 0.465331 vs Pauli 0.5 (diff -3.47e-02)
+  w=  20.0 R=  40.0 nu=+0.5 (a=0.0): E-m = 1.105810e-02, Schr. = 1.225690e-02, ratio-1 = -9.7806e-02 | mu/mu_B = 0.984163 vs Pauli 1.0 (diff -1.58e-02)
+  w=  20.0 R=  40.0 nu=+1.0 (a=0.5): E-m = 1.113915e-02, Schr. = 1.233701e-02, ratio-1 = -9.7095e-02 | mu/mu_B = 1.478536 vs Pauli 1.5 (diff -2.15e-02)
+  w=  20.0 R=  40.0 nu=+0.0 (a=0.5): E-m = 1.113588e-02, Schr. = 1.233701e-02, ratio-1 = -9.7360e-02 | mu/mu_B = 0.489558 vs Pauli 0.5 (diff -1.04e-02)
+  w=  50.0 R= 100.0 nu=+0.5 (a=0.0): E-m = 1.882810e-03, Schr. = 1.961103e-03, ratio-1 = -3.9923e-02 | mu/mu_B = 0.997220 vs Pauli 1.0 (diff -2.78e-03)
+  w=  50.0 R= 100.0 nu=+1.0 (a=0.5): E-m = 1.895665e-03, Schr. = 1.973921e-03, ratio-1 = -3.9645e-02 | mu/mu_B = 1.496254 vs Pauli 1.5 (diff -3.75e-03)
+  w=  50.0 R= 100.0 nu=+0.0 (a=0.5): E-m = 1.895568e-03, Schr. = 1.973921e-03, ratio-1 = -3.9694e-02 | mu/mu_B = 0.498147 vs Pauli 0.5 (diff -1.85e-03)
+  w= 100.0 R= 200.0 nu=+0.5 (a=0.0): E-m = 4.804415e-04, Schr. = 4.902758e-04, ratio-1 = -2.0059e-02 | mu/mu_B = 0.999285 vs Pauli 1.0 (diff -7.15e-04)
+  w= 100.0 R= 200.0 nu=+1.0 (a=0.5): E-m = 4.836491e-04, Schr. = 4.934802e-04, ratio-1 = -1.9922e-02 | mu/mu_B = 1.499038 vs Pauli 1.5 (diff -9.62e-04)
+  w= 100.0 R= 200.0 nu=+0.0 (a=0.5): E-m = 4.836428e-04, Schr. = 4.934802e-04, ratio-1 = -1.9935e-02 | mu/mu_B = 0.499521 vs Pauli 0.5 (diff -4.79e-04)
+  w= 200.0 R= 400.0 nu=+0.5 (a=0.0): E-m = 1.213372e-04, Schr. = 1.225690e-04, ratio-1 = -1.0050e-02 | mu/mu_B = 0.999819 vs Pauli 1.0 (diff -1.81e-04)
+  w= 200.0 R= 400.0 nu=+1.0 (a=0.5): E-m = 1.221386e-04, Schr. = 1.233701e-04, ratio-1 = -9.9819e-03 | mu/mu_B = 1.499756 vs Pauli 1.5 (diff -2.44e-04)
+  w= 200.0 R= 400.0 nu=+0.0 (a=0.5): E-m = 1.221382e-04, Schr. = 1.233701e-04, ratio-1 = -9.9852e-03 | mu/mu_B = 0.499878 vs Pauli 0.5 (diff -1.22e-04)
+  nu=+0.5: |E-m|/E_Schr - 1 ~ w^-0.99;  |mu - mu_Pauli| ~ w^-1.94
+  nu=+1.0: |E-m|/E_Schr - 1 ~ w^-0.99;  |mu - mu_Pauli| ~ w^-1.95
+  nu=+0.0: |E-m|/E_Schr - 1 ~ w^-0.99;  |mu - mu_Pauli| ~ w^-1.93
+
+========================================================================================
+(g) pitfall: wall mass of the OPPOSITE sign (M -> -inf) - in-gap (edge) states appear
+========================================================================================
+  M = +30, nu = +0.5: the 6 eigenvalues closest to 0: [-7.7837 -4.8649 -2.2263  2.2105  4.8647  7.7865]   (in-gap |E| < m: 0)
+  M = +30, nu = -0.5: the 6 eigenvalues closest to 0: [-7.7818 -4.8603 -2.2073  2.2295  4.8694  7.7884]   (in-gap |E| < m: 0)
+  M = -30, nu = +0.5: the 6 eigenvalues closest to 0: [-7.5448 -4.4627 -0.9564  0.9784  4.458   7.54  ]   (in-gap |E| < m: 2)
+  M = -30, nu = -0.5: the 6 eigenvalues closest to 0: [-7.5448 -4.4628 -0.9858  0.949   4.4579  7.54  ]   (in-gap |E| < m: 2)
+  -> same-sign walls leave the gap (-m, m) empty; opposite-sign walls (mass changes sign at
+     the wall) give in-gap edge-like states, so the sign convention matters (we use M -> +inf).
+
+========================================================================================
+(h) reference rings: intrinsic 1D Dirac ring and Klein-Gordon ring
+========================================================================================
+  1D Dirac ring R=  0.5, J_kin=+0.5: E = 1.414214, g_E = 1.000000000000, g_rest = 0.707107 (= m/E = 0.707107)
+  1D Dirac ring R=  0.5, J_kin=+1.0: E = 2.236068, g_E = 1.000000000000, g_rest = 0.447214 (= m/E = 0.447214)
+  1D Dirac ring R=  1.0, J_kin=+0.5: E = 1.118034, g_E = 1.000000000000, g_rest = 0.894427 (= m/E = 0.894427)
+  1D Dirac ring R=  1.0, J_kin=+1.0: E = 1.414214, g_E = 1.000000000000, g_rest = 0.707107 (= m/E = 0.707107)
+  1D Dirac ring R= 10.0, J_kin=+0.5: E = 1.001249, g_E = 1.000000000000, g_rest = 0.998752 (= m/E = 0.998752)
+  1D Dirac ring R= 10.0, J_kin=+1.0: E = 1.004988, g_E = 1.000000000000, g_rest = 0.995037 (= m/E = 0.995037)
+  1D Dirac ring with Phi0/2: J_kin = 0 ground state, <sigma_1> = 0, mu = 0 (g undefined).
+  KG ring with Phi0/2, R=0.5, w=0.1: J_kin = +-1/2 doublet, E = 31.431838, g_E = 1.000000000000, g_rest = 0.031815  (K5's pi ring: g = 1)
+  KG ring with Phi0/2, R=5.0, w=1.0: J_kin = +-1/2 doublet, E = 3.296908, g_E = 1.000000000000, g_rest = 0.303314  (K5's pi ring: g = 1)
+
+========================================================================================
+(i) symbolic identities (sympy)
+========================================================================================
+  2D: {H, (r x sigma)_z} psi - 2 (L_kin + sigma_z) psi = [0, 0]
+  3D: {H, (r x alpha)_z} psi - 2 (L_kin,z + Sigma_z) psi = [0, 0, 0, 0]
+  => for eigenstates (when (r x alpha)_z psi stays in the domain of H):
+     mu_z = (q/2) <(r x alpha)_z> = (q / 2E) <L_kin,z + 2 S_z>,  S = Sigma/2  (2D: S_z = sigma_z/2)
+  tangent frame: R^-1 (sigma.p) R chi - [sigma_x(-i d_r - i/2r) + sigma_y(-i d_phi)/r] chi = [0, 0]
+  R(phi = 2 pi) = [-1, 0, 0, -1]: a single-valued psi has an ANTIPERIODIC tangent-frame chi;
+  chi ~ exp(i nu phi) with nu = J_kin in Z + 1/2 (no flux). The spin-connection pi per turn IS the
+  half-integer J. Making chi periodic instead = psi -> exp(i phi/2) psi = an AB flux Phi0/2 (one knob).
+
+========================================================================================
+(j) 3D cavity (MIT-bag-type wall, massless, R = 1): identity mu = (q/2E)(J_z + <S_z>)
+========================================================================================
+  omega = E R = 2.042787;  2 E mu / q = 0.8264947771;  J_z + <Sigma_z>/2 = 0.8264947771
+  g_E = 2 E mu/(q J) = 1.652990 = 1 + <Sigma_z> = 1.652990;  mu = 0.202296 q R (bag-model literature value of this moment: to verify)
+
+  runtime 7.5 s; identity worst deviation 1.1e-13

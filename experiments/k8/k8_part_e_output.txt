@@ -1,0 +1,16 @@
+E1: 6000 random exactly periodic states (2-6 levels, integer gaps, fundamental omega)
+  claim 15 bound / T: max 1.000000000000000 (must be <= 1), median 0.291
+  proven weaker MT form 2 arccos(sqrt F_min)/sigma_E: max 0.997725, median 0.251
+  claim 13 (ML side) bound / T: max 1.000000000000005, median 0.145
+  isoholonomic bound / T: max 1.000000000903279, median 0.256
+  claim 15 tighter than the isoholonomic bound in 64.7% of states, looser in 27.1% -> neither implies the other
+  two-level states (505): claim 15 ratio min 1.000000000000 (tight for every weight); isoholonomic ratio min 0.999998106843
+
+E2: H2 vs D2 — the zero-point energy that the program calls 'the Maslov pi' (½ħω per mode)
+  measured D0(D2) - D0(H2) = 630.29262 cm^-1 = 78.146 meV (D2 binds more strongly)
+  harmonic  ½(ω_e(H2) - ω_e(D2))          = 642.856 cm^-1  (+1.99 %)
+  + anharmonic (-ω_e x_e/4 + ω_e y_e/8)   = 628.009 cm^-1  (-0.36 %)
+  + Dunham Y00 (D2 4.13 from NIST; H2 8.25 by 1/μ scaling, an estimate) = 632.133 cm^-1  (+0.29 %)
+  check: G0(D2) with Y00 = 1546.50 cm^-1 (NIST WebBook note: 1546.49)
+  implied D_e = D0 + G0: H2 38296.70, D2 38294.86 cm^-1; the 1.84 cm^-1 left is of the size expected from isotope-dependent (adiabatic, non-adiabatic) corrections to Born-Oppenheimer (not computed here)
+  ZPE as a share of the well depth: H2 5.69 %, D2 4.04 %

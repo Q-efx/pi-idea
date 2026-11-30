@@ -1,0 +1,65 @@
+============================================================================================
+A2  self-stressed charged light ring (K5 toy + own EM fields), hbar = c = m = 1, alpha = 0.007297353
+============================================================================================
+Baseline (alpha -> 0): R = 1 lambda_bar_C, E_n = E/2, string energy = E/2, g = 2.
+
+(1) thin-wire closed forms (logs cancel):
+  surface a/R = 1.00e-01 (ln 8R/a =   4.38): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  surface a/R = 1.00e-02 (ln 8R/a =   6.68): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  surface a/R = 1.00e-03 (ln 8R/a =   8.99): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  surface a/R = 7.30e-03 (ln 8R/a =   7.00): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  surface a/R = 1.00e-06 (ln 8R/a =  15.89): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  surface a/R = 1.00e-12 (ln 8R/a =  29.71): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 1.00e-01 (ln 8R/a =   4.38): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 1.00e-02 (ln 8R/a =   6.68): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 1.00e-03 (ln 8R/a =   8.99): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 7.30e-03 (ln 8R/a =   7.00): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 1.00e-06 (ln 8R/a =  15.89): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  uniform a/R = 1.00e-12 (ln 8R/a =  29.71): R = 1.004645639, g = 2.009291278, g - 2 = 0.009291278   (4 alpha/pi = 0.009291278)
+  -> g = 2 + 4 alpha/pi = 2.009291278 for every a/R and both distributions (thin limit);
+     (g - 2)/2 = 2 alpha/pi = 0.004646; Schwinger alpha/2pi = 0.001161 (ratio 4); different mechanism, see report.
+
+(2) int T^zz_EM of the line-source field outside the tube (s > a), in units of U_EM:
+  a/R = 1.0e-01: int T^zz = +2.499e-03 U_EM  (U_EM = 1.1930e-10 SI)
+  a/R = 1.0e-02: int T^zz = +2.500e-05 U_EM  (U_EM = 2.0132e-10 SI)
+  a/R = 1.0e-03: int T^zz = +2.508e-07 U_EM  (U_EM = 2.8288e-10 SI)
+  a/R = 1.0e-04: int T^zz = +3.099e-09 U_EM  (U_EM = 3.6443e-10 SI)
+  -> -> 0 as a -> 0: no cross-section binder needed at leading order (local E = cB).
+
+(3) finite a/R: filament discretisation, exact ring-ring kernels (units alpha, R = 1):
+  kind        a/R |       U_E      thin |       U_B      thin |       L_f    2U_B R |        T_z |   <r>_q/R ||           g   g-2-4a/pi   +z-binder
+  surface   0.300 |   0.51411   0.52257 |   0.21574   0.20426 |   0.45115   0.43148 |  +1.24e-02 |  1.045000 ||  2.00890514   -3.86e-04   -1.97e-04
+  surface   0.100 |   0.69580   0.69742 |   0.38057   0.37911 |   0.76423   0.76115 |  +2.29e-03 |  1.005000 ||  2.00923469   -5.66e-05   -2.31e-05
+  surface   0.030 |   0.88860   0.88904 |   0.57065   0.57073 |   1.14166   1.14130 |  +2.93e-04 |  1.000450 ||  2.00928492   -6.36e-06   -2.09e-06
+  surface   0.010 |   1.06359   1.06389 |   0.74533   0.74558 |   1.49070   1.49065 |  +4.13e-05 |  1.000050 ||  2.00929044   -8.34e-07   -2.32e-07
+  surface   0.003 |   1.25522   1.25551 |   0.93692   0.93720 |   1.87385   1.87384 |  +4.58e-06 |  1.000005 ||  2.00929119   -8.77e-08   -2.09e-08
+  uniform   0.300 |   0.55778   0.56236 |   0.25062   0.24405 |   0.51110   0.50124 |  +7.44e-03 |  1.022443 ||  2.00909643   -1.95e-04   -8.38e-05
+  uniform   0.100 |   0.73658   0.73721 |   0.41994   0.41890 |   0.84142   0.83988 |  +1.27e-03 |  1.002494 ||  2.00926302   -2.83e-05   -9.61e-06
+  uniform   0.030 |   0.92884   0.92883 |   0.61073   0.61052 |   1.22164   1.22146 |  +1.58e-04 |  1.000224 ||  2.00928810   -3.17e-06   -8.69e-07
+  uniform   0.010 |   1.10377   1.10368 |   0.78549   0.78537 |   1.57100   1.57097 |  +2.19e-05 |  1.000025 ||  2.00929086   -4.16e-07   -9.66e-08
+  uniform   0.003 |   1.29540   1.29530 |   0.97709   0.97699 |   1.95419   1.95418 |  +2.40e-06 |  1.000002 ||  2.00929123   -4.37e-08   -8.70e-09
+
+  resolution check (a/R = 0.1):
+    surface {'n_th': 96}                : U_E = 0.695515, U_B = 0.380295, L_f = 0.763669, T_z = +2.286e-03, g - 2 - 4alpha/pi = -5.658e-05
+    surface {'n_th': 192}               : U_E = 0.695795, U_B = 0.380575, L_f = 0.764232, T_z = +2.286e-03, g - 2 - 4alpha/pi = -5.658e-05
+    surface {'n_th': 384}               : U_E = 0.695935, U_B = 0.380715, L_f = 0.764513, T_z = +2.286e-03, g - 2 - 4alpha/pi = -5.658e-05
+    uniform {'n_th': 48, 'n_s': 10}     : U_E = 0.736663, U_B = 0.420024, L_f = 0.841583, T_z = +1.272e-03, g - 2 - 4alpha/pi = -2.821e-05
+    uniform {'n_th': 72, 'n_s': 14}     : U_E = 0.736577, U_B = 0.419941, L_f = 0.841421, T_z = +1.274e-03, g - 2 - 4alpha/pi = -2.826e-05
+    uniform {'n_th': 96, 'n_s': 20}     : U_E = 0.736519, U_B = 0.419884, L_f = 0.841310, T_z = +1.276e-03, g - 2 - 4alpha/pi = -2.829e-05
+
+  in-plane virial from the forces: sum_i r_i F^rho_i (mutual + self hoop) vs U_E + U_B - T_z:
+    surface a/R =  0.10: force virial = 1.074084, trace route = 1.074084  (rel. diff +4.0e-13)
+    surface a/R =  0.01: force virial = 1.808871, trace route = 1.808871  (rel. diff +1.5e-12)
+    uniform a/R =  0.10: force virial = 1.155243, trace route = 1.155243  (rel. diff +4.3e-13)
+    uniform a/R =  0.01: force virial = 1.889235, trace route = 1.889235  (rel. diff +5.3e-13)
+  -> local hoop-force balance and the von Laue condition are the same equation (as they must be).
+
+(4) the solved toy at a/R = 0.01, surface (units m c^2, hbar, lambda_bar_C):
+  R = 1.004595, circulating E_n = 0.486860, string = 0.500000, U_E = 0.007726, U_B = 0.005414  (sum 1.000000)
+  L = 0.500000 (field part L_f = 0.010878), mu = 0.502323 (mu_B = 0.5), g = 2.00929044
+  circulating energy now turns 0.97819 pi per trip (pi without fields); total energy 2.00919 pi
+  hoop forces (thin wire, per unit length, units alpha/R^2 x lambda^2-normalised): electric and magnetic
+  hoop forces are equal, (q/2piR)^2/(4 pi eps0 R) (ln 8R/a - 1) each, both outward; the pinch across
+  the wire cancels (E = cB for a null current); local hoop balance = von Laue in-plane (checked analytically).
+
+  runtime 14.1 s

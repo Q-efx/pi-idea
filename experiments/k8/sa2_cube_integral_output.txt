@@ -1,0 +1,49 @@
+==============================================================================
+Predictions (posted before computing):
+  E(delta) = A L/delta^2 + B/delta + C + O(delta),  A = -0.010843829897, B = +0.021687659794, C = E_K2 = +0.091657427012
+  closed form check Q(a,a) a^2 = 0.142699081698724 vs (pi-2)/8 = 0.142699081698724
+==============================================================================
+  quadrature check, delta = 1e-3, 12 GL nodes per panel: I_edge = -3.614544695328747e+03
+  quadrature check, delta = 1e-3, 16 GL nodes per panel: I_edge = -3.614544695328746e+03
+  quadrature check, delta = 1e-3, 24 GL nodes per panel: I_edge = -3.614544695328748e+03
+
+Direct 3D quadrature of the full T00 vs class decomposition:
+  delta = 0.2: 3D quadrature -0.1199177254676   decomposition -0.1199177254676   diff +6.9e-17
+  delta = 0.1: 3D quadrature -0.8033255301391   decomposition -0.8033255301391   diff +5.6e-16
+
+Uniform slab cut [delta, 1-delta]^3 and anisotropic cut (delta, delta, 2 delta):
+   delta      E_uniform            E - div_exact - E_K2   E_aniso              E - div_exact - E_K2
+  0.1000  -8.033255301391e-01  -2.748e-02            -4.037647119711e-01  -3.493e-02
+  0.0700  -1.831431584696e+00  -1.989e-02            -9.996778495708e-01  -2.576e-02
+  0.0500  -3.826627233972e+00  -1.451e-02            -2.180260621378e+00  -1.899e-02
+  0.0350  -8.151107447643e+00  -1.031e-02            -4.771356635353e+00  -1.359e-02
+  0.0250  -1.639839527274e+01  -7.431e-03            -9.751834010698e+00  -9.837e-03
+  0.0180  -3.217746783600e+01  -5.384e-03            -1.932868240650e+01  -7.145e-03
+  0.0125  -6.757759834844e+01  -3.757e-03            -4.089185256655e+01  -4.994e-03
+  0.0090  -1.313757590338e+02  -2.713e-03            -7.984792327311e+01  -3.610e-03
+  0.0063  -2.696809097916e+02  -1.904e-03            -1.644433833472e+02  -2.535e-03
+  0.0045  -5.305879970101e+02  -1.362e-03            -3.242204219062e+02  -1.814e-03
+  0.0032  -1.052099681599e+03  -9.694e-04            -6.438545772838e+02  -1.292e-03
+  0.0022  -2.230511704841e+03  -6.670e-04            -1.366550748333e+03  -8.889e-04
+  0.0016  -4.222225093938e+03  -4.853e-04            -2.588531714503e+03  -6.469e-04
+  0.0011  -8.942035511905e+03  -3.338e-04            -5.485155513369e+03  -4.449e-04
+
+Free least-squares fits E(delta) = A/d^2 + B/d + C + D d + F d^2 (+ G d^3):
+  uniform     (5 terms): A = -0.0108438298  B = +0.0216875819  C = +0.0916842002
+  uniform     (6 terms): A = -0.0108438299  B = +0.0216876415  C = +0.0916646213
+  anisotropic (5 terms): A = -0.0066597520  B = +0.0205484963  C = +0.0917364432
+  anisotropic (6 terms): A = -0.0066597521  B = +0.0205486605  C = +0.0916824617
+  predicted: uniform A = -0.0108438299, B = +0.0216876598, C = +0.0916574270; anisotropic A = -0.0066597521, C = +0.0916574270
+  uniform: remainder/delta = -0.2748 -0.2841 -0.2901 -0.2945 -0.2973 -0.2991 -0.3006 -0.3015 -0.3022 -0.3026 -0.3029 -0.3032 -0.3033 -0.3034
+    3-term polynomial fit: remainder - E_K2 -> +7.08e-06 (slope -0.3054)
+    4-term polynomial fit: remainder - E_K2 -> +1.38e-06 (slope -0.3042)
+    5-term polynomial fit: remainder - E_K2 -> +4.29e-08 (slope -0.3037)
+  anisotropic: remainder/delta = -0.3493 -0.3679 -0.3798 -0.3882 -0.3935 -0.3969 -0.3995 -0.4011 -0.4023 -0.4031 -0.4036 -0.4040 -0.4043 -0.4045
+    3-term polynomial fit: remainder - E_K2 -> +2.12e-05 (slope -0.4102)
+    4-term polynomial fit: remainder - E_K2 -> +4.81e-06 (slope -0.4066)
+    5-term polynomial fit: remainder - E_K2 -> +1.83e-07 (slope -0.4050)
+  illustration L = 1 m, delta = 1e-06 m: divergent edge part -3.43e-16 J vs finite part +2.90e-27 J
+  illustration L = 1 m, delta = 2e-08 m: divergent edge part -8.57e-13 J vs finite part +2.90e-27 J
+  figure -> /home/rene/GIT/idea-pi/figures/k8/sa2_cube_integral.png
+
+run time 121.9 s

@@ -1,0 +1,36 @@
+  C0   v = 0.001 (T =   500.0): wobble at full speed 1.591e-04; after stop dJ1/J1 = +1.261e-04 (check +1.261e-04); outside mode 1 2.1e-06; E L/(E0 L0) - 1 = +1.28e-04   [2 s]
+  C0   v = 0.002 (T =   250.0): wobble at full speed 3.217e-04; after stop dJ1/J1 = -1.448e-04 (check -1.448e-04); outside mode 1 5.3e-06; E L/(E0 L0) - 1 = -1.39e-04   [2 s]
+  C0   v = 0.005 (T =   100.0): wobble at full speed 8.171e-04; after stop dJ1/J1 = -5.980e-04 (check -5.980e-04); outside mode 1 3.7e-05; E L/(E0 L0) - 1 = -5.61e-04   [3 s]
+  C0   v = 0.010 (T =    50.0): wobble at full speed 1.676e-03; after stop dJ1/J1 = +1.374e-03 (check +1.374e-03); outside mode 1 1.6e-04; E L/(E0 L0) - 1 = +1.54e-03   [3 s]
+  C0   v = 0.020 (T =    25.0): wobble at full speed 3.545e-03; after stop dJ1/J1 = -2.991e-03 (check -2.991e-03); outside mode 1 6.2e-04; E L/(E0 L0) - 1 = -2.37e-03   [3 s]
+  C0   v = 0.050 (T =    10.0): wobble at full speed 1.020e-02; after stop dJ1/J1 = -6.612e-03 (check -6.612e-03); outside mode 1 1.3e-03; E L/(E0 L0) - 1 = -5.28e-03   [3 s]
+  C0   v = 0.100 (T =     5.0): wobble at full speed 2.502e-02; after stop dJ1/J1 = -1.702e-02 (check -1.702e-02); outside mode 1 2.3e-02; E L/(E0 L0) - 1 = +5.89e-03   [3 s]
+  C1   v = 0.001 (T =   750.0): wobble at full speed 1.595e-04; after stop dJ1/J1 = -1.791e-07 (check -1.791e-07); outside mode 1 7.5e-13; E L/(E0 L0) - 1 = -1.79e-07   [6 s]
+  C1   v = 0.002 (T =   375.0): wobble at full speed 3.163e-04; after stop dJ1/J1 = -2.951e-07 (check -2.951e-07); outside mode 1 2.1e-11; E L/(E0 L0) - 1 = -2.95e-07   [7 s]
+  C1   v = 0.005 (T =   150.0): wobble at full speed 8.031e-04; after stop dJ1/J1 = -3.609e-06 (check -3.609e-06); outside mode 1 1.6e-09; E L/(E0 L0) - 1 = -3.61e-06   [8 s]
+  C1   v = 0.010 (T =    75.0): wobble at full speed 1.626e-03; after stop dJ1/J1 = -1.858e-05 (check -1.858e-05); outside mode 1 2.8e-08; E L/(E0 L0) - 1 = -1.86e-05   [8 s]
+  C1   v = 0.020 (T =    37.5): wobble at full speed 3.319e-03; after stop dJ1/J1 = -7.918e-05 (check -7.918e-05); outside mode 1 7.4e-08; E L/(E0 L0) - 1 = -7.91e-05   [8 s]
+  C1   v = 0.050 (T =    15.0): wobble at full speed 8.859e-03; after stop dJ1/J1 = -4.200e-04 (check -4.200e-04); outside mode 1 4.1e-06; E L/(E0 L0) - 1 = -4.16e-04   [8 s]
+  C1   v = 0.100 (T =     7.5): wobble at full speed 1.977e-02; after stop dJ1/J1 = -7.796e-04 (check -7.796e-04); outside mode 1 1.2e-04; E L/(E0 L0) - 1 = -6.63e-04   [8 s]
+  C2   v = 0.001 (T =   937.5): wobble at full speed 1.577e-04; after stop dJ1/J1 = +7.391e-12 (check +5.363e-12); outside mode 1 -4.8e-12; E L/(E0 L0) - 1 = +2.64e-12   [12 s]
+  C2   v = 0.002 (T =   468.8): wobble at full speed 3.184e-04; after stop dJ1/J1 = -2.956e-10 (check -2.950e-10); outside mode 1 2.2e-13; E L/(E0 L0) - 1 = -2.95e-10   [14 s]
+  C2   v = 0.005 (T =   187.5): wobble at full speed 8.005e-04; after stop dJ1/J1 = -4.422e-09 (check -4.422e-09); outside mode 1 4.1e-13; E L/(E0 L0) - 1 = -4.42e-09   [14 s]
+  C2   v = 0.010 (T =    93.8): wobble at full speed 1.600e-03; after stop dJ1/J1 = +2.834e-08 (check +2.834e-08); outside mode 1 4.8e-12; E L/(E0 L0) - 1 = +2.83e-08   [15 s]
+  C2   v = 0.020 (T =    46.9): wobble at full speed 3.253e-03; after stop dJ1/J1 = +2.380e-07 (check +2.380e-07); outside mode 1 5.4e-10; E L/(E0 L0) - 1 = +2.39e-07   [15 s]
+  C2   v = 0.050 (T =    18.8): wobble at full speed 8.473e-03; after stop dJ1/J1 = +3.526e-06 (check +3.526e-06); outside mode 1 1.3e-07; E L/(E0 L0) - 1 = +3.65e-06   [15 s]
+  C2   v = 0.100 (T =     9.4): wobble at full speed 1.794e-02; after stop dJ1/J1 = -4.777e-05 (check -4.777e-05); outside mode 1 6.6e-06; E L/(E0 L0) - 1 = -4.12e-05   [15 s]
+  Cinf v = 0.001 (T =  1000.0): wobble at full speed 1.582e-04; after stop dJ1/J1 = +2.041e-12 (check -1.582e-12); outside mode 1 -4.2e-12; E L/(E0 L0) - 1 = -2.20e-12   [23 s]
+  Cinf v = 0.002 (T =   500.0): wobble at full speed 3.177e-04; after stop dJ1/J1 = +3.804e-13 (check -4.000e-13); outside mode 1 1.1e-12; E L/(E0 L0) - 1 = +1.48e-12   [27 s]
+  Cinf v = 0.005 (T =   200.0): wobble at full speed 7.929e-04; after stop dJ1/J1 = +1.248e-13 (check -3.275e-14); outside mode 1 -1.3e-13; E L/(E0 L0) - 1 = -4.55e-15   [29 s]
+  Cinf v = 0.010 (T =   100.0): wobble at full speed 1.606e-03; after stop dJ1/J1 = -1.142e-13 (check -4.674e-14); outside mode 1 1.7e-13; E L/(E0 L0) - 1 = +5.53e-14   [30 s]
+  Cinf v = 0.020 (T =    50.0): wobble at full speed 3.263e-03; after stop dJ1/J1 = +1.268e-10 (check +1.269e-10); outside mode 1 1.6e-13; E L/(E0 L0) - 1 = +1.27e-10   [31 s]
+  Cinf v = 0.050 (T =    20.0): wobble at full speed 8.461e-03; after stop dJ1/J1 = -1.134e-06 (check -1.134e-06); outside mode 1 4.2e-08; E L/(E0 L0) - 1 = -1.09e-06   [31 s]
+  Cinf v = 0.100 (T =    10.0): wobble at full speed 1.820e-02; after stop dJ1/J1 = -1.696e-05 (check -1.696e-05); outside mode 1 3.1e-05; E L/(E0 L0) - 1 = +1.37e-05   [31 s]
+
+log-log slopes (fit over v <= 0.02):
+  C0  : permanent change slope 1.13 (5 resolved points, v <= 0.02); wobble slope 1.03; wobble / v at v = 0.001: 0.159
+  C1  : permanent change slope 2.15 (5 resolved points, v <= 0.02); wobble slope 1.01; wobble / v at v = 0.001: 0.159
+  C2  : permanent change slope 2.89 (4 resolved points, v <= 0.02); wobble slope 1.01; wobble / v at v = 0.001: 0.158
+  Cinf: permanent change slope nan (1 resolved points, v <= 0.02); wobble slope 1.01; wobble / v at v = 0.001: 0.158
+  figure -> /home/rene/GIT/idea-pi/figures/k8/sa2_adiabatic_scaling.png
+run time 31.8 s
