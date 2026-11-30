@@ -47,6 +47,9 @@ predictability horizon: first t where the snapshot shares differ from y6a dt=0.0
 
 ## (2) alpha, eps=1e-3: ensembles (thick: mean; thin: single seeds)
 campaign            M  xi_cum(1e6) mean±se   xi_cum(1e7) mean±se   xi_cum(1e8) mean±se (sd)   rise 1e7->1e8 mean±se   window xi[1e7,1e8]   lam(1e8) mean [min,max]   max relerr
+a_ulp_y4_0.2        4  0.267±0.000          0.278±0.001          0.395±0.038 (0.076)          +0.117±0.037           0.408                  -   4.5e-04
+   per seed xi_cum(1e8): [0.373 0.508 0.34  0.36 ]
+   snapshot xi over records in [1e7,1e8]: mean 0.257, per-seed means [0.24  0.311 0.228 0.249] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
 a_m1n_y4_0.2       16  0.267±0.000          0.277±0.001          0.405±0.018 (0.072)          +0.129±0.018           0.419                  -   5.6e-04
    per seed xi_cum(1e8): [0.31  0.423 0.304 0.454 0.424 0.408 0.403 0.364 0.409 0.5   0.33  0.312
  0.351 0.499 0.534 0.46 ]
@@ -64,6 +67,16 @@ a_lowk_y4_0.2       8  0.306±0.011          0.353±0.025          0.644±0.034 
 a_long_y4_0.2       8  0.267±0.000          0.275±0.001          0.386±0.019 (0.055)          +0.111±0.020           0.398                  -   1.0e-03
    per seed xi_cum(1e8): [0.31  0.423 0.304 0.454 0.424 0.408 0.403 0.364]
    snapshot xi over records in [1e7,1e8]: mean 0.249, per-seed means [0.221 0.26  0.206 0.292 0.262 0.245 0.262 0.248] (Boltzmann/Dirichlet snapshot value for N=32: 0.668)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_m1n_y4_0.2 = -0.010 +- 0.042  (-0.2 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_m1n_y4_0.2 = -0.012 +- 0.042  (-0.3 s.e.)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_m1n_y4_0.05 = -0.029 +- 0.046  (-0.6 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_m1n_y4_0.05 = -0.013 +- 0.045  (-0.3 s.e.)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_m1n_y6a_0.1 = -0.016 +- 0.043  (-0.4 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_m1n_y6a_0.1 = -0.013 +- 0.042  (-0.3 s.e.)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_lowk_y4_0.2 = -0.249 +- 0.051  (-4.9 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_lowk_y4_0.2 = -0.174 +- 0.041  (-4.2 s.e.)
+   compare xi_cum(1e8): a_ulp_y4_0.2 - a_long_y4_0.2 = +0.009 +- 0.043  (+0.2 s.e.)
+   compare rise 1e7->1e8: a_ulp_y4_0.2 - a_long_y4_0.2 = +0.006 +- 0.042  (+0.1 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.2 - a_m1n_y4_0.05 = -0.019 +- 0.031  (-0.6 s.e.)
    compare rise 1e7->1e8: a_m1n_y4_0.2 - a_m1n_y4_0.05 = -0.001 +- 0.031  (-0.0 s.e.)
    compare xi_cum(1e8): a_m1n_y4_0.2 - a_m1n_y6a_0.1 = -0.006 +- 0.028  (-0.2 s.e.)
@@ -117,6 +130,7 @@ b_m1n_y6a_0.2        1e+04:5.82e-05  1e+05:2.43e-05  1e+06:4.82e-06  1e+07:7.02e
 b_lowk_y4_0.1        1e+04:2.96e-04  1e+05:9.31e-05  1e+06:1.04e-04  1e+07:1.48e-04  1e+08:1.81e-04
 
 ## alpha, eps=1e-3: energy leaking to short waves: window-averaged energy fraction in modes k >= 9 (equipartition: 24/32 = 0.75)
+a_ulp_y4_0.2       mean over seeds  1e+05: 0.038  1e+06: 0.047  1e+07: 0.056  1e+08: 0.214
 a_m1n_y4_0.2       mean over seeds  1e+05: 0.038  1e+06: 0.047  1e+07: 0.055  1e+08: 0.236
 a_m1n_y4_0.05      mean over seeds  1e+05: 0.038  1e+06: 0.057  1e+07: 0.077  1e+08: 0.247
 a_m1n_y6a_0.1      mean over seeds  1e+05: 0.038  1e+06: 0.047  1e+07: 0.060  1e+08: 0.238
