@@ -1,0 +1,20 @@
+  dt = 0.1963: omega_s = 0.0488159463  (omega/exact - 1 = +1.454e-04; START guess +-dt^2/3 = 1.29e-02); max|Sigma - LL| = 1.73e-03  (2.0 s)
+  dt = 0.1013: omega_s = 0.0488107407  (omega/exact - 1 = +3.877e-05; START guess +-dt^2/3 = 3.42e-03); max|Sigma - LL| = 4.65e-04  (3.9 s)
+  dt = 0.0499: omega_s = 0.0488093065  (omega/exact - 1 = +9.391e-06; START guess +-dt^2/3 = 8.29e-04); max|Sigma - LL| = 1.13e-04  (7.6 s)
+  dt = 0.0249: omega_s = 0.0488089628  (omega/exact - 1 = +2.348e-06; START guess +-dt^2/3 = 2.07e-04); max|Sigma - LL| = 2.82e-05  (11.6 s)
+  error order in dt: 1.999; Richardson (last two dt): rel err +1.95e-10; rel_err/dt^2 = [0.00377, 0.00378, 0.00378, 0.00378]
+  grid b=0.05 N=128 L=128 dx=1.000: omega/exact - 1 = -1.55e-15, max|Sigma - LL| = 8.75e-15, edge 9.4e-30
+  grid b=0.05 N=256 L=128 dx=0.500: omega/exact - 1 = -2.00e-15, max|Sigma - LL| = 1.09e-14, edge 2.1e-29
+  grid b=0.05 N=192 L=192 dx=1.000: omega/exact - 1 = -1.55e-15, max|Sigma - LL| = 9.25e-15, edge 4.9e-30
+  grid b=0.01 N=128 L=160 dx=1.250: omega/exact - 1 = +3.00e-12, max|Sigma - LL| = 1.44e-11, edge 2.5e-10
+  grid b=0.01 N=256 L=160 dx=0.625: omega/exact - 1 = +2.97e-12, max|Sigma - LL| = 1.42e-11, edge 3.1e-10
+  grid b=0.01 N=192 L=240 dx=1.250: omega/exact - 1 = -3.00e-15, max|Sigma - LL| = 2.05e-14, edge 2.4e-21
+  free  projection: negative-energy weight 5.85e-03; Sigma_+ lines |w| > 1: [(-2.0488, '1.1e-02'), (2.1443, '6.9e-05'), (2.2356, '5.3e-08')] (largest amplitude 1.1e-02); slow [(0.048809, 0.9825)]
+  field projection: negative-energy weight 5.83e-28; Sigma_+ lines |w| > 1: [] (largest amplitude 0.0e+00); slow [(0.048809, 0.9882)]
+  split-step spurious anomaly: b = 0.05, dt = 0.1963: a_spur = 3.2378e-03, a_spur/dt^2 = 0.08398 (1/12 = 0.08333)
+  split-step spurious anomaly: b = 0.05, dt = 0.0982: a_spur = 8.0474e-04, a_spur/dt^2 = 0.08349 (1/12 = 0.08333)
+  split-step spurious anomaly: b = 0.05, dt = 0.0507: a_spur = 2.1407e-04, a_spur/dt^2 = 0.08338 (1/12 = 0.08333)
+  split-step spurious anomaly: b = 0.02, dt = 0.1963: a_spur = 3.2367e-03, a_spur/dt^2 = 0.08395 (1/12 = 0.08333)
+  split-step spurious anomaly: b = 0.02, dt = 0.1007: a_spur = 8.4655e-04, a_spur/dt^2 = 0.08350 (1/12 = 0.08333)
+  split-step spurious anomaly: b = 0.02, dt = 0.0497: a_spur = 2.0601e-04, a_spur/dt^2 = 0.08337 (1/12 = 0.08333)
+  json -> /home/rene/GIT/idea-pi/experiments/k7/sa4_convergence.json

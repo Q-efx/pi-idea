@@ -1,0 +1,36 @@
+==============================================================================
+K7.sa1 A1.2a  Refilling the evacuated 1 m^3 cube
+==============================================================================
+  prediction (energy balance): m = rho0 V/g = 0.860085 kg (0.7143 of 1.204118 kg), T_mean = g T0 = 410.41 K = 137.26 C
+  ledger: U_end = p0V/(g-1) = 253.313 kJ = m cv T0 180.938 kJ (those molecules outside) + p0 V0 72.375 kJ (push of the outside air), V0 = V/g = 0.7143 m3
+   orifice 1 cm2, Cd 0.61           fill time     74.74 s  m = 0.860085 kg  T_mean = 410.410000 K  (T/(gT0) - 1 = +2.2e-16)
+   orifice 10 cm2, Cd 1             fill time      4.56 s  m = 0.860085 kg  T_mean = 410.410000 K  (T/(gT0) - 1 = -5.6e-16)
+   orifice 100 cm2, Cd 0.8          fill time      0.57 s  m = 0.860085 kg  T_mean = 410.410000 K  (T/(gT0) - 1 = -5.6e-16)
+   linear law k (p0 - p)            fill time     87.95 s  m = 0.860085 kg  T_mean = 410.410000 K  (T/(gT0) - 1 = -2.2e-16)
+   valve opening over 60 s, 5 cm2   fill time     33.08 s  m = 0.860085 kg  T_mean = 410.410000 K  (T/(gT0) - 1 = +4.4e-16)
+
+  no-mixing limit (10 cm2 run): sum of parcel volumes at the end = 0.999973 m3 (V = 1), mass-mean T = 410.3991 K (gT0 = 410.4100)
+   mass fraction vs entry pressure: max |m/m_end - p/p_end| = 5.0e-16 (linear, as derived)
+   parcel that entered at p = 1.00 p0 (mass fraction before it 1.00) ends at    20.0 C
+   parcel that entered at p = 0.50 p0 (mass fraction before it 0.50) ends at    84.2 C
+   parcel that entered at p = 0.20 p0 (mass fraction before it 0.20) ends at   191.1 C
+   parcel that entered at p = 0.10 p0 (mass fraction before it 0.10) ends at   292.8 C
+   parcel that entered at p = 0.01 p0 (mass fraction before it 0.01) ends at   819.6 C
+   mass fraction ending hotter than 200 C: 0.187
+   mass fraction ending hotter than 500 C: 0.034
+
+  illustration, NOT adiabatic: walls at 20 C, assumed hA = 60 W/K (h ~ 10 W/m2K on 6 m2):
+   orifice 1 cm2, Cd 0.61           peak   37.4 C at     1.9 s; after    284 s:  20.0 C, m = 1.2041 kg
+   orifice 10 cm2, Cd 1             peak  106.9 C at     0.1 s; after     74 s:  21.7 C, m = 1.1972 kg
+   orifice 100 cm2, Cd 0.8          peak  132.4 C at     0.1 s; after     62 s:  23.0 C, m = 1.1919 kg
+
+  effusion limit (rate equations, x = N/N0, tau = T/T0, s = t A vbar0/(4V)):
+   air (f = 5, vibrations frozen) first gas at 1.2000 T0 =  78.63 C; T falls monotonically: True; at s = 1: T = 49.71 C, N = 0.6162 N0; s = 30: tau = 1.00000000, x = 1.00000000
+                                  energy above (present molecules at T0): max 0.1574 N0kT0 at s = 0.87, at s = 30: 2.6e-11 (carried back out by the faster leaving molecules)
+   monatomic (f = 3)              first gas at 1.3333 T0 = 117.72 C; T falls monotonically: True; at s = 1: T = 65.24 C, N = 0.6079 N0; s = 30: tau = 1.00000000, x = 1.00000000
+                                  energy above (present molecules at T0): max 0.1435 N0kT0 at s = 0.83, at s = 30: 4.5e-11 (carried back out by the faster leaving molecules)
+
+   mean free path at 1 atm, 20 C: 64.9 nm (viscosity definition, mu = 1.81e-5 Pa s) / 65.7 nm (hard spheres, d = 0.37 nm); mean speed 462.9 m/s
+   hole d = lambda/10 = 6.5 nm: fill e-folding time 4V/(A vbar) = 2.61e+14 s = 8.27e+06 years;  d = lambda: 8.27e+04 years
+   inside, a molecule crosses the cube in ~2.2 ms and hits a wall: the gas takes the wall temperature long before the 78.6 C transient could show.
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_cube_refill.png

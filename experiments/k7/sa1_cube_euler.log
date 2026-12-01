@@ -1,0 +1,20 @@
+==============================================================================
+K7.sa1 A1.2b  The cube refill with the 1D / quasi-1D Euler solver
+==============================================================================
+  uniform tube                   (4 s): cube volume 1.0000 m3/m2; throat ledger mass 2.4e-14, energy 2.6e-14
+     settled: m = 1.1832 x rho0 Vc/g, p = 0.9985 p0, T_mean = 346.33 K = 0.8439 gT0 (late spread 0.03 K)
+     p first reaches 0.99 p0 at 0.01817704235928179, max p = 0.9987 p0, late range 0.9982-0.9987 p0
+     work done ON the gas that ends inside BY the gas behind it: 38.971 kJ/m2 vs p0 V0 = 85.635; implied by the energy balance (E_end - m cv T0) 38.835; residual -3.5e-03
+  throat 0.3, reservoir pipe 4   (5 s): cube volume 0.9690 m3/m2; throat ledger mass 2.6e-14, energy 2.0e-14
+     settled: m = 1.0151 x rho0 Vc/g, p = 1.0024 p0, T_mean = 405.26 K = 0.9875 gT0 (late spread 4.71 K)
+     p first reaches 0.99 p0 at 0.014220911589689723, max p = 1.1328 p0, late range 0.9169-1.0883 p0
+     work done ON the gas that ends inside BY the gas behind it: 74.063 kJ/m2 vs p0 V0 = 71.191; implied by the energy balance (E_end - m cv T0) 68.076; residual -8.8e-02
+  throat 0.1, reservoir pipe 4   (7 s): cube volume 0.9601 m3/m2; throat ledger mass 4.6e-14, energy 2.2e-14
+     settled: m = 1.0002 x rho0 Vc/g, p = 1.0001 p0, T_mean = 410.33 K = 0.9998 gT0 (late spread 0.01 K)
+     p first reaches 0.99 p0 at 0.053493960872743385, max p = 1.0048 p0, late range 0.9992-1.0010 p0
+     work done ON the gas that ends inside BY the gas behind it: 69.894 kJ/m2 vs p0 V0 = 69.505; implied by the energy balance (E_end - m cv T0) 69.460; residual -6.2e-03
+  throat 0.03, reservoir pipe 4  (22 s): cube volume 0.9570 m3/m2; throat ledger mass 2.1e-14, energy 3.3e-14
+     settled: m = 1.0000 x rho0 Vc/g, p = 1.0000 p0, T_mean = 410.40 K = 1.0000 gT0 (late spread 0.00 K)
+     p first reaches 0.99 p0 at 0.3561650565647487, max p = 1.0002 p0, late range 0.9998-1.0002 p0
+     work done ON the gas that ends inside BY the gas behind it: 69.798 kJ/m2 vs p0 V0 = 69.265; implied by the energy balance (E_end - m cv T0) 69.262; residual -7.7e-03
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_cube_euler.png

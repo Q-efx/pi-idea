@@ -1,0 +1,64 @@
+  [b0.05_p0.2_long] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.979862, neg weight 4.4e-28 (free projector: 7.7e-03)
+  [b0.05_p0.2_long] cheb done in 15.7 s; edge max 1.3e-26; neg weight at end 4.8e-28
+  b0.05_p0.2_long: max dev vs LL: Sigma 5.6e-14, pi 1.4e-14, Sigma.pi 4.0e-15, ladders 1.8e-14 | <Sigma.pi> 0.197742 const to 1.2e-15, Theta range 6.1e-15 | (w_Sigma - w_pi)/b = +0.02262 +- 1.0e-02 (LL +0.02262)
+      pencil spin [0.0488089, 0.0466383, 0.044716, 0.0427495]  orbit(dn) [0.0488089, 0.0466383, 0.044716, 0.0427495]  orbit(up) [0.0466363, 0.0447316, 0.0430183, 0.0412376]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.05_p0.2_trans] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.979862, neg weight 4.4e-28 (free projector: 7.7e-03)
+  [b0.05_p0.2_trans] cheb done in 17.0 s; edge max 1.3e-26; neg weight at end 4.8e-28
+  b0.05_p0.2_trans: max dev vs LL: Sigma 5.5e-14, pi 1.4e-14, Sigma.pi 1.2e-15, ladders 1.8e-14 | <Sigma.pi> -0.000000 const to 1.2e-15, Theta range 6.2e-15 | (w_Sigma - w_pi)/b = +0.02316 +- 1.0e-02 (LL +0.02316)
+      pencil spin [0.0488089, 0.046638, 0.0447178, 0.0427651]  orbit(dn) [0.0488089, 0.0466383, 0.044716, 0.0427495]  orbit(up) [0.0466363, 0.0447316, 0.0430183, 0.0412376]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.05_p0.3_long] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [b0.05_p0.3_long] cheb done in 14.9 s; edge max 1.3e-24; neg weight at end 3.6e-28
+  b0.05_p0.3_long: max dev vs LL: Sigma 6.1e-14, pi 1.9e-14, Sigma.pi 3.5e-15, ladders 2.0e-14 | <Sigma.pi> 0.296781 const to 2.6e-15, Theta range 5.9e-15 | (w_Sigma - w_pi)/b = +0.02340 +- 1.9e-02 (LL +0.02340)
+      pencil spin [0.0488111, 0.0466505, 0.0445485, 0.0421129]  orbit(dn) [0.0488111, 0.0466505, 0.0445485, 0.0421129]  orbit(up) [0.0466382, 0.0447325, 0.042837, 0.0406325]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.05_p0.3_trans] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [b0.05_p0.3_trans] cheb done in 16.6 s; edge max 1.3e-24; neg weight at end 3.6e-28
+  b0.05_p0.3_trans: max dev vs LL: Sigma 5.9e-14, pi 1.9e-14, Sigma.pi 1.7e-15, ladders 2.0e-14 | <Sigma.pi> -0.000000 const to 1.7e-15, Theta range 6.0e-15 | (w_Sigma - w_pi)/b = +0.02474 +- 1.9e-02 (LL +0.02474)
+      pencil spin [0.0488108, 0.0466499, 0.0445649, 0.0421534]  orbit(dn) [0.0488111, 0.0466505, 0.0445485, 0.0421129]  orbit(up) [0.0466382, 0.0447325, 0.042837, 0.0406325]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.05_p0.5_long] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.941141, neg weight 1.7e-28 (free projector: 1.6e-02)
+  [b0.05_p0.5_long] cheb done in 15.1 s; edge max 8.0e-21; neg weight at end 2.1e-28
+  b0.05_p0.5_long: max dev vs LL: Sigma 3.3e-14, pi 9.1e-15, Sigma.pi 4.8e-15, ladders 1.8e-14 | <Sigma.pi> 0.495395 const to 7.4e-15, Theta range 3.6e-15 | (w_Sigma - w_pi)/b = +0.02085 +- 8.7e-03 (LL +0.02085)
+      pencil spin [0.0441584, 0.0413937, 0.0466452, 0.0488373]  orbit(dn) [0.0441584, 0.0413937, 0.0466452, 0.0488373]  orbit(up) [0.0424352, 0.0399387, 0.0446838, 0.0466578]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.05_p0.5_trans] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.941141, neg weight 1.7e-28 (free projector: 1.6e-02)
+  [b0.05_p0.5_trans] cheb done in 16.7 s; edge max 8.0e-21; neg weight at end 2.1e-28
+  b0.05_p0.5_trans: max dev vs LL: Sigma 3.2e-14, pi 9.1e-15, Sigma.pi 1.7e-15, ladders 1.8e-14 | <Sigma.pi> -0.000000 const to 1.7e-15, Theta range 3.6e-15 | (w_Sigma - w_pi)/b = +0.02493 +- 1.1e-02 (LL +0.02493)
+      pencil spin [0.0442067, 0.0414687, 0.0466536, 0.0488333]  orbit(dn) [0.0441584, 0.0413937, 0.0466452, 0.0488373]  orbit(up) [0.0424352, 0.0399387, 0.0446838, 0.0466578]  exact w_n [np.float64(0.0488088), np.float64(0.0466363), np.float64(0.0447303), np.float64(0.0430405)]
+  [b0.02_p0.3_long] Grid2D(N=160, L=160.00, dx=1.0000), R = 5.80, kept 0.975145, neg weight 3.6e-28 (free projector: 7.1e-03)
+  [b0.02_p0.3_long] cheb done in 20.3 s; edge max 1.3e-12; neg weight at end 4.3e-28
+  b0.02_p0.3_long: max dev vs LL: Sigma 2.9e-14, pi 9.4e-15, Sigma.pi 1.6e-15, ladders 1.2e-14 | <Sigma.pi> 0.298677 const to 1.4e-15, Theta range 3.1e-15 | (w_Sigma - w_pi)/b = +0.00851 +- 1.5e-03 (LL +0.00851)
+      pencil spin [0.019114, 0.0183735, 0.0197298, 0.0174877]  orbit(dn) [0.019114, 0.0183735, 0.0197298, 0.0174877]  orbit(up) [0.0187706, 0.0180662, 0.0193549, 0.0172208]  exact w_n [np.float64(0.0198039), np.float64(0.0194266), np.float64(0.01907), np.float64(0.0187324)]
+  [b0.01_p0.2_long] Grid2D(N=160, L=200.00, dx=1.2500), R = 4.49, kept 0.988098, neg weight 4.7e-28 (free projector: 3.5e-03)
+  [b0.01_p0.2_long] cheb done in 20.4 s; edge max 6.6e-10; neg weight at end 5.5e-28
+  b0.01_p0.2_long: max dev vs LL: Sigma 2.4e-13, pi 1.5e-13, Sigma.pi 1.2e-15, ladders 2.4e-13 | <Sigma.pi> 0.199529 const to 1.2e-15, Theta range 4.4e-15 | (w_Sigma - w_pi)/b = +0.00460 +- 1.6e-04 (LL +0.00460)
+      pencil spin [0.0097725, 0.0099314, 0.0095721, 0.0093173]  orbit(dn) [0.0097725, 0.0099314, 0.0095721, 0.0093173]  orbit(up) [0.0096805, 0.0098348, 0.0094855, 0.0092373]  exact w_n [np.float64(0.0099505), np.float64(0.0098534), np.float64(0.0097591), np.float64(0.0096675)]
+  [b0.05_p0.3_long_s2_cheb] Grid2D(N=160, L=160.00, dx=1.0000), R = 7.53, kept 0.960402, neg weight 2.9e-28 (free projector: 2.4e-02)
+  [b0.05_p0.3_long_s2_cheb] cheb done in 15.4 s; edge max 2.4e-11; neg weight at end 3.2e-28
+  [nonuni_cheb] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.965898, neg weight 9.2e-28 (free projector: 1.4e-02)
+  [nonuni_cheb] cheb done in 9.8 s; edge max 2.2e-09; neg weight at end 9.5e-28
+  [nonuni_split0.2] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.965898, neg weight 9.2e-28 (free projector: 1.4e-02)
+  [nonuni_split0.2] split done in 2.8 s; edge max 5.8e-12; neg weight at end 6.6e-06
+  [uni_split0.2] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [uni_split0.2] split done in 2.8 s; edge max 2.4e-24; neg weight at end 3.4e-06
+  [nonuni_split0.1] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.965898, neg weight 9.2e-28 (free projector: 1.4e-02)
+  [nonuni_split0.1] split done in 4.4 s; edge max 4.5e-12; neg weight at end 4.3e-07
+  [uni_split0.1] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [uni_split0.1] split done in 4.3 s; edge max 1.4e-24; neg weight at end 2.0e-07
+  [nonuni_split0.05] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.965898, neg weight 9.2e-28 (free projector: 1.4e-02)
+  [nonuni_split0.05] split done in 7.3 s; edge max 4.3e-12; neg weight at end 3.1e-08
+  [uni_split0.05] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [uni_split0.05] split done in 5.6 s; edge max 1.3e-24; neg weight at end 1.4e-08
+  [nonuni_split0.025] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.965898, neg weight 9.2e-28 (free projector: 1.4e-02)
+  [nonuni_split0.025] split done in 13.5 s; edge max 4.2e-12; neg weight at end 1.8e-09
+  [uni_split0.025] Grid2D(N=128, L=128.00, dx=1.0000), R = 6.95, kept 0.969789, neg weight 3.3e-28 (free projector: 9.9e-03)
+  [uni_split0.025] split done in 13.5 s; edge max 1.3e-24; neg weight at end 8.3e-10
+  b0.05_p0.3_long_s2_cheb      <Sigma.pi>_0 = 0.294032  max dev 3.28e-15  <beta(Sigma x pi)_z> max dev 8.04e-16  trend -6.6e-18/time  edge 2e-11
+  nonuni_cheb                  <Sigma.pi>_0 = 0.296763  max dev 1.89e-15  <beta(Sigma x pi)_z> max dev 1.10e-15  trend -3.8e-18/time  edge 2e-09
+  nonuni_split0.2              <Sigma.pi>_0 = 0.296763  max dev 4.07e-04  <beta(Sigma x pi)_z> max dev 1.59e-02  trend -1.6e-06/time  edge 6e-12
+  uni_split0.2                 <Sigma.pi>_0 = 0.296781  max dev 2.43e-04  <beta(Sigma x pi)_z> max dev 1.21e-02  trend -9.7e-07/time  edge 2e-24
+  nonuni_split0.1              <Sigma.pi>_0 = 0.296763  max dev 1.02e-04  <beta(Sigma x pi)_z> max dev 3.96e-03  trend -6.7e-08/time  edge 5e-12
+  uni_split0.1                 <Sigma.pi>_0 = 0.296781  max dev 1.51e-05  <beta(Sigma x pi)_z> max dev 3.00e-03  trend -6.0e-08/time  edge 1e-24
+  nonuni_split0.05             <Sigma.pi>_0 = 0.296763  max dev 2.71e-05  <beta(Sigma x pi)_z> max dev 1.05e-03  trend +3.0e-09/time  edge 4e-12
+  uni_split0.05                <Sigma.pi>_0 = 0.296781  max dev 1.07e-06  <beta(Sigma x pi)_z> max dev 7.98e-04  trend -4.2e-09/time  edge 1e-24
+  nonuni_split0.025            <Sigma.pi>_0 = 0.296763  max dev 6.57e-06  <beta(Sigma x pi)_z> max dev 2.55e-04  trend +2.1e-09/time  edge 4e-12
+  uni_split0.025               <Sigma.pi>_0 = 0.296781  max dev 6.24e-08  <beta(Sigma x pi)_z> max dev 1.93e-04  trend -2.5e-10/time  edge 1e-24
+  split-step <Sigma.pi> deviation ~ dt^2.000 (non-uniform B)
+  json -> /home/rene/GIT/idea-pi/experiments/k7/sa4_moving.json

@@ -1,0 +1,408 @@
+{
+ "A1 c0 [m/s]": {
+  "value": 343.2319776769059,
+  "target": 343.23,
+  "err": 5.761958179299008e-06,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A1 escape front 2c0/(g-1) [m/s]": {
+  "value": 1716.15988838453,
+  "target": 1716.16,
+  "err": 6.503791612213591e-08,
+  "tol": 1e-05,
+  "ok": true
+ },
+ "A1 exact fan: int rho u dx / (p0 t)": {
+  "value": 1.0000000000000007,
+  "target": 1.0,
+  "err": 6.661338147750939e-16,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A1 exact fan: KE/(p0 c0 t) = 2/(3g-1) (sa1 closed form)": {
+  "value": 0.6250000000000003,
+  "target": 0.6250000000000001,
+  "err": 3.5527136788005e-16,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "A1 Du/Dt = -(1/rho)dp/dx = 2c/((g+1)t) (max err / head value, 200 pts)": {
+  "value": 2.5591933849876653e-09,
+  "target": 0.0,
+  "err": 2.5591933849876653e-09,
+  "tol": 1e-06,
+  "ok": true
+ },
+ "A1 quiet reservoir: T_mean / (g T0)": {
+  "value": 0.9999999999999999,
+  "target": 1.0,
+  "err": 1.1102230246251565e-16,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "A1 quiet reservoir: m / (rho0 V / g)": {
+  "value": 0.9999999999990001,
+  "target": 1.0,
+  "err": 9.99866855977416e-13,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "A1 work p0V0 = p0V/g [kJ]": {
+  "value": 72.375,
+  "target": 72.375,
+  "err": 0.0,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A1 uniform tube: T_mean/(g T0) (sa1: 0.844)": {
+  "value": 0.8439096768093223,
+  "target": 0.844,
+  "err": 0.0001070179984332928,
+  "tol": 0.023696682464454978,
+  "ok": true
+ },
+ "A1 uniform tube: m/(rho0 V/g) (sa1: 1.18)": {
+  "value": 1.184435652121797,
+  "target": 1.18,
+  "err": 0.003759027221861842,
+  "tol": 0.025423728813559324,
+  "ok": true
+ },
+ "A1 effusion first-in T [C]": {
+  "value": 78.62996146444328,
+  "target": 78.63,
+  "err": 4.900872022364174e-07,
+  "tol": 0.001,
+  "ok": true
+ },
+ "A1 effusion: T monotone decreasing (max increase)": {
+  "value": 0.0,
+  "target": 0.0,
+  "err": 0.0,
+  "tol": 1e-12,
+  "ok": true
+ },
+ "A1 effusion end T [C]": {
+  "value": 20.000000003165496,
+  "target": 20.0,
+  "err": 1.5827481547603384e-10,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A1 effusion surplus peak / (N0 k T0) (sa1: 0.157)": {
+  "value": 0.15735622739194463,
+  "target": 0.157,
+  "err": 0.002268964279902103,
+  "tol": 0.01,
+  "ok": true
+ },
+ "A1 water column 20 C [m]": {
+  "value": 10.350802464410153,
+  "target": 10.351,
+  "err": 1.9083720398804965e-05,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A1 water column 700 hPa [m]": {
+  "value": 7.1508134469154765,
+  "target": 7.151,
+  "err": 2.6087691864537967e-05,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "A1 mercury column [mm]": {
+  "value": 759.9998917256113,
+  "target": 760.0,
+  "err": 1.424663009318369e-07,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A2 NR drag <|u|u_z> / (w v) = -4/3": {
+  "value": -1.3333333333587216,
+  "target": -1.3333333333333333,
+  "err": 1.9041268561892366e-11,
+  "tol": 1e-08,
+  "ok": true
+ },
+ "A2 massless drag integral / beta = -8/3 (=> 16 pi/3 coefficient)": {
+  "value": -2.666666666706341,
+  "target": -2.6666666666666665,
+  "err": 1.487793221954803e-11,
+  "tol": 1e-08,
+  "ok": true
+ },
+ "A2 kappa* [m^2/kg] (heating + orbit decay window)": {
+  "value": 131101.00173468876,
+  "target": 131000.0,
+  "err": 0.0007710056083111576,
+  "tol": 0.01,
+  "ok": true
+ },
+ "A2 m_eff closed form vs quadrature (kappa rho R = 0.1)": {
+  "value": 3.890711223697451,
+  "target": 3.8907112236973944,
+  "err": 1.4495891986905397e-14,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A2 m_eff closed form vs quadrature (kappa rho R = 0.5)": {
+  "value": 2.9626334911477876,
+  "target": 2.962633491147788,
+  "err": 1.4989677635690702e-16,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A2 m_eff closed form vs quadrature (kappa rho R = 2.0)": {
+  "value": 1.3924281223763628,
+  "target": 1.3924281223763628,
+  "err": 0.0,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 1e-05, d/R = 2.5": {
+  "value": 1.0000009781499353,
+  "target": 1.0,
+  "err": 9.78149935271233e-07,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 0.5, d/R = 2.5": {
+  "value": 1.0000012577297712,
+  "target": 1.0,
+  "err": 1.257729771220184e-06,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 0.5, d/R = 5.0": {
+  "value": 1.0000040050022372,
+  "target": 1.0,
+  "err": 4.00500223718403e-06,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 2.0, d/R = 3.0": {
+  "value": 1.0000008672632832,
+  "target": 1.0,
+  "err": 8.672632831885352e-07,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A3 eta at shell crossing": {
+  "value": 3.487522416874557,
+  "target": 3.4875,
+  "err": 6.427777650770748e-06,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A3 delta_lin at shell crossing": {
+  "value": -2.717180343837887,
+  "target": -2.7172,
+  "err": 7.233976929589189e-06,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A3 1 + delta_NL at shell crossing": {
+  "value": 0.2047223340049083,
+  "target": 0.2047,
+  "err": 0.00010910603277141536,
+  "tol": 0.001,
+  "ok": true
+ },
+ "A3 comoving radius factor": {
+  "value": 1.696725519709986,
+  "target": 1.6967,
+  "err": 1.5040790938809022e-05,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "A3 H_in/H at shell crossing": {
+  "value": 1.3333333333333333,
+  "target": 1.3333333333333333,
+  "err": 0.0,
+  "tol": 1e-12,
+  "ok": true
+ },
+ "A3 two-shell ODE crossing (eps -> 0, d0 = -1e-3)": {
+  "value": -2.713754166313306,
+  "target": -2.7172,
+  "err": 0.0012681560748910806,
+  "tol": 0.003,
+  "ok": true
+ },
+ "A3 Lambda [m^-2]": {
+  "value": 1.0909105028380932e-52,
+  "target": 1.091e-52,
+  "err": 8.20322290621899e-05,
+  "tol": 0.002,
+  "ok": true
+ },
+ "A3 Lambda c^2/3 * 1 m [m/s^2]": {
+  "value": 3.268204879880407e-36,
+  "target": 3.27e-36,
+  "err": 0.0005489663974291346,
+  "tol": 0.002,
+  "ok": true
+ },
+ "A3 Sun zero-gravity radius [pc]": {
+  "value": 111.39103555893757,
+  "target": 111.4,
+  "err": 8.047074562326446e-05,
+  "tol": 0.002,
+  "ok": true
+ },
+ "A3 Lambda push at 1 m / G*1kg/1m^2": {
+  "value": 4.896700597636317e-26,
+  "target": 4.9e-26,
+  "err": 0.0006733474211597278,
+  "tol": 0.01,
+  "ok": true
+ },
+ "A4 parallel: mid-plane tension integral / (mu0 I^2/(2 pi d))": {
+  "value": 1.0,
+  "target": 1.0,
+  "err": 0.0,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A4 antiparallel: mid-plane pressure integral / (mu0 I^2/(2 pi d))": {
+  "value": 1.0000000000000002,
+  "target": 1.0,
+  "err": 2.220446049250313e-16,
+  "tol": 1e-10,
+  "ok": true
+ },
+ "A4 F/l at 1 A, 1 m [N/m]": {
+  "value": 1.9999999997359345e-07,
+  "target": 2e-07,
+  "err": 1.3203271649114216e-10,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "A4 B^2/2mu0 at 1 T [atm]": {
+  "value": 3.9268429092748334,
+  "target": 3.927,
+  "err": 4.0002731134880395e-05,
+  "tol": 0.001,
+  "ok": true
+ },
+ "A4 coaxial-loop M: elliptic vs own Neumann sum (max rel)": {
+  "value": 4.884981308350689e-15,
+  "target": 0.0,
+  "err": 4.884981308350689e-15,
+  "tol": 1e-09,
+  "ok": true
+ },
+ "A4 constant flux: KE + W_field conserved (max rel drift)": {
+  "value": 2.3412557635734955e-09,
+  "target": 0.0,
+  "err": 2.3412557635734955e-09,
+  "tol": 1e-06,
+  "ok": true
+ },
+ "B2 own Matsubara code, ideal mirrors, 293 K, 0.1 um vs low-T closed form": {
+  "value": 0.999999999999991,
+  "target": 1.0,
+  "err": 8.992806499463768e-15,
+  "tol": 1e-08,
+  "ok": true
+ },
+ "B2 P/P_id plasma at d = 0.1 um": {
+  "value": 0.44245202240369946,
+  "target": 0.4425,
+  "err": 0.00010842394644190129,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 P/P_id drude at d = 0.1 um": {
+  "value": 0.43330358423982956,
+  "target": 0.4333,
+  "err": 8.271958988105312e-06,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 P/P_id plasma at d = 1 um": {
+  "value": 0.895595241206499,
+  "target": 0.8956,
+  "err": 5.313525570483731e-06,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 P/P_id drude at d = 1 um": {
+  "value": 0.7591236125818127,
+  "target": 0.7591,
+  "err": 3.110602267516178e-05,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 P/P_id plasma at d = 10 um": {
+  "value": 2.9569910928637455,
+  "target": 2.957,
+  "err": 3.012220579757722e-06,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 P/P_id drude at d = 10 um": {
+  "value": 1.4882333675126598,
+  "target": 1.488,
+  "err": 0.0001568330058197499,
+  "tol": 0.0002,
+  "ok": true
+ },
+ "B2 gravity beats Casimir beyond d (R = 1 cm, drude) [um]": {
+  "value": 0.2014193520284692,
+  "target": 0.2014,
+  "err": 9.60875296385277e-05,
+  "tol": 0.01,
+  "ok": true
+ },
+ "B2 gravity beats Casimir beyond d (R = 1 cm, plasma) [um]": {
+  "value": 0.2055841947639667,
+  "target": 0.20559999999999998,
+  "err": 7.687371611519395e-05,
+  "tol": 0.01,
+  "ok": true
+ },
+ "B1 omega_s at rest (dt = 0.02) vs sqrt(1+2b) - 1": {
+  "value": 0.09545047418321798,
+  "target": 0.09544511501033215,
+  "err": 5.614926322051117e-05,
+  "tol": 0.0001,
+  "ok": true
+ },
+ "B1 omega_orbit (dt = 0.02) vs sqrt(1+2b) - 1": {
+  "value": 0.09544704237126718,
+  "target": 0.09544511501033215,
+  "err": 2.0193395280858658e-05,
+  "tol": 0.001,
+  "ok": true
+ },
+ "B1 split-step fake anomaly: ratio shift at dt = 0.2 vs (b/omega)(dt^2/12)": {
+  "value": 0.0036009774227578895,
+  "target": 0.0034574844397670516,
+  "err": 0.0415021341355641,
+  "tol": 0.15,
+  "ok": true
+ },
+ "B1 split-step fake anomaly: ratio shift at dt = 0.3 vs (b/omega)(dt^2/12)": {
+  "value": 0.008263796081658503,
+  "target": 0.00782299509603858,
+  "err": 0.056346831387269536,
+  "tol": 0.15,
+  "ok": true
+ },
+ "B1 split-step fake anomaly: ratio shift at dt = 0.4 vs (b/omega)(dt^2/12)": {
+  "value": 0.01501846417773467,
+  "target": 0.013934710014818724,
+  "err": 0.07777371482890125,
+  "tol": 0.15,
+  "ok": true
+ },
+ "B1 g_c = 2 omega_s/b at b = 0.05 (exact LL) ": {
+  "value": 1.9523539268060652,
+  "target": 1.952354,
+  "err": 3.749009385130089e-08,
+  "tol": 1e-06,
+  "ok": true
+ }
+}

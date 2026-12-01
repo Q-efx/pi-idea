@@ -1,0 +1,32 @@
+==============================================================================
+K7.sa1 A1.3  DSMC: hard-sphere molecules released into vacuum (1D space, 3D velocities)
+==============================================================================
+  500000 simulated molecules, column 500 lambda0, cells 0.5 lambda0, dt 0.1 (mean collision time 0.627), snapshots at c0 t = [25.0, 50.0, 100.0, 200.0] lambda0
+  [collisionless] 0 collisions, cpu 1.6 s, t = 154.90 (c0 t = 200 lambda0)
+     momentum: sum m v - sum m v(0) - wall impulse = 0.00e+00 (rel 0.0e+00); real momentum gained 154.162 vs p0 t = 154.900
+     collisions conserve momentum: sum of all collisional kicks = (0.0e+00, 0.0e+00, 0.0e+00); energy drift 0.0e+00
+     per molecule: max |v - v0 - kicks - wall| = 0.0e+00; |KE - KE0 - booked| = 0.0e+00
+     front group (x > 2 c0 t): 251 molecules (5.02e-04 of the column), mean v_x now 3.159, at start 3.159 (c0 = 1.291)
+       their x-momentum: 1.000 brought from the start (selection), 0.000 gained in collisions, 0.000 from the wall
+  [collisional] 55489150 collisions, cpu 21.7 s, t = 154.90 (c0 t = 200 lambda0)
+     momentum: sum m v - sum m v(0) - wall impulse = 5.34e-13 (rel 3.5e-18); real momentum gained 154.121 vs p0 t = 154.900
+     collisions conserve momentum: sum of all collisional kicks = (5.2e-09, -8.5e-12, -1.7e-14); energy drift 0.0e+00
+     per molecule: max |v - v0 - kicks - wall| = 7.1e-14; |KE - KE0 - booked| = 2.1e-14
+     front group (x > 2 c0 t): 911 molecules (1.82e-03 of the column), mean v_x now 3.332, at start 0.294 (c0 = 1.291)
+       their x-momentum: 0.088 brought from the start (selection), 0.912 gained in collisions, 0.000 from the wall
+       of the collisional gain: 0.936 from partners that started behind them, 0.064 from partners that started ahead
+       kinetic energy: 0.286 from the start, 0.714 gained in collisions; the rest of the gas lost 3.9627 in collisions (front gained 3.9627, real units)
+
+  front positions xi/c0 (quantile q: q n0 c0 t molecules lie beyond):
+   collisionless c0 t =    25: q=0.01: 1.425  q=0.001: 2.081  q=0.0001: 2.476   fastest molecule x/(c0 t) = 2.610
+   collisionless c0 t =    50: q=0.01: 1.424  q=0.001: 2.034  q=0.0001: 2.557   fastest molecule x/(c0 t) = 2.940
+   collisionless c0 t =   100: q=0.01: 1.422  q=0.001: 2.088  q=0.0001: 2.453   fastest molecule x/(c0 t) = 3.324
+   collisionless c0 t =   200: q=0.01: 1.420  q=0.001: 2.067  q=0.0001: 2.521   fastest molecule x/(c0 t) = 3.516
+   collisional   c0 t =    25: q=0.01: 1.635  q=0.001: 2.320  q=0.0001: 2.783   fastest molecule x/(c0 t) = 3.125
+   collisional   c0 t =    50: q=0.01: 1.686  q=0.001: 2.308  q=0.0001: 2.769   fastest molecule x/(c0 t) = 3.226
+   collisional   c0 t =   100: q=0.01: 1.719  q=0.001: 2.375  q=0.0001: 2.806   fastest molecule x/(c0 t) = 3.361
+   collisional   c0 t =   200: q=0.01: 1.722  q=0.001: 2.425  q=0.0001: 2.889   fastest molecule x/(c0 t) = 3.457
+   Euler (gamma 5/3):         q=0.01: 1.735  q=0.001: 2.289  q=0.0001: 2.600   edge 3.000
+
+  collisional, c0 t = 200 lambda0, where Euler density > 0.05: max |n/n_Euler - 1| = 0.238, max |u - u_Euler| = 0.059 c0
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_dsmc.png

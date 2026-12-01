@@ -1,0 +1,26 @@
+==============================================================================
+K7.sa1 A4.1  Two wires: force from the Maxwell stress of the field
+==============================================================================
+  mu0 = 1.25663706127e-06 (scipy CODATA); mu0 I^2/(2 pi d) = 1.999999999736e-07 N/m (I = 1 A, d = 1 m)
+  parallel: mid-plane F_x = -1.999999999736e-07 N/m (rel. error 0.0e+00), F_y = -0.0e+00  -> ATTRACTION
+     circle R = 0.3 d around the right wire, trapezoid with n points: n=8: 2.0e-04, n=16: 3.0e-08, n=32: 2.6e-16, n=64: 0.0e+00, n=128: 0.0e+00
+     big circle around both wires: total force (7.4e-24, 0.0e+00) N/m (action = reaction)
+     on the mid-plane: y=0.00: B=(+0.000,+0.000)e-7 T, Txx=+0.000e-8 Pa; y=0.25: B=(-3.200,+0.000)e-7 T, Txx=+4.074e-8 Pa; y=0.50: B=(-4.000,+0.000)e-7 T, Txx=+6.366e-8 Pa; y=1.00: B=(-3.200,+0.000)e-7 T, Txx=+4.074e-8 Pa; y=2.00: B=(-1.882,+0.000)e-7 T, Txx=+1.410e-8 Pa
+  antiparallel: mid-plane F_x = +1.999999999736e-07 N/m (rel. error 1.3e-16), F_y = 0.0e+00  -> REPULSION
+     circle R = 0.3 d around the right wire, trapezoid with n points: n=8: 3.3e-04, n=16: 3.9e-08, n=32: 5.3e-16, n=64: 1.3e-16, n=128: 1.3e-16
+     big circle around both wires: total force (3.2e-25, 0.0e+00) N/m (action = reaction)
+     on the mid-plane: y=0.00: B=(+0.000,-8.000)e-7 T, Txx=-25.465e-8 Pa; y=0.25: B=(+0.000,-6.400)e-7 T, Txx=-16.297e-8 Pa; y=0.50: B=(+0.000,-4.000)e-7 T, Txx=-6.366e-8 Pa; y=1.00: B=(+0.000,-1.600)e-7 T, Txx=-1.019e-8 Pa; y=2.00: B=(+0.000,-0.471)e-7 T, Txx=-0.088e-8 Pa
+  with the pre-2019 definition mu0 = 4 pi 1e-7 the pi cancels: F/l = 2e-7 N/m at 1 A, 1 m; today mu0/(4 pi 1e-7) - 1 = -1.32e-10
+
+==============================================================================
+K7.sa1 A4.3  Magnetic pressure and tension: numbers
+==============================================================================
+  1 T (lab magnet)                             : B^2/(2 mu0) = 3.979e+05 Pa = 3.927 atm; tension along field lines B^2/mu0 = 7.958e+05 Pa; energy in 1 m^3 = 3.979e+05 J (1.57 x the air's 253 kJ)
+  Earth's field ~50 uT (to verify: 25-65 uT)   : B^2/(2 mu0) = 0.0009947 Pa = 9.817e-09 atm; tension along field lines B^2/mu0 = 0.001989 Pa; energy in 1 m^3 = 0.0009947 J (3.93e-09 x the air's 253 kJ)
+  sunspot umbra ~0.3 T (~3 kG, to verify)      : B^2/(2 mu0) = 3.581e+04 Pa = 0.3534 atm; tension along field lines B^2/mu0 = 7.162e+04 Pa; energy in 1 m^3 = 3.581e+04 J (0.141 x the air's 253 kJ)
+  MRI 3 T                                      : B^2/(2 mu0) = 3.581e+06 Pa = 35.34 atm; tension along field lines B^2/mu0 = 7.162e+06 Pa; energy in 1 m^3 = 3.581e+06 J (14.1 x the air's 253 kJ)
+  field whose magnetic pressure equals 1 atm: B = sqrt(2 mu0 p0) = 0.5046 T
+  flux tube in a gas, p_in + B^2/(2 mu0) = p_out, same T => rho_in/rho_out = 1 - B^2/(2 mu0 p_out):
+     0.1 T in air at 1 atm: rho_in/rho_out = 0.9607; buoyancy per volume = 0.0393 rho_out g, pushed up by the heavier surroundings
+     0.3 T, p_out = 1e4 Pa (quiet photosphere at tau = 1, value to verify): rho_in/rho_out = -2.5810 (impossible: no balance at this height; the outside pressure must be >= B^2/2mu0 = 36 kPa, i.e. deeper down - the umbra is seen depressed: Wilson depression, Loeptien et al. 2020)
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_maxwell_stress.png

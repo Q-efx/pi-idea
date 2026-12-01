@@ -1,0 +1,10 @@
+  b0.05_p0.3_a-0.5: Theta slope = -0.0250000000 vs a b = -0.0250000000 (rel -1.1e-16); Sigma-pi drift -0.023802, S_up-pi -0.023797; spin/orbit = 0.48574 (BMT 1 + a gamma_orb = 0.45985, gamma_orb = 1.08029); max dev vs LL 6.9e-14
+  b0.05_p0.3_a0.02: Theta slope = 0.0010000000 vs a b = 0.0010000000 (rel +9.8e-15); Sigma-pi drift +0.002196, S_up-pi +0.002203; spin/orbit = 1.04746 (BMT 1 + a gamma_orb = 1.02161, gamma_orb = 1.08029); max dev vs LL 3.2e-13
+  b0.05_p0.3_a0.05: Theta slope = 0.0025000000 vs a b = 0.0025000000 (rel +3.6e-15); Sigma-pi drift +0.003763, S_up-pi +0.003703; spin/orbit = 1.08130 (BMT 1 + a gamma_orb = 1.05401, gamma_orb = 1.08029); max dev vs LL 6.8e-14
+  b0.05_p0.3_a0.1: Theta slope = 0.0050000000 vs a b = 0.0050000000 (rel +2.0e-15); Sigma-pi drift +0.006199, S_up-pi +0.006203; spin/orbit = 1.13394 (BMT 1 + a gamma_orb = 1.10803, gamma_orb = 1.08029); max dev vs LL 4.1e-13
+  b0.05_p0.3_a0.2: Theta slope = 0.0100000000 vs a b = 0.0100000000 (rel +8.9e-16); Sigma-pi drift +0.011207, S_up-pi +0.011203; spin/orbit = 1.24215 (BMT 1 + a gamma_orb = 1.21606, gamma_orb = 1.08029); max dev vs LL 4.3e-14
+  b0.05_p0.1_a0.1: Theta slope = 0.0050000000 vs a b = 0.0050000000 (rel +2.0e-15); Sigma-pi drift +0.006102, S_up-pi +0.006102; spin/orbit = 1.12826 (BMT 1 + a gamma_orb = 1.10510, gamma_orb = 1.05102); max dev vs LL 1.5e-13
+  b0.05_p0.5_a0.1: Theta slope = 0.0050000000 vs a b = 0.0050000000 (rel +1.1e-15); Sigma-pi drift +0.006112, S_up-pi +0.006141; spin/orbit = 1.14088 (BMT 1 + a gamma_orb = 1.11525, gamma_orb = 1.15249); max dev vs LL 3.3e-13
+  b0.05_rest_a-0.5: rest, omega_s = 0.023808848; exact E1 - E0 + a b = 0.023808848; ratio to E1 - E0: 0.487798; max dev vs LL 2.6e-14
+  b0.05_p0.3_a0.1_split0.05: Theta slope = 0.0050103656 vs a b = 0.0050000000 (rel +2.1e-03); Sigma-pi drift +0.006209, S_up-pi +0.006213; spin/orbit = 1.13418 (BMT 1 + a gamma_orb = 1.10805, gamma_orb = 1.08051); max dev vs LL 2.0e-03
+  json -> /home/rene/GIT/idea-pi/experiments/k7/sa4_pauli_scan.json

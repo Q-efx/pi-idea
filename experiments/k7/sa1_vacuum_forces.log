@@ -1,0 +1,18 @@
+==============================================================================
+K7.sa1 A1.1c  Eulerian solver: parcel forces and the momentum ledger
+==============================================================================
+  parcels (N = 4000, dx = 2.00 mm), comparisons at t = 1.0 / 2.0 / 2.7 ms:
+   x0 = -0.05 m:  t=1.0: u  471.47 (ex  471.39), Du/Dt  206.43 / -p'/rho  206.55 / exact  207.37 km/s^2  t=2.0: u  606.73 (ex  607.00), Du/Dt   92.34 / -p'/rho   92.36 / exact   92.48 km/s^2  t=2.7: u  660.82 (ex  661.14), Du/Dt   65.11 / -p'/rho   65.12 / exact   65.15 km/s^2
+   x0 = -0.10 m:  t=1.0: u  319.30 (ex  318.96), Du/Dt  232.76 / -p'/rho  232.87 / exact  232.76 km/s^2  t=2.0: u  471.21 (ex  471.17), Du/Dt  103.60 / -p'/rho  103.61 / exact  103.81 km/s^2  t=2.7: u  531.88 (ex  531.95), Du/Dt   73.03 / -p'/rho   73.03 / exact   73.13 km/s^2
+   x0 = -0.20 m:  t=1.0: u  147.13 (ex  147.85), Du/Dt  261.44 / -p'/rho  261.33 / exact  261.26 km/s^2  t=2.0: u  318.88 (ex  318.71), Du/Dt  116.54 / -p'/rho  116.55 / exact  116.52 km/s^2  t=2.7: u  387.04 (ex  386.92), Du/Dt   81.99 / -p'/rho   81.99 / exact   82.09 km/s^2
+   x0 = -0.40 m:  t=1.0: not yet reached by the fan  t=2.0: u  147.21 (ex  147.58), Du/Dt  130.81 / -p'/rho  130.81 / exact  130.79 km/s^2  t=2.7: u  223.87 (ex  224.14), Du/Dt   92.35 / -p'/rho   92.35 / exact   92.14 km/s^2
+   x0 = -0.60 m:  t=1.0: not yet reached by the fan  t=2.0: u   37.96 (ex   37.91), Du/Dt  138.30 / -p'/rho  138.31 / exact  139.94 km/s^2  t=2.7: u  119.60 (ex  119.83), Du/Dt   98.52 / -p'/rho   98.53 / exact   98.58 km/s^2
+   max rel. deviation from exact: Du/Dt 1.17e-02, -(1/rho)dp/dx 1.17e-02, u 4.89e-03
+
+  ledger (N = 1550, dx = 2.0 cm, wall at -1 m, t <= 10 ms, 6268 steps):
+   momentum of the gas at 10 ms: 492.842171 N s/m^2;  wall impulse 492.842171;  outflow on the vacuum side 3.392e-08
+   max |P - (int p_wall dt - int flux_right dt)| = 2.44e-12 N s/m^2  (relative 5.0e-15)
+   max |E(t) - E(0)| / E(0) = 3.8e-15  (no energy enters through the wall)
+   before the fan head reaches the wall (t = 2.003 ms): P = 202.915617480, p0 t = 202.915632585
+   clipped pressures 0, negative cells 0, max Courant 0.430
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_vacuum_forces.png

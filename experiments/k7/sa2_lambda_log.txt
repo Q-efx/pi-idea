@@ -1,0 +1,20 @@
+H0 = 2.1843e-18 1/s; rho_crit = 8.5329e-27 kg/m^3; rho_L = 5.8450e-27 kg/m^3 (5.845e-30 g/cm^3); u_L = rho_L c^2 = 5.2532e-10 J/m^3 (K2 claim 22: 5.25e-10 J in 1 m^3)
+Lambda = 8 pi G rho_L/c^2 = 1.0909e-52 m^-2 (= 3 Omega_L H0^2/c^2 = 1.0909e-52)
+p_L = -5.2532e-10 Pa; active mass density rho + 3p/c^2 = -1.1690e-26 kg/m^3 = -2.000 rho_L
+acceleration coefficient: Lambda c^2/3 = 3.2682e-36, -(4piG/3)(rho+3p/c^2) = 3.2682e-36, Omega_L H0^2 = 3.2682e-36 1/s^2 (dimension: m^-2 * m^2 s^-2 = s^-2)
+Lambda push at r = 1 m: 3.268e-36 m/s^2
+   1 kg at 1 m     : 6.674e-11 m/s^2   (Lambda-at-1m / this = 4.90e-26)
+   Sun at 1 AU     : 5.930e-03 m/s^2   (Lambda-at-1m / this = 5.51e-34)
+   Earth surface g : 9.820e+00 m/s^2   (Lambda-at-1m / this = 3.33e-37)
+   Lambda at 1 AU  : 4.889e-25 m/s^2   (Lambda-at-1m / this = 6.68e-12)
+   Lambda at 1 m   : 3.268e-36 m/s^2   (Lambda-at-1m / this = 1.00e+00)
+   Lambda at 1 AU / Sun's pull at 1 AU = 8.24e-23
+1 m^3 cube: dark energy 5.253e-10 J; its active gravitational mass -1.169e-26 kg (negative); push at its face (r = 0.5 m from centre) 1.63e-36 m/s^2
+zero-gravity radius 1 kg                            : 2.733e+08 m = 8.858e-09 pc = 8.858e-15 Mpc = 0.00183 AU
+zero-gravity radius Earth                           : 4.959e+16 m = 1.607 pc = 1.607e-06 Mpc = 3.31e+05 AU
+zero-gravity radius Sun                             : 3.437e+18 m = 111.4 pc = 0.0001114 Mpc = 2.3e+07 AU
+zero-gravity radius 1e12 M_sun                      : 3.437e+22 m = 1.114e+06 pc = 1.114 Mpc = 2.3e+11 AU
+zero-gravity radius Local Group 3.2e12 (Chernin+09) : 5.065e+22 m = 1.641e+06 pc = 1.641 Mpc = 3.39e+11 AU
+zero-gravity radius Local Group 3.7e12 (Chernin+09) : 5.316e+22 m = 1.723e+06 pc = 1.723 Mpc = 3.55e+11 AU
+M = k (R_ZG/Mpc)^3 M_sun: k = 8.912e+11 with Chernin's rho_v (they quote 0.9e12); k = 7.235e+11 with Planck 2018
+Chernin's observed gap 1.1-1.6 Mpc -> M_LG upper limit 2.96e+12 (Planck rho_L) / 3.65e+12 (theirs); R_ZG for 3.2-3.7e12 M_sun with Planck rho_L: 1.64-1.72 Mpc

@@ -1,0 +1,335 @@
+{
+ "drag_check": {
+  "galilean": -1.3333333359996686,
+  "galilean_expected": -1.3333333333333333,
+  "massless": -16.75516098669294,
+  "massless_expected": -16.755160819145562
+ },
+ "bodies": {
+  "earth_3layer": {
+   "mass": 5.971999940283908e+24,
+   "Sigma_center": 106466008161.28955,
+   "Sigma_weighted": 61499962150.86151,
+   "first_order_coeff": 30749981075.430756,
+   "meff_over_m": [
+    0.9699880509894664,
+    0.7547438974051637,
+    0.4871570445094609
+   ]
+  },
+  "earth_uniform": {
+   "mass": 5.971999941073369e+24,
+   "Sigma_center": 70249942847.10222,
+   "Sigma_weighted": 52687457653.88463,
+   "first_order_coeff": 26343728826.942314,
+   "meff_over_m": [
+    0.9741426400709631,
+    0.7794786702294428,
+    0.5122980301171365
+   ]
+  },
+  "moon": {
+   "mass": 7.341999927555372e+22,
+   "Sigma_center": 11613313025.39258,
+   "Sigma_weighted": 8709984854.769428,
+   "first_order_coeff": 4354992427.384714,
+   "meff_over_m": [
+    0.9956584619107861,
+    0.957766774164226,
+    0.8806574707287635
+   ]
+  },
+  "earth_layers": {
+   "radii_m": [
+    1221500.0,
+    3480000.0,
+    6371000.0
+   ],
+   "rho": [
+    12900.0,
+    10900.0,
+    4447.597399046965
+   ]
+  }
+ },
+ "kappa_bounds": {
+  "opacity: kappa*Sigma_centre(Earth) = 1": 9.392669240355669e-12,
+  "Laplace (via Poincare 1908): <= 1e-7 through Earth": 9.392669240355668e-19,
+  "lab G experiment (Unnikrishnan & Gillies 2000)": 4.3e-15,
+  "LLR eclipse shielding (Eckhardt 1990)": 1e-22,
+  "LLR equivalence principle Earth-Moon (this work, from WTB 2012)": 1.2881233045166299e-23
+ },
+ "window": {
+  "P_max_W_per_kg": 7.870060281312793e-12,
+  "tau_d_min_yr": 9140000000.0,
+  "kappa_star": 131101.00173468876
+ },
+ "at_bounds": {
+  "opacity": {
+   "kappa": 9.392669240355669e-12,
+   "massless_heating_W_per_kg": 26769931600.85645,
+   "massless_heating_over_Earth": 3.4014900323471217e+21,
+   "massless_tau_d_s": 2517998.15592748,
+   "massless_orbit_decay_yr": 0.039895273340296473,
+   "w_min_drag_m_s": 3.434119930383258e+19,
+   "w_min_drag_over_c": 114549910738.02324,
+   "heating_at_w_min_W_per_kg": 1.5332466376705468e+21,
+   "heating_excess_at_w_min": 1.9482018979081926e+32,
+   "w_max_heat_m_s": 1.7627125474369535e-13,
+   "orbit_decay_at_w_max_yr": 2.3457527707507437e-23,
+   "shortfall_factor_product": 1.948201897908193e+32,
+   "shortfall_each_at_geometric_mean_w": 1.395780032063861e+16
+  },
+  "Eckhardt": {
+   "kappa": 1e-22,
+   "massless_heating_W_per_kg": 2.5144111311378957e+21,
+   "massless_heating_over_Earth": 3.194907079820322e+32,
+   "massless_tau_d_s": 2.6808121221908716e-05,
+   "massless_orbit_decay_yr": 4.2474904970448825e-13,
+   "w_min_drag_m_s": 3.225555263780318e+30,
+   "w_min_drag_over_c": 1.0759294230745185e+22,
+   "heating_at_w_min_W_per_kg": 1.3526644588486716e+43,
+   "heating_excess_at_w_min": 1.7187472655838865e+54,
+   "w_max_heat_m_s": 1.876689684614302e-24,
+   "orbit_decay_at_w_max_yr": 2.6589133210620682e-45,
+   "shortfall_factor_product": 1.7187472655838865e+54,
+   "shortfall_each_at_geometric_mean_w": 1.3110100173468876e+27
+  },
+  "LLR-EP": {
+   "kappa": 1.2881233045166299e-23,
+   "massless_heating_W_per_kg": 1.951995684203099e+22,
+   "massless_heating_over_Earth": 2.4802804736299804e+33,
+   "massless_tau_d_s": 3.453216569624745e-06,
+   "massless_orbit_decay_yr": 5.471291494956437e-14,
+   "w_min_drag_m_s": 2.5040733697390194e+31,
+   "w_min_drag_over_c": 8.352689678867837e+22,
+   "heating_at_w_min_W_per_kg": 8.152207102318893e+44,
+   "heating_excess_at_w_min": 1.0358506556393284e+56,
+   "w_max_heat_m_s": 2.4174077180976464e-25,
+   "orbit_decay_at_w_max_yr": 4.411832898034312e-47,
+   "shortfall_factor_product": 1.0358506556393282e+56,
+   "shortfall_each_at_geometric_mean_w": 1.0177674860395808e+28
+  }
+ },
+ "poincare_compare": {
+  "w": 7.195018992e+26,
+  "kappa_laplace": 9.392669240355668e-19,
+  "P_per_kg": 3.2123917921027747e+35,
+  "dT_per_s_cp1000": 3.2123917921027747e+32,
+  "orbit_decay_yr": 9574865601.671154
+ },
+ "earth_drag_massless_opacity": {
+  "a_drag_m_s2": 0.011826855365202131,
+  "over_solar_gravity": 1.9944106855315566
+ },
+ "partly_elastic": {
+  "0.0": {
+   "heat_per_G_rel": 1.0,
+   "drag_rate_per_G_rel": 1.0,
+   "G_rel_at_fixed_kappa_J": 1.0
+  },
+  "0.5": {
+   "heat_per_G_rel": 1.5,
+   "drag_rate_per_G_rel": 2.0,
+   "G_rel_at_fixed_kappa_J": 0.5
+  },
+  "0.9": {
+   "heat_per_G_rel": 1.9,
+   "drag_rate_per_G_rel": 10.000000000000002,
+   "G_rel_at_fixed_kappa_J": 0.09999999999999998
+  },
+  "1.0": {
+   "heat_per_G_rel": 2.0,
+   "drag_rate_per_G_rel": Infinity,
+   "G_rel_at_fixed_kappa_J": 0.0
+  }
+ },
+ "mc_two_spheres": {
+  "pairs_tau0.0_d2.05": {
+   "tau": 0.0,
+   "d": 2.05,
+   "F_over_FN": 1.000018137947959,
+   "err": 0.0007449431071131754,
+   "farfield_pred": 1.0,
+   "dev_sigma": 0.02434809824497324
+  },
+  "pairs_tau0.0_d2.5": {
+   "tau": 0.0,
+   "d": 2.5,
+   "F_over_FN": 0.9999666388017118,
+   "err": 0.0004626978077134466,
+   "farfield_pred": 1.0,
+   "dev_sigma": -0.07210148337009115
+  },
+  "pairs_tau0.0_d3.0": {
+   "tau": 0.0,
+   "d": 3.0,
+   "F_over_FN": 1.0000816825599295,
+   "err": 0.00034880769996515476,
+   "farfield_pred": 1.0,
+   "dev_sigma": 0.23417648159035317
+  },
+  "pairs_tau0.0_d5.0": {
+   "tau": 0.0,
+   "d": 5.0,
+   "F_over_FN": 1.0000280778685104,
+   "err": 0.00018789598111465405,
+   "farfield_pred": 1.0,
+   "dev_sigma": 0.1494330445168615
+  },
+  "pairs_tau0.0_d10.0": {
+   "tau": 0.0,
+   "d": 10.0,
+   "F_over_FN": 1.0001456053242337,
+   "err": 9.0537168972481e-05,
+   "farfield_pred": 1.0,
+   "dev_sigma": 1.6082380958691744
+  },
+  "pairs_tau0.0_d20.0": {
+   "tau": 0.0,
+   "d": 20.0,
+   "F_over_FN": 0.9999348824523987,
+   "err": 4.487723987838785e-05,
+   "farfield_pred": 1.0,
+   "dev_sigma": -1.451014986165863
+  },
+  "pairs_tau0.1_d2.05": {
+   "tau": 0.1,
+   "d": 2.05,
+   "F_over_FN": 0.8628195839401369,
+   "err": 0.0006343925947406718,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": 0.12280956952038198
+  },
+  "pairs_tau0.1_d2.5": {
+   "tau": 0.1,
+   "d": 2.5,
+   "F_over_FN": 0.8624652849113003,
+   "err": 0.00039861427266946745,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": -0.6933759434118931
+  },
+  "pairs_tau0.1_d3.0": {
+   "tau": 0.1,
+   "d": 3.0,
+   "F_over_FN": 0.8629897606401853,
+   "err": 0.00030276734340670364,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": 0.819395443127905
+  },
+  "pairs_tau0.1_d5.0": {
+   "tau": 0.1,
+   "d": 5.0,
+   "F_over_FN": 0.86259070302863,
+   "err": 0.00016691864478442705,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": -0.9044611537250689
+  },
+  "pairs_tau0.1_d10.0": {
+   "tau": 0.1,
+   "d": 10.0,
+   "F_over_FN": 0.8628694889696039,
+   "err": 8.838975905344152e-05,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": 1.4460330280654232
+  },
+  "pairs_tau0.1_d20.0": {
+   "tau": 0.1,
+   "d": 20.0,
+   "F_over_FN": 0.8627031926400942,
+   "err": 5.678717267733733e-05,
+   "farfield_pred": 0.8627416744586699,
+   "dev_sigma": -0.6776498417052499
+  },
+  "pairs_tau0.5_d2.05": {
+   "tau": 0.5,
+   "d": 2.05,
+   "F_over_FN": 0.49967792728982924,
+   "err": 0.0003844898620420758,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": -1.4625304794242064
+  },
+  "pairs_tau0.5_d2.5": {
+   "tau": 0.5,
+   "d": 2.5,
+   "F_over_FN": 0.5006105218343472,
+   "err": 0.000259083248923929,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": 1.4291406479950062
+  },
+  "pairs_tau0.5_d3.0": {
+   "tau": 0.5,
+   "d": 3.0,
+   "F_over_FN": 0.5000892375178823,
+   "err": 0.0002105872526215997,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": -0.7171275199856775
+  },
+  "pairs_tau0.5_d5.0": {
+   "tau": 0.5,
+   "d": 5.0,
+   "F_over_FN": 0.5001043834039545,
+   "err": 0.00015102595635720277,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": -0.8996601075616054
+  },
+  "pairs_tau0.5_d10.0": {
+   "tau": 0.5,
+   "d": 10.0,
+   "F_over_FN": 0.5002107393767794,
+   "err": 0.0001263650774472348,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": -0.233577630087759
+  },
+  "pairs_tau0.5_d20.0": {
+   "tau": 0.5,
+   "d": 20.0,
+   "F_over_FN": 0.5001712733779548,
+   "err": 0.00011994837507306841,
+   "farfield_pred": 0.5002402554320954,
+   "dev_sigma": -0.5750978627147733
+  },
+  "lines_tau0.0_d2.5": {
+   "tau": 0.0,
+   "d": 2.5,
+   "F_over_FN": 1.0003553154394786,
+   "err": 0.0013202043632041009,
+   "farfield_pred": 1.0
+  },
+  "lines_tau0.0_d3.0": {
+   "tau": 0.0,
+   "d": 3.0,
+   "F_over_FN": 0.9998778852713519,
+   "err": 0.0016166004029115127,
+   "farfield_pred": 1.0
+  },
+  "lines_tau0.1_d2.5": {
+   "tau": 0.1,
+   "d": 2.5,
+   "F_over_FN": 0.8619182447409265,
+   "err": 0.001125243197943924,
+   "farfield_pred": 0.8627416744586699
+  },
+  "lines_tau0.1_d3.0": {
+   "tau": 0.1,
+   "d": 3.0,
+   "F_over_FN": 0.8622003698841154,
+   "err": 0.0013798608366174033,
+   "farfield_pred": 0.8627416744586699
+  },
+  "lines_tau0.5_d2.5": {
+   "tau": 0.5,
+   "d": 2.5,
+   "F_over_FN": 0.49992978077373323,
+   "err": 0.0006288478618118469,
+   "farfield_pred": 0.5002402554320954
+  },
+  "lines_tau0.5_d3.0": {
+   "tau": 0.5,
+   "d": 3.0,
+   "F_over_FN": 0.5006007125259292,
+   "err": 0.0007731154986774576,
+   "farfield_pred": 0.5002402554320954
+  }
+ }
+}

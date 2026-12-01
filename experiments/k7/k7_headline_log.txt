@@ -1,0 +1,10 @@
+K7 headline: push or pull? (force in N for the stated 1 m set-up)
+Air refilling the evacuated cube outside air on a 1 m² hatch                     1.013e+05 N  push       outside air pushes (p₀ = 101 kPa); the vacuum side pushes 0
+Torricelli's column          weight of 10.35 m of water per m²               1.013e+05 N  push       held up by the outside air: 7.15 m at 700 hPa
+Two masses                   two 1 t masses, 1 m apart                       6.674e-05 N  attract    attraction between masses that are present
+Two currents                 1 A in two long wires 1 m apart, per metre      2.000e-07 N  attract    tension of field lines wrapping around both wires (∝ B²; 0 where B = 0)
+Casimir plates               gold plates 1 m apart, 20 °C, per m² (edges ignored)  2.738e-22 N  difference plate-formula value; walls + field; at 1 m almost all thermal field fluctuations (zero-point part 1.3e-27 N)  [range 1.936e-22 .. 3.872e-22]
+Cosmic void                  1 t at 1 m from the centre of an empty void     7.514e-34 N  relative   outward only relative to the Hubble flow: a missing inward pull (here 4× smaller than the dark-energy push)
+Dark energy in the cube      1 t at 1 m (relative acceleration × mass)       3.268e-33 N  repel      ρ + 3p/c² = −2 × (dark-energy density) < 0: pushes apart, never pulls in
+(Casimir zero-point part, ideal mirrors at T = 0: 1.300e-27 N; Lambda = 1.0909e-52 m^-2; rho_m = 2.688e-27 kg/m^3)
+A region with neither matter nor field exerts zero pressure and carries no stress; dark energy's uniform tension p = -rho_L c^2 = -5.253e-10 Pa is the same on both sides of every wall (no net pull).

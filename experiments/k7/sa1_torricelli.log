@@ -1,0 +1,24 @@
+==============================================================================
+K7.sa1 A1.4  Torricelli: the limit of 'suction' follows the outside air
+==============================================================================
+  1 atm (sea level)      p =  1013.2 hPa: water 20 C 10.351 m (with vapour pressure 10.112 m; rho = 1000: 10.332 m); mercury  760.0 mm (0 C) /  762.8 mm (20 C)
+  1000 hPa               p =  1000.0 hPa: water 20 C 10.215 m (with vapour pressure  9.977 m; rho = 1000: 10.197 m); mercury  750.1 mm (0 C) /  752.8 mm (20 C)
+  950 hPa (low)          p =   950.0 hPa: water 20 C  9.705 m (with vapour pressure  9.466 m; rho = 1000:  9.687 m); mercury  712.6 mm (0 C) /  715.1 mm (20 C)
+  1040 hPa (high)        p =  1040.0 hPa: water 20 C 10.624 m (with vapour pressure 10.385 m; rho = 1000: 10.605 m); mercury  780.1 mm (0 C) /  782.9 mm (20 C)
+  700 hPa                p =   700.0 hPa: water 20 C  7.151 m (with vapour pressure  6.912 m; rho = 1000:  7.138 m); mercury  525.0 mm (0 C) /  526.9 mm (20 C)
+  Everest, ISA 8849 m    p =   314.4 hPa: water 20 C  3.212 m (with vapour pressure  2.973 m; rho = 1000:  3.206 m); mercury  235.8 mm (0 C) /  236.7 mm (20 C)
+  700 hPa is the ISA pressure at 3012 m altitude
+
+  Galileo (Two New Sciences, 1638): pumps lift water at most 18 braccia = 10.5 m (braccio 0.5836 m, to verify); he read it as the fixed strength of the vacuum.
+  Torricelli (letter to Ricci, 11 June 1644): mercury stood 'a cubit and a quarter and an inch' ~ 755 mm (with braccio = cubit 0.5836 m; conversion to verify); water/mercury height ratio = density ratio 13.6
+  Perier, Puy de Dome, 19 Sept 1648 (values via a secondary source, to verify): garden of the Minimes 711.7 mm, summit 627.1 mm, difference 84.6 mm (3 pouces 1.5 lignes)
+     ISA, Hg at 0 C, base 400 m -> summit 1465 m: difference 87.7 mm
+     ISA, Hg at 0 C, base 450 m -> summit 1465 m: difference 83.4 mm
+     ISA, Hg at 0 C, base 550 m -> summit 1465 m: difference 74.8 mm
+     a fixed-strength 'pull of the void' would give a difference of 0 mm.
+  Magdeburg hemispheres, diameter 35.5 cm (sources disagree), perfect vacuum inside: the outside air pushes them together with 10.0 kN (weight of 1023 kg)
+  Magdeburg hemispheres, diameter 50.0 cm (sources disagree), perfect vacuum inside: the outside air pushes them together with 19.9 kN (weight of 2029 kg)
+
+  straw: a healthy adult's maximal inspiratory pressure is of order 100 cmH2O = 9.8 kPa (to verify) -> water rises about 1.00 m; the lungs lower the pressure in the mouth, the outside air pushes the drink up.
+  upturned glass + card (7 cm rim): the outside air could hold 390 N; the water weighs ~2.5 N (the card stays; do it over a sink).
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_torricelli.png

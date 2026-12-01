@@ -1,0 +1,122 @@
+{
+ "collisionless": {
+  "momentum_gain_real": 154.16160206459745,
+  "p0_t": 154.9,
+  "momentum_resid_rel": 0.0,
+  "sum_collisional_dp": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "energy_resid_rel": 0.0,
+  "per_molecule_identity_max": 0.0,
+  "ekin_identity_max": 0.0,
+  "front_n": 251,
+  "front_fraction_of_column": 0.000502,
+  "front_vx_mean": 3.159070897097519,
+  "front_vx0_mean": 3.159070897097519,
+  "front_P_initial_share": 1.0,
+  "front_P_from_collisions_share": 0.0,
+  "front_P_from_wall_share": 0.0,
+  "front_gain_from_partners_behind": NaN,
+  "front_gain_from_partners_ahead": NaN,
+  "front_KE_initial_share": 1.0,
+  "front_KE_from_collisions_share": 0.0,
+  "front_x0_median": -29.931426567612448,
+  "rest_KE_change_from_collisions": 0.0,
+  "front_KE_change_from_collisions": 0.0
+ },
+ "collisional": {
+  "momentum_gain_real": 154.1209129949974,
+  "p0_t": 154.9,
+  "momentum_resid_rel": 3.4617967370073815e-18,
+  "sum_collisional_dp": [
+   5.194759289395279e-09,
+   -8.525735673003965e-12,
+   -1.7208456881689926e-14
+  ],
+  "energy_resid_rel": 0.0,
+  "per_molecule_identity_max": 7.105427357601002e-14,
+  "ekin_identity_max": 2.1316282072803006e-14,
+  "front_n": 911,
+  "front_fraction_of_column": 0.001822,
+  "front_vx_mean": 3.3321089977766465,
+  "front_vx0_mean": 0.2943752195496536,
+  "front_P_initial_share": 0.08834501504784982,
+  "front_P_from_collisions_share": 0.9116549849521501,
+  "front_P_from_wall_share": 0.0,
+  "front_gain_from_partners_behind": 0.9364814507117566,
+  "front_gain_from_partners_ahead": 0.06351854928824335,
+  "front_KE_initial_share": 0.28642264349763863,
+  "front_KE_from_collisions_share": 0.7135773565023614,
+  "front_x0_median": -2.3699196315793642,
+  "rest_KE_change_from_collisions": -3962.725696107234,
+  "front_KE_change_from_collisions": 3962.725696107239
+ },
+ "fronts": {
+  "q": [
+   0.01,
+   0.001,
+   0.0001
+  ],
+  "euler": [
+   1.7350889359326482,
+   2.2886882359844307,
+   2.6
+  ],
+  "c0t": [
+   25.0,
+   50.0,
+   100.0,
+   200.0
+  ],
+  "collisionless": [
+   [
+    1.4247129538492198,
+    2.0810627237736044,
+    2.4764820377806687
+   ],
+   [
+    1.4243991338197757,
+    2.034152054386489,
+    2.5565999365191954
+   ],
+   [
+    1.4216756785999194,
+    2.088257821198904,
+    2.453021398913197
+   ],
+   [
+    1.4202367387997232,
+    2.0666384298114995,
+    2.5210190230410414
+   ]
+  ],
+  "collisional": [
+   [
+    1.6353786679131044,
+    2.3197050724721393,
+    2.782719076959111
+   ],
+   [
+    1.6862498837281306,
+    2.308120353471835,
+    2.7687229407331304
+   ],
+   [
+    1.718827603529076,
+    2.3754164780662106,
+    2.8055380529597476
+   ],
+   [
+    1.722133596881308,
+    2.4246040901814667,
+    2.88860189307196
+   ]
+  ]
+ },
+ "bulk_vs_euler": {
+  "max_rel_dev_density": 0.23765892381297704,
+  "max_dev_u_over_c0": 0.05931475934227491
+ }
+}

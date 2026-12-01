@@ -1,0 +1,21 @@
+==============================================================================
+K7.sa1 A4.2  Two coaxial loops: who pays for the attraction?
+==============================================================================
+  L1 = 4.111748e-06 H, L2 = 2.274472e-06 H (thin ring, uniform current; formula to verify)
+   z = 0.00 m: M = 4.180459644675e-07 H; Neumann integral 4.180459644675e-07 (rel 2.6e-15); mpmath 5.6e-16; dM/dz = -0.0000000000e+00 vs mpmath diff +0.0000000000e+00
+   z = 0.10 m: M = 3.746192493614e-07 H; Neumann integral 3.746192493614e-07 (rel 1.7e-15); mpmath 0.0e+00; dM/dz = -7.6290704327e-07 vs mpmath diff -7.6290704327e-07
+   z = 0.40 m: M = 1.537212131947e-07 H; Neumann integral 1.537212131947e-07 (rel 2.0e-15); mpmath 0.0e+00; dM/dz = -4.8955901339e-07 vs mpmath diff -4.8955901339e-07
+   z = 1.00 m: M = 2.932792263009e-08 H; Neumann integral 2.932792263009e-08 (rel 2.1e-14); mpmath 1.5e-14; dM/dz = -6.7807541302e-08 vs mpmath diff -6.7807541302e-08
+  attraction for parallel currents: F(z = 0.4) = I^2 dM/dz = -4.8956e-03 N (towards z = 0)
+  discrete gradient (a) constant currents, R = 0: 6000 steps of 2 ms; ledger residual 1.3e-14; mechanical = +dW to 2.8e-15; source - Joule = 2 dW to 5.6e-15
+     at the largest swing (t = 2.61 s, z = +0.0001 m): dW_field = +2.643247 mJ, KE = 2.643247 mJ, source = +5.286494 mJ, Joule = 0.000000 mJ
+  discrete gradient (a') constant currents, R = 1e-4 Ohm: 6000 steps of 2 ms; ledger residual 5.5e-14; mechanical = +dW to 2.8e-15; source - Joule = 2 dW to 5.0e-10
+     at the largest swing (t = 2.61 s, z = +0.0001 m): dW_field = +2.643247 mJ, KE = 2.643247 mJ, source = +5217.286494 mJ, Joule = 5212.000000 mJ
+  discrete gradient (b) constant fluxes (superconducting): 6000 steps of 2 ms; ledger residual 1.8e-14; mechanical = -dW to 1.7e-22
+     at the largest swing (t = 2.64 s, z = -0.0001 m): dW_field = -2.431979 mJ, KE = 2.431979 mJ, source = +0.000000 mJ, Joule = 0.000000 mJ
+  DOP853 (a) constant currents: |source - (dW + KE + Joule)| = 6.0e-13 of the largest term; |int(source - Joule) - (dW + KE)| = 1.2e-12 of max(|dW|, KE) (2903 rhs)
+  DOP853 (b) constant fluxes: |source - (dW + KE + Joule)| = 4.4e-12 of the largest term; |int(source - Joule) - (dW + KE)| = 4.4e-12 of max(|dW|, KE) (2144 rhs), flux drift 4.0e-13
+  DOP853 (c) voltage sources + R = 1e-4 Ohm: |source - (dW + KE + Joule)| = 1.6e-15 of the largest term; |int(source - Joule) - (dW + KE)| = 3.6e-13 of max(|dW|, KE) (14642 rhs)
+     (c) after 12 s: source 23998.0940 mJ = field +0.9018 + kinetic 0.9694 + Joule 23996.2228 mJ; (source - steady R I0^2 t) = -1.9060 mJ, (Joule - steady) = -3.7772 mJ
+     (c) at the largest field change (t = 7.85 s): dW = +2.6416 mJ, KE = 2.5915 mJ; electrical input net of heat (source - Joule) = +5.2331 mJ = 1.9810 dW; currents 100.028 / 100.046 A (L/R = 41 / 23 ms)
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_loops_ledger.png

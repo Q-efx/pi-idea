@@ -1,0 +1,226 @@
+{
+ "crossovers": {
+  "sphere_Au_drude_R1cm": {
+   "d_x_um": 0.2014195154697176,
+   "M_kg": 0.08084365095237736,
+   "F_grav_N": 1.0905298785190889e-09,
+   "d_x_ideal_T0_um": 0.23198441293675595,
+   "d_over_R": 2.014195154697176e-05
+  },
+  "sphere_Au_drude_R0.5cm": {
+   "d_x_um": 0.4203743671289471,
+   "M_kg": 0.01010545636904717,
+   "F_grav_N": 6.815811740744305e-11,
+   "d_x_ideal_T0_um": 0.46396882587351185,
+   "d_over_R": 8.407487342578941e-05
+  },
+  "sphere_Au_plasma_R1cm": {
+   "d_x_um": 0.20558420158816187,
+   "M_kg": 0.08084365095237736,
+   "F_grav_N": 1.0905298785190889e-09,
+   "d_x_ideal_T0_um": 0.23198441293675595,
+   "d_over_R": 2.0558420158816188e-05
+  },
+  "sphere_Au_plasma_R0.5cm": {
+   "d_x_um": 0.43656854132976014,
+   "M_kg": 0.01010545636904717,
+   "F_grav_N": 6.815811740744305e-11,
+   "d_x_ideal_T0_um": 0.46396882587351185,
+   "d_over_R": 8.731370826595203e-05
+  },
+  "sphere_Al_drude_R1cm": {
+   "d_x_um": 0.7873065641977011,
+   "M_kg": 0.011309733552923256,
+   "F_grav_N": 2.134275501195779e-11,
+   "d_x_ideal_T0_um": 0.8608374826172549,
+   "d_over_R": 7.87306564197701e-05
+  },
+  "sphere_Al_drude_R0.5cm": {
+   "d_x_um": 1.5354369869974511,
+   "M_kg": 0.001413716694115407,
+   "F_grav_N": 1.3339221882473618e-12,
+   "d_x_ideal_T0_um": 1.7216749652345096,
+   "d_over_R": 0.0003070873973994902
+  },
+  "sphere_Al_plasma_R1cm": {
+   "d_x_um": 0.8433265510593564,
+   "M_kg": 0.011309733552923256,
+   "F_grav_N": 2.134275501195779e-11,
+   "d_x_ideal_T0_um": 0.8608374826172549,
+   "d_over_R": 8.433265510593564e-05
+  },
+  "sphere_Al_plasma_R0.5cm": {
+   "d_x_um": 1.7687034917482503,
+   "M_kg": 0.001413716694115407,
+   "F_grav_N": 1.3339221882473618e-12,
+   "d_x_ideal_T0_um": 1.7216749652345096,
+   "d_over_R": 0.00035374069834965004
+  },
+  "sphere_Si_dielectric_R1cm": {
+   "d_x_um": 0.643363399415219,
+   "M_kg": 0.009759881177152293,
+   "F_grav_N": 1.58940579814016e-11,
+   "d_x_ideal_T0_um": 0.9497144900934616,
+   "d_over_R": 6.43363399415219e-05
+  },
+  "sphere_Si_dielectric_R0.5cm": {
+   "d_x_um": 1.3199424717427493,
+   "M_kg": 0.0012199851471440366,
+   "F_grav_N": 9.933786238376e-13,
+   "d_x_ideal_T0_um": 1.899428980186923,
+   "d_over_R": 0.00026398849434854983
+  },
+  "plate_Au_drude": {
+   "d_x_um": 10.739423800483996,
+   "P_grav_Pa": 1.5620689868014537e-07,
+   "d_x_ideal_T0_um": 9.551493608613264
+  },
+  "plate_Au_plasma": {
+   "d_x_um": 13.508899101413169,
+   "P_grav_Pa": 1.5620689868014537e-07,
+   "d_x_ideal_T0_um": 9.551493608613264
+  },
+  "plate_Al_drude": {
+   "d_x_um": 39.85116144922392,
+   "P_grav_Pa": 3.0571244634171653e-09,
+   "d_x_ideal_T0_um": 25.536893296930767
+  },
+  "plate_Al_plasma": {
+   "d_x_um": 50.1921700341676,
+   "P_grav_Pa": 3.0571244634171653e-09,
+   "d_x_ideal_T0_um": 25.536893296930767
+  },
+  "plate_Si_dielectric": {
+   "d_x_um": 38.3388317487311,
+   "P_grav_Pa": 2.2766561041763306e-09,
+   "d_x_ideal_T0_um": 27.489825523193794
+  }
+ },
+ "eotvos_classical_limit": {
+  "Drude": 0.21225122458343662,
+  "plasma": 0.8488882945737978
+ },
+ "eotvos_rows": [
+  {
+   "d": 1e-08,
+   "eta_Si_drude": 0.013478992990044106,
+   "eta_Al_drude": 0.10079678547749822,
+   "eta_Si_sphere_drude": 0.6607006089686884,
+   "PAuSi_over_PAuAu_drude": 1.013570450996974,
+   "eta_Si_plasma": 0.01138091112345052,
+   "eta_Al_plasma": 0.10109950557625723,
+   "eta_Si_sphere_plasma": 0.6578496593603994,
+   "PAuSi_over_PAuAu_plasma": 1.0114460443300684
+  },
+  {
+   "d": 3.162277660168379e-08,
+   "eta_Si_drude": 0.0804303122293437,
+   "eta_Al_drude": 0.08493468965022152,
+   "eta_Si_sphere_drude": 0.5458700077615078,
+   "PAuSi_over_PAuAu_drude": 0.9226791575218337,
+   "eta_Si_plasma": 0.08573388360653181,
+   "eta_Al_plasma": 0.0858724417839742,
+   "eta_Si_sphere_plasma": 0.5370938004926005,
+   "PAuSi_over_PAuAu_plasma": 0.9177901991424854
+  },
+  {
+   "d": 1e-07,
+   "eta_Si_drude": 0.28079721126332285,
+   "eta_Al_drude": 0.06210219390300366,
+   "eta_Si_sphere_drude": 0.3507839404801911,
+   "PAuSi_over_PAuAu_drude": 0.7537727511445083,
+   "eta_Si_plasma": 0.29869410999685375,
+   "eta_Al_plasma": 0.06358747117632171,
+   "eta_Si_sphere_plasma": 0.3235376938006794,
+   "PAuSi_over_PAuAu_plasma": 0.7401184362044042
+  },
+  {
+   "d": 3.162277660168379e-07,
+   "eta_Si_drude": 0.4671438312636336,
+   "eta_Al_drude": 0.030493631621935677,
+   "eta_Si_sphere_drude": 0.20911768734543532,
+   "PAuSi_over_PAuAu_drude": 0.621307987524692,
+   "eta_Si_plasma": 0.516404383760582,
+   "eta_Al_plasma": 0.03163127780360877,
+   "eta_Si_sphere_plasma": 0.13078896923392708,
+   "PAuSi_over_PAuAu_plasma": 0.5895696358715975
+  },
+  {
+   "d": 1e-06,
+   "eta_Si_drude": 0.48691697110817617,
+   "eta_Al_drude": 0.010928156250289693,
+   "eta_Si_sphere_drude": 0.24987910391252025,
+   "PAuSi_over_PAuAu_drude": 0.6084171874132133,
+   "eta_Si_plasma": 0.6366477511444734,
+   "eta_Al_plasma": 0.011701442435513522,
+   "eta_Si_sphere_plasma": 0.0028547841932328602,
+   "PAuSi_over_PAuAu_plasma": 0.5170778873528877
+  },
+  {
+   "d": 3.162277660168379e-06,
+   "eta_Si_drude": 0.29458012324091365,
+   "eta_Al_drude": 0.0020878661787935996,
+   "eta_Si_sphere_drude": 0.45215440488337316,
+   "PAuSi_over_PAuAu_drude": 0.7432383203731039,
+   "eta_Si_plasma": 0.7840097388336903,
+   "eta_Al_plasma": 0.0031329604304591646,
+   "eta_Si_sphere_plasma": 0.1660661413488691,
+   "PAuSi_over_PAuAu_plasma": 0.4367765831436087
+  },
+  {
+   "d": 9.999999999999999e-06,
+   "eta_Si_drude": 0.21226479434624415,
+   "eta_Al_drude": 3.4459238424111376e-07,
+   "eta_Si_sphere_drude": 0.48201771066227544,
+   "PAuSi_over_PAuAu_drude": 0.8081018195573,
+   "eta_Si_plasma": 0.8435099297449032,
+   "eta_Al_plasma": 0.0007077414553785517,
+   "eta_Si_sphere_plasma": 0.19645327460031334,
+   "PAuSi_over_PAuAu_plasma": 0.40671216166945046
+  },
+  {
+   "d": 3.1622776601683795e-05,
+   "eta_Si_drude": 0.21225122458343693,
+   "eta_Al_drude": 0.0,
+   "eta_Si_sphere_drude": 0.48201921908026885,
+   "PAuSi_over_PAuAu_drude": 0.8081129103016739,
+   "eta_Si_plasma": 0.8471852080995993,
+   "eta_Al_plasma": 0.00022534783406922743,
+   "eta_Si_sphere_plasma": 0.1994063012935994,
+   "PAuSi_over_PAuAu_plasma": 0.4048963125478816
+  },
+  {
+   "d": 0.0001,
+   "eta_Si_drude": 0.21225122458343684,
+   "eta_Al_drude": 0.0,
+   "eta_Si_sphere_drude": 0.48201921908026885,
+   "PAuSi_over_PAuAu_drude": 0.8081129103016739,
+   "eta_Si_plasma": 0.8483492549951661,
+   "eta_Al_plasma": 7.142119898405126e-05,
+   "eta_Si_sphere_plasma": 0.20034328763028994,
+   "PAuSi_over_PAuAu_plasma": 0.40432216765032497
+  },
+  {
+   "d": 0.00031622776601683794,
+   "eta_Si_drude": 0.21225122458343676,
+   "eta_Al_drude": 0.0,
+   "eta_Si_sphere_drude": 0.4820192190802689,
+   "PAuSi_over_PAuAu_drude": 0.808112910301674,
+   "eta_Si_plasma": 0.8487177876557337,
+   "eta_Al_plasma": 2.2601382845091054e-05,
+   "eta_Si_sphere_plasma": 0.20063994016399167,
+   "PAuSi_over_PAuAu_plasma": 0.4041404934293892
+  },
+  {
+   "d": 0.001,
+   "eta_Si_drude": 0.2122512245834369,
+   "eta_Al_drude": 0.0,
+   "eta_Si_sphere_drude": 0.48201921908026885,
+   "PAuSi_over_PAuAu_drude": 0.8081129103016739,
+   "eta_Si_plasma": 0.8488343707883306,
+   "eta_Al_plasma": 7.148787133128488e-06,
+   "eta_Si_sphere_plasma": 0.20073378510286413,
+   "PAuSi_over_PAuAu_plasma": 0.40408303164817483
+  }
+ ]
+}

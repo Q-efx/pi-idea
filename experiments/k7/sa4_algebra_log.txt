@@ -1,0 +1,23 @@
+1. [H, Sigma.pi] with non-commuting pi_x, pi_y, pi_z (3D, any static A):
+   all word coefficients vanish: True
+   identity used: alpha_i = gamma5 Sigma_i, gamma5 and beta commute with Sigma_j: True True True
+   with a potential V(x): surviving words [('V', 'px'), ('V', 'py'), ('V', 'pz'), ('px', 'V'), ('py', 'V'), ('pz', 'V')] (i.e. Sigma.[V, pi] = i Sigma.grad V != 0)
+   with a Pauli term beta Sigma_z B_z: surviving words [('Bz', 'px'), ('Bz', 'py'), ('Bz', 'pz'), ('px', 'Bz'), ('py', 'Bz'), ('pz', 'Bz')]
+2. [H_2D, beta Sigma_z] (H_2D = alpha_x pi_x + alpha_y pi_y + beta):
+   2D: True    3D (with alpha_z pi_z): False
+   beta(Sigma x pi)_z == i bSz Sigma.pi : True   commutes with H_2D: True
+3. Landau-level blocks (q = -1, pi_x = sqrt(b/2)(a + a^+), pi_y = i sqrt(b/2)(a - a^+)):
+   block A (n, down) eigenvalues: [-h - sqrt(2*b*n + 1), -h + sqrt(2*b*n + 1)]
+   block B (n, up)   eigenvalues: [h - sqrt(2*b*n + 2*b + 1), h + sqrt(2*b*n + 2*b + 1)]
+   blocks closed under H (explicit Fock action, b = 0.037): max residual 1.1e-16
+   => E(n, down) = sqrt(1+2bn) - h, E(n, up) = sqrt(1+2b(n+1)) + h; at h = 0, E(n, up) = E(n+1, down)
+   spin step  E(n,up) - E(n,down) = sqrt(1+2b(n+1)) - sqrt(1+2bn) + 2h
+   orbit step E(n+1,s) - E(n,s)  = sqrt(1+2b(n+1)) - sqrt(1+2bn)   (s = down)
+   spin step - orbit step = 2*h  (= a b with h = a b / 2)
+   orbit step * (E_n + E_n+1)/2 = b  (i.e. omega = eB / E_mean exactly)
+4. Pauli rotation of Sigma.pi (uniform B, 2D):
+   exp(i th bSz) Sigma.pi exp(-i th bSz) == cos(2th) Sigma.pi + sin(2th) beta(Sigma x pi)_z : True
+   exp(i th bSz) Sigma.pi exp(-i th bSz) == cos(2th) Sigma.pi - sin(2th) beta(Sigma x pi)_z : False
+   Heisenberg picture with the Pauli factor exp(-i h t bSz): theta = h t, h = a b/2 (q = -1), so
+   <Sigma.pi>(t) = cos(a b t) <Sigma.pi>_0 + sin(a b t) <beta(Sigma x pi)_z>_0
+   (both brackets are constants of H_D, see 1 and 2), i.e. omega_a = a b = a eB/m EXACTLY in 2D.

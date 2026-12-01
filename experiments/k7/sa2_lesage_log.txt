@@ -1,0 +1,46 @@
+dimension check: G=kappa^2 J*sr True, P/m [W/kg] True, drag rate [1/s] True
+drag check (Galilean corpuscles): <|u|u_z>/(w^2 beta) = -1.333333  (expect -4/3 = -1.333333)
+drag check (massless, exact Lorentz): F'/(sigma I beta/c) = -16.755161  (expect -16pi/3 = -16.755161)
+Earth 3-layer: mantle rho = 4448 kg/m^3, mass check 5.9720e+24 kg
+Earth (3-layer) : Sigma_centre = 1.065e+11 kg/m^2, Sigma-weighted <Sigma> = 6.150e+10, 1 - m_eff/m = kappa*3.075e+10; m_eff/m at kappa=[1e-12, 1e-11, 3e-11]: [np.float64(0.969988), np.float64(0.754744), np.float64(0.487157)]
+Earth (uniform) : Sigma_centre = 7.025e+10 kg/m^2, Sigma-weighted <Sigma> = 5.269e+10, 1 - m_eff/m = kappa*2.634e+10; m_eff/m at kappa=[1e-12, 1e-11, 3e-11]: [np.float64(0.974143), np.float64(0.779479), np.float64(0.512298)]
+Moon (uniform)  : Sigma_centre = 1.161e+10 kg/m^2, Sigma-weighted <Sigma> = 8.710e+09, 1 - m_eff/m = kappa*4.355e+09; m_eff/m at kappa=[1e-12, 1e-11, 3e-11]: [np.float64(0.995658), np.float64(0.957767), np.float64(0.880657)]
+Earth-Moon self-shielding difference: Delta(m_G/m_I) = -kappa * 2.639e+10 kg/m^2
+  kappa bound  opacity: kappa*Sigma_centre(Earth) = 1                        : 9.39e-12 m^2/kg
+  kappa bound  Laplace (via Poincare 1908): <= 1e-7 through Earth            : 9.39e-19 m^2/kg
+  kappa bound  lab G experiment (Unnikrishnan & Gillies 2000)                : 4.30e-15 m^2/kg
+  kappa bound  LLR eclipse shielding (Eckhardt 1990)                         : 1.00e-22 m^2/kg
+  kappa bound  LLR equivalence principle Earth-Moon (this work, from WTB 2012): 1.29e-23 m^2/kg
+Earth heat per kg P_max = 7.870e-12 W/kg; required tau_d >= 9.140e+09 yr
+heat AND drag window opens only for kappa >= kappa* = 1.311e+05 m^2/kg
+[kappa = 9.39e-12 (opacity)] massless: P/m = 2.68e+10 W/kg (3.4e+21 x Earth), orbit decay 3.99e-02 yr; drag-OK needs w >= 3.43e+19 m/s = 1.1e+11 c -> P/m = 1.53e+21 W/kg (1.9e+32 x Earth); heat-OK needs w <= 1.76e-13 m/s -> orbit decays in 2.3e-23 yr; combined shortfall (heat x drag) = 1.9e+32
+[kappa = 1.00e-22 (Eckhardt)] massless: P/m = 2.51e+21 W/kg (3.2e+32 x Earth), orbit decay 4.25e-13 yr; drag-OK needs w >= 3.23e+30 m/s = 1.1e+22 c -> P/m = 1.35e+43 W/kg (1.7e+54 x Earth); heat-OK needs w <= 1.88e-24 m/s -> orbit decays in 2.7e-45 yr; combined shortfall (heat x drag) = 1.7e+54
+[kappa = 1.29e-23 (LLR-EP)] massless: P/m = 1.95e+22 W/kg (2.5e+33 x Earth), orbit decay 5.47e-14 yr; drag-OK needs w >= 2.50e+31 m/s = 8.4e+22 c -> P/m = 8.15e+44 W/kg (1.0e+56 x Earth); heat-OK needs w <= 2.42e-25 m/s -> orbit decays in 4.4e-47 yr; combined shortfall (heat x drag) = 1.0e+56
+Poincare's w = 24e17 c with Laplace's kappa = 9.4e-19: P/m = 3.2e+35 W/kg (~3e+32 K/s at c_p = 1 kJ/kg/K; Poincare wrote 1e26 deg/s), orbit decay 9.6e+09 yr
+massless flux at opacity bound: drag on Earth 1.18e-02 m/s^2 = 1.99e+00 x the Sun's pull
+partly elastic (re-emission at beta*w): heating per unit G x(1+beta), drag rate per unit G x1/(1-beta), G x(1-beta); beta=1 (elastic) gives G=0. Full absorption is the strongest version.
+MC pairs  tau=0.00 d= 2.05R: F/F_N = 1.00002 +- 0.00074; far-field (m_eff/m)^2 = 1.00000; diff = +0.00% (+0.0 sigma)
+MC pairs  tau=0.00 d= 2.50R: F/F_N = 0.99997 +- 0.00046; far-field (m_eff/m)^2 = 1.00000; diff = -0.00% (-0.1 sigma)
+MC pairs  tau=0.00 d= 3.00R: F/F_N = 1.00008 +- 0.00035; far-field (m_eff/m)^2 = 1.00000; diff = +0.01% (+0.2 sigma)
+MC pairs  tau=0.00 d= 5.00R: F/F_N = 1.00003 +- 0.00019; far-field (m_eff/m)^2 = 1.00000; diff = +0.00% (+0.1 sigma)
+MC pairs  tau=0.00 d=10.00R: F/F_N = 1.00015 +- 0.00009; far-field (m_eff/m)^2 = 1.00000; diff = +0.01% (+1.6 sigma)
+MC pairs  tau=0.00 d=20.00R: F/F_N = 0.99993 +- 0.00004; far-field (m_eff/m)^2 = 1.00000; diff = -0.01% (-1.5 sigma)
+MC pairs  tau=0.10 d= 2.05R: F/F_N = 0.86282 +- 0.00063; far-field (m_eff/m)^2 = 0.86274; diff = +0.01% (+0.1 sigma)
+MC pairs  tau=0.10 d= 2.50R: F/F_N = 0.86247 +- 0.00040; far-field (m_eff/m)^2 = 0.86274; diff = -0.03% (-0.7 sigma)
+MC pairs  tau=0.10 d= 3.00R: F/F_N = 0.86299 +- 0.00030; far-field (m_eff/m)^2 = 0.86274; diff = +0.03% (+0.8 sigma)
+MC pairs  tau=0.10 d= 5.00R: F/F_N = 0.86259 +- 0.00017; far-field (m_eff/m)^2 = 0.86274; diff = -0.02% (-0.9 sigma)
+MC pairs  tau=0.10 d=10.00R: F/F_N = 0.86287 +- 0.00009; far-field (m_eff/m)^2 = 0.86274; diff = +0.01% (+1.4 sigma)
+MC pairs  tau=0.10 d=20.00R: F/F_N = 0.86270 +- 0.00006; far-field (m_eff/m)^2 = 0.86274; diff = -0.00% (-0.7 sigma)
+MC pairs  tau=0.50 d= 2.05R: F/F_N = 0.49968 +- 0.00038; far-field (m_eff/m)^2 = 0.50024; diff = -0.11% (-1.5 sigma)
+MC pairs  tau=0.50 d= 2.50R: F/F_N = 0.50061 +- 0.00026; far-field (m_eff/m)^2 = 0.50024; diff = +0.07% (+1.4 sigma)
+MC pairs  tau=0.50 d= 3.00R: F/F_N = 0.50009 +- 0.00021; far-field (m_eff/m)^2 = 0.50024; diff = -0.03% (-0.7 sigma)
+MC pairs  tau=0.50 d= 5.00R: F/F_N = 0.50010 +- 0.00015; far-field (m_eff/m)^2 = 0.50024; diff = -0.03% (-0.9 sigma)
+MC pairs  tau=0.50 d=10.00R: F/F_N = 0.50021 +- 0.00013; far-field (m_eff/m)^2 = 0.50024; diff = -0.01% (-0.2 sigma)
+MC pairs  tau=0.50 d=20.00R: F/F_N = 0.50017 +- 0.00012; far-field (m_eff/m)^2 = 0.50024; diff = -0.01% (-0.6 sigma)
+MC lines  tau=0.00 d= 2.50R: F/F_N = 1.00036 +- 0.00132; far-field (m_eff/m)^2 = 1.00000
+MC lines  tau=0.00 d= 3.00R: F/F_N = 0.99988 +- 0.00162; far-field (m_eff/m)^2 = 1.00000
+MC lines  tau=0.10 d= 2.50R: F/F_N = 0.86192 +- 0.00113; far-field (m_eff/m)^2 = 0.86274
+MC lines  tau=0.10 d= 3.00R: F/F_N = 0.86220 +- 0.00138; far-field (m_eff/m)^2 = 0.86274
+MC lines  tau=0.50 d= 2.50R: F/F_N = 0.49993 +- 0.00063; far-field (m_eff/m)^2 = 0.50024
+MC lines  tau=0.50 d= 3.00R: F/F_N = 0.50060 +- 0.00077; far-field (m_eff/m)^2 = 0.50024
+m_eff/m (uniform sphere, kappa rho R = tau): tau=0.0: 1.000000, tau=0.1: 0.928839, tau=0.5: 0.707277; first order 1 - 3 tau/4: 1.0000, 0.9250, 0.6250

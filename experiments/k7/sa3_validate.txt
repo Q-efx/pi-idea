@@ -1,0 +1,80 @@
+K7.sa3 validation of the Lifshitz code  (T = 293 K unless stated; P < 0 = attraction)
+constants: hbar = 1.054571818e-34 J s, c = 299792458.0 m/s, k_B = 1.380649000e-23 J/K, 1 eV = 1.519267e+15 rad/s
+lambda_T = hbar c/(k_B T) = 7.8153 um at T = 293.0 K
+
+V1  ideal metal, T = 0, 2D (y,u) quadrature vs closed form
+  d =  0.10 um  rule leg16    P/P_id - 1 = +2.22e-16   F/F_id - 1 = -9.59e-10
+  d =  0.10 um  rule lag120   P/P_id - 1 = +1.71e-13   F/F_id - 1 = -8.74e-08
+  d =  1.00 um  rule leg16    P/P_id - 1 = +0.00e+00   F/F_id - 1 = -9.59e-10
+  d =  1.00 um  rule lag120   P/P_id - 1 = +1.71e-13   F/F_id - 1 = -8.74e-08
+  d = 10.00 um  rule leg16    P/P_id - 1 = +0.00e+00   F/F_id - 1 = -9.59e-10
+  d = 10.00 um  rule lag120   P/P_id - 1 = +1.71e-13   F/F_id - 1 = -8.74e-08
+  -P d^4/(hbar c) = 0.041123351671   pi^2/240 = 0.041123351671
+
+V2  ideal metal at T = 293 K: Matsubara+quadrature vs independent double sum; asymptotics
+     d[um]   P_quad [Pa]          P_doublesum [Pa]     rel.diff    P/P_id(T=0)   lowT-asym rel   highT-asym rel
+      0.05  -2.080201255778e+02  -2.080201255778e+02  -1.1e-16     1.000000   +0.00e+00      +6.62e+01
+      0.10  -1.300125959110e+01  -1.300125959110e+01  -4.4e-16     1.000000   -2.22e-16      +3.26e+01
+      0.30  -1.605112133828e-01  -1.605112133828e-01  -3.3e-16     1.000012   -3.33e-16      +1.02e+01
+      1.00  -1.301984434248e-03  -1.301984434248e-03  -2.2e-16     1.001430   -2.12e-10      +2.36e+00
+      2.00  -8.310911734988e-05  -8.310911734988e-05  -1.1e-16     1.022782   -8.91e-05      +7.18e-01
+      3.00  -1.777809154268e-05  -1.777809154268e-05  +0.0e+00     1.107605   -7.34e-03      +2.40e-01
+      7.81  -8.127327437215e-07  -8.127327437215e-07  +2.2e-16     2.325769   -6.32e-01      +5.41e-04
+     10.00  -3.869697887179e-07  -3.869697887179e-07  +2.2e-16     2.976403   -8.05e-01      +2.53e-05
+     30.00  -1.433185157082e-08  -1.433185157082e-08  +0.0e+00     8.928982   -9.92e-01      +0.00e+00
+    100.00  -3.869599924122e-10  -3.869599924122e-10  +0.0e+00    29.763274   -1.00e+00      +2.22e-16
+
+V3  T -> 0 (Matsubara sum -> integral), d = 1 um.  P(T)/P(T=0) - 1
+   T=0 integral  ideal  : P = -1.3001257732e-03 Pa   P/P_id = 1.00000000
+   T=0 integral  plasma : P = -1.1619721278e-03 Pa   P/P_id = 0.89373825
+   T=0 integral  drude  : P = -1.1411473616e-03 Pa   P/P_id = 0.87772074
+   T =  293.0 K: ideal +1.430e-03   plasma +2.078e-03   drude -1.351e-01    [ideal low-T theory (16/3)(d/lT)^4 = 1.430e-03]
+   T =   30.0 K: ideal +1.571e-07   plasma +6.891e-07   drude -1.086e-02    [ideal low-T theory (16/3)(d/lT)^4 = 1.571e-07]
+   T =    3.0 K: ideal +1.571e-11   plasma +5.311e-10   drude -5.346e-04    [ideal low-T theory (16/3)(d/lT)^4 = 1.571e-11]
+   T =    1.0 K: ideal +1.941e-13   plasma +2.243e-11   drude -9.834e-05    [ideal low-T theory (16/3)(d/lT)^4 = 1.940e-13]
+   T =    0.3 K: ideal +1.554e-15   plasma +6.213e-12   drude -1.212e-05    [ideal low-T theory (16/3)(d/lT)^4 = 1.571e-15]
+   (Drude: the TE n=0 term is absent at any T > 0 but present in the T=0 integral -> deviation ~ T;
+    it only disappears when xi_1 << gamma (c/(omega_p d))^2, i.e. at T ~ mK. Known 'Drude anomaly', to verify.)
+
+V4  plasma model T = 0 vs small-delta expansion 1 - 16 delta/(3d) + 24 delta^2/d^2 (delta = c/omega_p;
+    expansion recalled from memory, literature source to verify)
+    delta = c/omega_p = 21.925 nm
+   d =   1.0 um: P/P_id = 0.893738246   expansion = 0.894602660   diff = -8.64e-04  (x^3 = 1.1e-05)
+   d =   3.0 um: P/P_id = 0.962270410   expansion = 0.962303738   diff = -3.33e-05  (x^3 = 3.9e-07)
+   d =  10.0 um: P/P_id = 0.988421008   expansion = 0.988421921   diff = -9.13e-07  (x^3 = 1.1e-08)
+   d =  30.0 um: P/P_id = 0.996114968   expansion = 0.996115002   diff = -3.39e-08  (x^3 = 3.9e-10)
+
+V5  convergence at T = 293 K (relative change vs the reference ycut=80, leg16)
+   drude  d =  0.01 um  n_max =  4977  P = -1.0252366724e+04 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +2.1e-11  lag120: +1.0e-08
+   drude  d =  0.10 um  n_max =   499  P = -5.6334915751e+00 Pa | ycut 60: +0.0e+00  ycut 100: +2.2e-16 | leg24: +0.0e+00  lag120: +1.7e-11
+   drude  d =  1.00 um  n_max =    51  P = -9.8695617380e-04 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +0.0e+00  lag120: +1.3e-13
+   drude  d = 10.00 um  n_max =     6  P = -1.9348905577e-07 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +0.0e+00  lag120: +2.0e-13
+   plasma d =  0.01 um  n_max =  4977  P = -1.0293959342e+04 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +2.5e-11  lag120: -2.0e-09
+   plasma d =  0.10 um  n_max =   499  P = -5.7524327775e+00 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +0.0e+00  lag120: +1.4e-11
+   plasma d =  1.00 um  n_max =    51  P = -1.1643864555e-03 Pa | ycut 60: +0.0e+00  ycut 100: +2.2e-16 | leg24: +2.2e-16  lag120: +1.4e-13
+   plasma d = 10.00 um  n_max =     6  P = -3.8444603311e-07 Pa | ycut 60: +0.0e+00  ycut 100: +0.0e+00 | leg24: +0.0e+00  lag120: +2.0e-13
+
+V6  P = -dF/dd (central difference, h = 1e-4 d)
+   drude  d =  0.10 um: -dF/dd / P - 1 = +5.0e-08
+   drude  d =  1.00 um: -dF/dd / P - 1 = +1.7e-07
+   drude  d = 10.00 um: -dF/dd / P - 1 = +7.3e-07
+   plasma d =  0.10 um: -dF/dd / P - 1 = +7.3e-08
+   plasma d =  1.00 um: -dF/dd / P - 1 = +2.7e-07
+   plasma d = 10.00 um: -dF/dd / P - 1 = +7.3e-07
+
+V7  dimensions (sympy.physics.units)
+   hbar c / d^4             -> 3.16153e-26*pascal
+   k_B T / d^3              -> 1.38065e-23*pascal
+   k_B T / d^2              -> 1.38065e-23*joule/meter**2
+   (k_B T)^4/(hbar c)^3     -> 1.14985e-15*pascal
+   G (kg/m^2)^2             -> 6.6743e-11*pascal
+   G kg^2 / m^2             -> 6.6743e-11*newton
+   R * F_pp (m * J/m^2)     -> newton
+
+V8  medium in the gap: ideal walls + non-dispersive eps_3 at low T -> P_id/sqrt(eps_3)
+    (light in the gap moves at c/n; T = 1 K, d = 1 um); symmetry P(1,2) = P(2,1) for Au/Si
+    eps_3 = 2.25: P/P_id = 0.6666666667   1/sqrt(eps_3) = 0.6666666667
+    eps_3 = 4.0: P/P_id = 0.5000000000   1/sqrt(eps_3) = 0.5000000000
+    Au/Si vs Si/Au at 1 um, 293 K: rel. diff = +0.0e+00
+
+runtime 1.4 s

@@ -1,0 +1,7 @@
+  [b0.02_p0.2_a0.0] Grid2D(N=160, L=160.00, dx=1.0000) cheb done in 32.3 s (neg weight 4.5e-28, edge 7e-15)
+  b0.02_p0.2_a0.0: Theta slope = -0.0000000000 vs a b = 0.0000000000 (rel -1.1e-18); Sigma-pi drift +0.000182, S_up-pi +0.000185; spin/orbit = 1.00946 (BMT 1 + a gamma_orb = 1.00000, gamma_orb = 1.03744); max dev vs LL 7.6e-14
+  [b0.02_p0.2_a-0.5] Grid2D(N=160, L=160.00, dx=1.0000) cheb done in 31.0 s (neg weight 1.5e-28, edge 7e-15)
+  b0.02_p0.2_a-0.5: Theta slope = -0.0100000000 vs a b = -0.0100000000 (rel +0.0e+00); Sigma-pi drift -0.009816, S_up-pi -0.009815; spin/orbit = 0.49082 (BMT 1 + a gamma_orb = 0.48128, gamma_orb = 1.03744); max dev vs LL 2.3e-12
+  [b0.02_p0.2_a0.05] Grid2D(N=160, L=160.00, dx=1.0000) cheb done in 30.6 s (neg weight 2.9e-28, edge 7e-15)
+  b0.02_p0.2_a0.05: Theta slope = 0.0010000000 vs a b = 0.0010000000 (rel -1.1e-15); Sigma-pi drift +0.001193, S_up-pi +0.001185; spin/orbit = 1.06190 (BMT 1 + a gamma_orb = 1.05187, gamma_orb = 1.03744); max dev vs LL 5.5e-13
+  json -> /home/rene/GIT/idea-pi/experiments/k7/sa4_pauli_fig.json

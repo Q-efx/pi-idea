@@ -1,0 +1,138 @@
+top-hat shell crossing (exact, mine: g = -dln(1+d)/dln|d_lin| = 1): delta_lin = -2.71718, 1+delta = 0.20472, comoving growth = 1.69673, H_in/H = 1.33333, eta = 3.48752; SvdW A29 lhs = 0.888889 (8/9 = 0.888889)
+g at delta_lin = -1e3, -1e5: [1.49949863 1.49999916]; H_in/H -> 1.5000 (empty limit 3/2)
+g(delta_lin) monotonic increasing on [-1e-3,-1e5]: True, max 1.50000 (< 3/2): => crossing requires s = -dln|Delta_L|/dln q > 2 somewhere
+  top-hat at delta_lin = -0.50: interior 1+delta = 0.6470, H_in/H = 1.1271, rim (just outside edge) 1+delta = 1.046
+  top-hat at delta_lin = -1.00: interior 1+delta = 0.4596, H_in/H = 1.2051, rim (just outside edge) 1+delta = 1.195
+  top-hat at delta_lin = -2.00: interior 1+delta = 0.2733, H_in/H = 1.2951, rim (just outside edge) 1+delta = 2.384
+  top-hat at delta_lin = -2.50: interior 1+delta = 0.2222, H_in/H = 1.3232, rim (just outside edge) 1+delta = 7.327
+  top-hat at delta_lin = -2.70: interior 1+delta = 0.2060, H_in/H = 1.3326, rim (just outside edge) 1+delta = 90.240
+  top-hat at delta_lin = -2.80: interior 1+delta = 0.1986, H_in/H = 1.3369, rim (just outside edge) 1+delta = -18.486
+exact crossing, gauss: {'a_sc': np.float64(8.444035537197177), 'q_sc': 1.9902513124999996, 'delta_lin_enc_at_q': -4.068006052502913, 'delta_lin_centre': -25.33209141232756}
+exact crossing, compensated: {'a_sc': np.float64(3.4837253405989457), 'q_sc': 1.3963255624999997, 'delta_lin_enc_at_q': -1.487340214075577, 'delta_lin_centre': -10.451165570626042}
+[tophat d0=-1] N = 10000, qmax = 10.0, steps = 37854, wall 4.2 s, first crossing in N-shell run at a = 2.725311609773007, stop: a_final reached
+[gauss d0=-3] N = 12000, qmax = 12.0, steps = 37854, wall 3.3 s, first crossing in N-shell run at a = 8.441809359001455, stop: a_final reached
+[compensated d0=-3] N = 6000, qmax = 6.0, steps = 37854, wall 2.8 s, first crossing in N-shell run at a = 3.4842107610092037, stop: a_final reached
+[void-in-cloud dv=-4 dc=+1.2 qc=4] N = 8000, qmax = 12.0, steps = 23107, wall 2.1 s, first crossing in N-shell run at a = 1.0345758157265341, stop: infall reached r < 0.02 a at a = 2.1620
+validation: top-hat N-shell vs exact at a = 2.5: max |r/r_exact - 1| = 4.16e-05
+validation: compensated N-shell vs exact at a = 0.3: max |r/r_exact - 1| = 4.98e-06
+--- tophat: a, 1+delta(<x=0.5), delta(innermost), delta_lin(innermost), x_rim, rho_rim(binned), min g_pec inside rim, frac outward, max g_tot, H_in/H
+   a=   0.10  1+d(<0.5)=0.9070  d_in=-0.0925  d_lin=   -0.100  x_rim=1.106  x_sh=None  rho_rim=   1.06  gpec_min=+1.68e-03  out=1.0  gtot_max=-1.65e-02  H_in/H=1.0314
+   a=   0.30  1+d(<0.5)=0.7586  d_in=-0.2405  d_lin=   -0.300  x_rim=1.706  x_sh=None  rho_rim=   1.07  gpec_min=+5.17e-04  out=1.0  gtot_max=-1.63e-03  H_in/H=1.0843
+   a=   0.60  1+d(<0.5)=0.6012  d_in=-0.3994  d_lin=   -0.600  x_rim=1.244  x_sh=None  rho_rim=   1.09  gpec_min=+2.32e-04  out=1.0  gtot_max=-3.49e-04  H_in/H=1.1456
+   a=   1.00  1+d(<0.5)=0.4601  d_in=-0.5404  d_lin=   -1.000  x_rim=1.307  x_sh=None  rho_rim=   1.17  gpec_min=+1.23e-04  out=1.0  gtot_max=-1.05e-04  H_in/H=1.2051
+   a=   1.50  1+d(<0.5)=0.3459  d_in=-0.6530  d_lin=   -1.500  x_rim=1.432  x_sh=None  rho_rim=   1.44  gpec_min=+7.28e-05  out=1.0  gtot_max=-3.87e-05  H_in/H=1.2576
+   a=   2.00  1+d(<0.5)=0.2721  d_in=-0.7266  d_lin=   -2.000  x_rim=1.545  x_sh=None  rho_rim=   1.72  gpec_min=+4.94e-05  out=1.0  gtot_max=-1.86e-05  H_in/H=1.2951
+   a=   2.50  1+d(<0.5)=0.2225  d_in=-0.7778  d_lin=   -2.500  x_rim=1.658  x_sh=None  rho_rim=   2.90  gpec_min=+3.62e-05  out=1.0  gtot_max=-1.04e-05  H_in/H=1.3232
+   a=   2.70  1+d(<0.5)=0.2054  d_in=-0.7940  d_lin=   -2.700  x_rim=1.695  x_sh=None  rho_rim=   3.02  gpec_min=+3.25e-05  out=1.0  gtot_max=-8.44e-06  H_in/H=1.3326
+   a=   2.80  1+d(<0.5)=0.1992  d_in=-0.8014  d_lin=   -2.800  x_rim=1.720  x_sh=1.713845185628194  rho_rim=   3.29  gpec_min=+3.09e-05  out=1.0  gtot_max=-7.66e-06  H_in/H=1.3369
+   a=   2.85  1+d(<0.5)=0.1951  d_in=-0.8049  d_lin=   -2.850  x_rim=1.733  x_sh=1.7241179964343012  rho_rim=   2.63  gpec_min=+3.01e-05  out=1.0  gtot_max=-7.30e-06  H_in/H=1.3390
+   a=   3.00  1+d(<0.5)=0.1852  d_in=-0.8149  d_lin=   -3.000  x_rim=1.758  x_sh=1.7545683842839257  rho_rim=   4.44  gpec_min=+2.80e-05  out=1.0  gtot_max=-6.37e-06  H_in/H=1.3450
+   a=   3.50  1+d(<0.5)=0.1575  d_in=-0.8428  d_lin=   -3.500  x_rim=1.846  x_sh=1.8520098631289885  rho_rim=   5.03  gpec_min=+2.25e-05  out=1.0  gtot_max=-4.19e-06  H_in/H=1.3623
+   a=   4.00  1+d(<0.5)=0.1358  d_in=-0.8645  d_lin=   -4.000  x_rim=1.934  x_sh=1.9433514658330182  rho_rim=   6.51  gpec_min=+1.86e-05  out=1.0  gtot_max=-2.91e-06  H_in/H=1.3765
+   a=   5.00  1+d(<0.5)=0.1052  d_in=-0.8954  d_lin=   -5.000  x_rim=2.085  x_sh=2.110192068537226  rho_rim=   6.88  gpec_min=+1.34e-05  out=1.0  gtot_max=-1.57e-06  H_in/H=1.3980
+   a=   7.00  1+d(<0.5)=0.0689  d_in=-0.9310  d_lin=   -7.000  x_rim=2.337  x_sh=2.395072800264121  rho_rim=   7.77  gpec_min=+8.17e-06  out=1.0  gtot_max=-6.05e-07  H_in/H=1.4253
+   a=  10.00  1+d(<0.5)=0.0429  d_in=-0.9568  d_lin=  -10.000  x_rim=2.640  x_sh=2.742170203219249  rho_rim=   5.45  gpec_min=+4.81e-06  out=1.0  gtot_max=-2.17e-07  H_in/H=1.4477
+   a=  15.00  1+d(<0.5)=0.0249  d_in=-0.9752  d_lin=  -15.000  x_rim=3.021  x_sh=3.196232029845699  rho_rim=   6.45  gpec_min=+2.62e-06  out=1.0  gtot_max=-6.66e-08  H_in/H=1.4661
+   a=  20.00  1+d(<0.5)=0.0164  d_in=-0.9835  d_lin=  -20.000  x_rim=3.340  x_sh=3.5592368831132033  rho_rim=   6.67  gpec_min=+1.70e-06  out=1.0  gtot_max=-2.86e-08  H_in/H=1.4754
+   a=  30.00  1+d(<0.5)=0.0093  d_in=-0.9908  d_lin=  -30.000  x_rim=3.830  x_sh=4.132941140511694  rho_rim=   9.09  gpec_min=+9.27e-07  out=1.0  gtot_max=-8.60e-09  H_in/H=1.4847
+   a=  50.00  1+d(<0.5)=0.0044  d_in=-0.9956  d_lin=  -50.000  x_rim=4.552  x_sh=4.969912741458071  rho_rim=   7.77  gpec_min=+4.30e-07  out=1.0  gtot_max=-1.88e-09  H_in/H=1.4917
+   a=  70.00  1+d(<0.5)=0.0026  d_in=-0.9974  d_lin=  -70.000  x_rim=5.104  x_sh=5.599385025895025  rho_rim=   9.29  gpec_min=+2.60e-07  out=1.0  gtot_max=-6.88e-10  H_in/H=1.4946
+   a= 100.00  1+d(<0.5)=0.0016  d_in=-0.9984  d_lin= -100.000  x_rim=5.756  x_sh=6.3433435849145345  rho_rim=   9.00  gpec_min=+1.52e-07  out=1.0  gtot_max=-2.37e-10  H_in/H=1.4965
+   a= 150.00  1+d(<0.5)=0.0008  d_in=-0.9992  d_lin= -150.000  x_rim=6.600  x_sh=7.297065619123092  rho_rim=  11.05  gpec_min=+8.27e-08  out=1.0  gtot_max=-7.03e-11  H_in/H=1.4979
+   a= 200.00  1+d(<0.5)=0.0006  d_in=-0.9994  d_lin= -200.000  x_rim=7.266  x_sh=8.051969955788762  rho_rim=   9.58  gpec_min=+5.37e-08  out=1.0  gtot_max=-2.97e-11  H_in/H=1.4986
+   a= 300.00  1+d(<0.5)=0.0003  d_in=-0.9997  d_lin= -300.000  x_rim=8.329  x_sh=9.24034116433596  rho_rim=  13.18  gpec_min=+2.92e-08  out=1.0  gtot_max=-8.81e-12  H_in/H=1.4992
+--- gauss: a, 1+delta(<x=0.5), delta(innermost), delta_lin(innermost), x_rim, rho_rim(binned), min g_pec inside rim, frac outward, max g_tot, H_in/H
+   a=   0.10  1+d(<0.5)=0.7838  d_in=-0.2405  d_lin=   -0.300  x_rim=11.334  x_sh=None  rho_rim=   1.07  gpec_min=+4.65e-03  out=1.0  gtot_max=-1.47e-02  H_in/H=1.0843
+   a=   0.30  1+d(<0.5)=0.5158  d_in=-0.5106  d_lin=   -0.900  x_rim=11.741  x_sh=None  rho_rim=   1.07  gpec_min=+1.27e-03  out=1.0  gtot_max=-1.22e-03  H_in/H=1.1920
+   a=   0.60  1+d(<0.5)=0.3172  d_in=-0.7006  d_lin=   -1.800  x_rim=11.864  x_sh=None  rho_rim=   1.07  gpec_min=+5.13e-04  out=1.0  gtot_max=-2.19e-04  H_in/H=1.2815
+   a=   1.00  1+d(<0.5)=0.1951  d_in=-0.8149  d_lin=   -3.000  x_rim=11.927  x_sh=None  rho_rim=   1.06  gpec_min=+2.52e-04  out=1.0  gtot_max=-5.73e-05  H_in/H=1.3450
+   a=   1.50  1+d(<0.5)=0.1235  d_in=-0.8816  d_lin=   -4.500  x_rim=11.962  x_sh=None  rho_rim=   1.06  gpec_min=+1.41e-04  out=1.0  gtot_max=-1.89e-05  H_in/H=1.3881
+   a=   2.00  1+d(<0.5)=0.0864  d_in=-0.9162  d_lin=   -6.000  x_rim=2.757  x_sh=None  rho_rim=   1.07  gpec_min=+9.23e-05  out=1.0  gtot_max=-8.44e-06  H_in/H=1.4135
+   a=   2.50  1+d(<0.5)=0.0650  d_in=-0.9369  d_lin=   -7.500  x_rim=2.833  x_sh=None  rho_rim=   1.10  gpec_min=+6.64e-05  out=1.0  gtot_max=-4.47e-06  H_in/H=1.4301
+   a=   2.70  1+d(<0.5)=0.0584  d_in=-0.9429  d_lin=   -8.100  x_rim=2.879  x_sh=None  rho_rim=   1.11  gpec_min=+5.92e-05  out=1.0  gtot_max=-3.59e-06  H_in/H=1.4352
+   a=   2.80  1+d(<0.5)=0.0557  d_in=-0.9455  d_lin=   -8.400  x_rim=2.909  x_sh=None  rho_rim=   1.10  gpec_min=+5.61e-05  out=1.0  gtot_max=-3.23e-06  H_in/H=1.4375
+   a=   2.85  1+d(<0.5)=0.0549  d_in=-0.9468  d_lin=   -8.550  x_rim=2.984  x_sh=None  rho_rim=   1.11  gpec_min=+5.47e-05  out=1.0  gtot_max=-3.07e-06  H_in/H=1.4386
+   a=   3.00  1+d(<0.5)=0.0515  d_in=-0.9503  d_lin=   -9.000  x_rim=2.924  x_sh=None  rho_rim=   1.12  gpec_min=+5.06e-05  out=1.0  gtot_max=-2.65e-06  H_in/H=1.4417
+   a=   3.50  1+d(<0.5)=0.0414  d_in=-0.9595  d_lin=  -10.500  x_rim=3.001  x_sh=None  rho_rim=   1.19  gpec_min=+4.02e-05  out=1.0  gtot_max=-1.70e-06  H_in/H=1.4503
+   a=   4.00  1+d(<0.5)=0.0346  d_in=-0.9663  d_lin=  -12.000  x_rim=3.092  x_sh=None  rho_rim=   1.25  gpec_min=+3.30e-05  out=1.0  gtot_max=-1.15e-06  H_in/H=1.4568
+   a=   5.00  1+d(<0.5)=0.0254  d_in=-0.9752  d_lin=  -15.000  x_rim=3.275  x_sh=None  rho_rim=   1.50  gpec_min=+2.36e-05  out=1.0  gtot_max=-6.00e-07  H_in/H=1.4661
+   a=   7.00  1+d(<0.5)=0.0156  d_in=-0.9846  d_lin=  -21.000  x_rim=3.642  x_sh=None  rho_rim=   3.07  gpec_min=+1.42e-05  out=1.0  gtot_max=-2.23e-07  H_in/H=1.4768
+   a=  10.00  1+d(<0.5)=0.0093  d_in=-0.9908  d_lin=  -30.000  x_rim=4.149  x_sh=4.174488892387813  rho_rim=  11.50  gpec_min=+8.34e-06  out=1.0  gtot_max=-7.74e-08  H_in/H=1.4847
+   a=  15.00  1+d(<0.5)=0.0051  d_in=-0.9949  d_lin=  -45.000  x_rim=4.771  x_sh=4.944950833662694  rho_rim=   9.25  gpec_min=+4.54e-06  out=1.0  gtot_max=-2.32e-08  H_in/H=1.4906
+   a=  20.00  1+d(<0.5)=0.0034  d_in=-0.9967  d_lin=  -60.000  x_rim=5.276  x_sh=5.562618833379165  rho_rim=   6.65  gpec_min=+2.94e-06  out=1.0  gtot_max=-9.82e-09  H_in/H=1.4934
+   a=  30.00  1+d(<0.5)=0.0018  d_in=-0.9982  d_lin=  -90.000  x_rim=6.050  x_sh=6.521925055869698  rho_rim=   7.35  gpec_min=+1.60e-06  out=1.0  gtot_max=-2.92e-09  H_in/H=1.4960
+   a=  50.00  1+d(<0.5)=0.0008  d_in=-0.9992  d_lin= -150.000  x_rim=7.210  x_sh=7.8852603970229564  rho_rim=   9.92  gpec_min=+7.44e-07  out=1.0  gtot_max=-6.33e-10  H_in/H=1.4979
+   a=  70.00  1+d(<0.5)=0.0005  d_in=-0.9995  d_lin= -210.000  x_rim=8.084  x_sh=8.893287133995019  rho_rim=   9.64  gpec_min=+4.49e-07  out=1.0  gtot_max=-2.31e-10  H_in/H=1.4987
+   a= 100.00  1+d(<0.5)=0.0003  d_in=-0.9997  d_lin= -300.000  x_rim=9.134  x_sh=10.076275551793449  rho_rim=   8.91  gpec_min=+2.63e-07  out=1.0  gtot_max=-7.93e-11  H_in/H=1.4992
+   a= 150.00  1+d(<0.5)=0.0002  d_in=-0.9998  d_lin= -450.000  x_rim=10.462  x_sh=11.587993994162451  rho_rim=  11.64  gpec_min=+1.43e-07  out=1.0  gtot_max=-2.35e-11  H_in/H=1.4995
+   a= 200.00  1+d(<0.5)=0.0001  d_in=-0.9999  d_lin= -600.000  x_rim=11.520  x_sh=12.783455657849956  rho_rim=   9.40  gpec_min=+9.30e-08  out=1.0  gtot_max=-9.92e-12  H_in/H=1.4997
+   a= 300.00  1+d(<0.5)=0.0001  d_in=-0.9999  d_lin= -900.000  x_rim=13.209  x_sh=14.665388327010533  rho_rim=  10.58  gpec_min=+5.06e-08  out=1.0  gtot_max=-2.94e-12  H_in/H=1.4998
+--- compensated: a, 1+delta(<x=0.5), delta(innermost), delta_lin(innermost), x_rim, rho_rim(binned), min g_pec inside rim, frac outward, max g_tot, H_in/H
+   a=   0.10  1+d(<0.5)=0.7992  d_in=-0.2405  d_lin=   -0.300  x_rim=2.959  x_sh=None  rho_rim=   1.07  gpec_min=+4.65e-03  out=1.0  gtot_max=-1.47e-02  H_in/H=1.0843
+   a=   0.30  1+d(<0.5)=0.5354  d_in=-0.5106  d_lin=   -0.900  x_rim=1.796  x_sh=None  rho_rim=   1.17  gpec_min=+1.27e-03  out=1.0  gtot_max=-1.22e-03  H_in/H=1.1920
+   a=   0.60  1+d(<0.5)=0.3314  d_in=-0.7006  d_lin=   -1.800  x_rim=1.669  x_sh=None  rho_rim=   1.22  gpec_min=+5.13e-04  out=1.0  gtot_max=-2.19e-04  H_in/H=1.2815
+   a=   1.00  1+d(<0.5)=0.2012  d_in=-0.8149  d_lin=   -3.000  x_rim=1.646  x_sh=None  rho_rim=   1.31  gpec_min=+2.52e-04  out=1.0  gtot_max=-5.73e-05  H_in/H=1.3450
+   a=   1.50  1+d(<0.5)=0.1280  d_in=-0.8816  d_lin=   -4.500  x_rim=1.736  x_sh=None  rho_rim=   1.54  gpec_min=+1.41e-04  out=1.0  gtot_max=-1.89e-05  H_in/H=1.3881
+   a=   2.00  1+d(<0.5)=0.0887  d_in=-0.9162  d_lin=   -6.000  x_rim=1.759  x_sh=None  rho_rim=   1.88  gpec_min=+9.23e-05  out=1.0  gtot_max=-8.44e-06  H_in/H=1.4135
+   a=   2.50  1+d(<0.5)=0.0669  d_in=-0.9369  d_lin=   -7.500  x_rim=1.849  x_sh=None  rho_rim=   2.66  gpec_min=+6.64e-05  out=1.0  gtot_max=-4.47e-06  H_in/H=1.4301
+   a=   2.70  1+d(<0.5)=0.0602  d_in=-0.9429  d_lin=   -8.100  x_rim=1.871  x_sh=None  rho_rim=   3.27  gpec_min=+5.92e-05  out=1.0  gtot_max=-3.59e-06  H_in/H=1.4352
+   a=   2.80  1+d(<0.5)=0.0575  d_in=-0.9455  d_lin=   -8.400  x_rim=1.886  x_sh=None  rho_rim=   3.69  gpec_min=+5.61e-05  out=1.0  gtot_max=-3.23e-06  H_in/H=1.4375
+   a=   2.85  1+d(<0.5)=0.0557  d_in=-0.9468  d_lin=   -8.550  x_rim=1.894  x_sh=None  rho_rim=   3.90  gpec_min=+5.47e-05  out=1.0  gtot_max=-3.07e-06  H_in/H=1.4386
+   a=   3.00  1+d(<0.5)=0.0523  d_in=-0.9503  d_lin=   -9.000  x_rim=1.909  x_sh=None  rho_rim=   4.98  gpec_min=+5.06e-05  out=1.0  gtot_max=-2.65e-06  H_in/H=1.4417
+   a=   3.50  1+d(<0.5)=0.0421  d_in=-0.9595  d_lin=  -10.500  x_rim=1.984  x_sh=1.9851513022125649  rho_rim=  21.12  gpec_min=+4.02e-05  out=1.0  gtot_max=-1.70e-06  H_in/H=1.4503
+   a=   4.00  1+d(<0.5)=0.0353  d_in=-0.9663  d_lin=  -12.000  x_rim=2.044  x_sh=2.066465692334478  rho_rim=  16.54  gpec_min=+3.30e-05  out=1.0  gtot_max=-1.15e-06  H_in/H=1.4568
+   a=   5.00  1+d(<0.5)=0.0254  d_in=-0.9752  d_lin=  -15.000  x_rim=2.134  x_sh=2.22114539580812  rho_rim=  13.88  gpec_min=+2.36e-05  out=1.0  gtot_max=-6.00e-07  H_in/H=1.4661
+   a=   7.00  1+d(<0.5)=0.0156  d_in=-0.9846  d_lin=  -21.000  x_rim=2.276  x_sh=2.4696083030901783  rho_rim=  10.06  gpec_min=+1.42e-05  out=1.0  gtot_max=-2.23e-07  H_in/H=1.4768
+   a=  10.00  1+d(<0.5)=0.0093  d_in=-0.9908  d_lin=  -30.000  x_rim=2.426  x_sh=2.7365149451209105  rho_rim=  12.01  gpec_min=+8.34e-06  out=1.0  gtot_max=-7.74e-08  H_in/H=1.4847
+   a=  15.00  1+d(<0.5)=0.0051  d_in=-0.9949  d_lin=  -45.000  x_rim=2.846  x_sh=3.038003428558665  rho_rim=  15.55  gpec_min=+4.54e-06  out=1.0  gtot_max=-2.32e-08  H_in/H=1.4906
+   a=  20.00  1+d(<0.5)=0.0034  d_in=-0.9967  d_lin=  -60.000  x_rim=2.778  x_sh=3.2517940942358137  rho_rim=   9.73  gpec_min=+2.94e-06  out=1.0  gtot_max=-9.82e-09  H_in/H=1.4934
+   a=  30.00  1+d(<0.5)=0.0018  d_in=-0.9982  d_lin=  -90.000  x_rim=3.010  x_sh=3.558223153832749  rho_rim=  10.78  gpec_min=+1.60e-06  out=1.0  gtot_max=-2.92e-09  H_in/H=1.4960
+   a=  50.00  1+d(<0.5)=0.0008  d_in=-0.9992  d_lin= -150.000  x_rim=3.331  x_sh=3.964071382091593  rho_rim=  15.09  gpec_min=+7.44e-07  out=1.0  gtot_max=-6.33e-10  H_in/H=1.4979
+   a=  70.00  1+d(<0.5)=0.0005  d_in=-0.9995  d_lin= -210.000  x_rim=3.562  x_sh=4.248927106402859  rho_rim=  14.34  gpec_min=+4.49e-07  out=1.0  gtot_max=-2.31e-10  H_in/H=1.4987
+   a= 100.00  1+d(<0.5)=0.0003  d_in=-0.9997  d_lin= -300.000  x_rim=3.822  x_sh=4.569231945229875  rho_rim=  16.63  gpec_min=+2.63e-07  out=1.0  gtot_max=-7.93e-11  H_in/H=1.4992
+   a= 150.00  1+d(<0.5)=0.0002  d_in=-0.9998  d_lin= -450.000  x_rim=4.141  x_sh=4.9589305549842555  rho_rim=  14.47  gpec_min=+1.43e-07  out=1.0  gtot_max=-2.35e-11  H_in/H=1.4995
+   a= 200.00  1+d(<0.5)=0.0001  d_in=-0.9999  d_lin= -600.000  x_rim=4.384  x_sh=5.253187440097095  rho_rim=  15.57  gpec_min=+9.30e-08  out=1.0  gtot_max=-9.92e-12  H_in/H=1.4997
+   a= 300.00  1+d(<0.5)=0.0001  d_in=-0.9999  d_lin= -899.999  x_rim=4.750  x_sh=5.694654145708667  rho_rim=  17.18  gpec_min=+5.06e-08  out=1.0  gtot_max=-2.94e-12  H_in/H=1.4998
+--- void_in_cloud: a, 1+delta(<x=0.5), delta(innermost), delta_lin(innermost), x_rim, rho_rim(binned), min g_pec inside rim, frac outward, max g_tot, H_in/H
+   a=   0.10  1+d(<0.5)=0.8279  d_in=-0.2275  d_lin=   -0.280  x_rim=2.018  x_sh=None  rho_rim=   1.17  gpec_min=-3.93e+00  out=0.5737082066869301  gtot_max=-2.23e-02  H_in/H=1.0795
+   a=   0.30  1+d(<0.5)=0.5801  d_in=-0.4912  d_lin=   -0.840  x_rim=1.358  x_sh=None  rho_rim=   1.57  gpec_min=-4.44e-01  out=0.8407572383073497  gtot_max=-1.87e-03  H_in/H=1.1837
+   a=   0.50  1+d(<0.5)=0.4219  d_in=-0.6344  d_lin=   -1.400  x_rim=1.313  x_sh=None  rho_rim=   2.22  gpec_min=-2.71e-01  out=0.8445190156599552  gtot_max=-5.41e-04  H_in/H=1.2485
+   a=   0.70  1+d(<0.5)=0.3200  d_in=-0.7217  d_lin=   -1.960  x_rim=1.222  x_sh=None  rho_rim=   3.59  gpec_min=-6.90e-02  out=0.9355638166047088  gtot_max=-2.30e-04  H_in/H=1.2925
+   a=   0.90  1+d(<0.5)=0.2536  d_in=-0.7795  d_lin=   -2.520  x_rim=1.162  x_sh=None  rho_rim=   8.83  gpec_min=+4.21e-04  out=1.0  gtot_max=-1.19e-04  H_in/H=1.3242
+   a=   1.00  1+d(<0.5)=0.2259  d_in=-0.8014  d_lin=   -2.800  x_rim=1.147  x_sh=None  rho_rim=  26.01  gpec_min=+3.63e-04  out=1.0  gtot_max=-9.01e-05  H_in/H=1.3369
+   a=   1.20  1+d(<0.5)=0.1852  d_in=-0.8357  d_lin=   -3.360  x_rim=1.072  x_sh=1.1274576706572368  rho_rim=  39.88  gpec_min=+2.80e-04  out=1.0  gtot_max=-5.51e-05  H_in/H=1.3579
+   a=   1.40  1+d(<0.5)=0.1549  d_in=-0.8613  d_lin=   -3.920  x_rim=0.952  x_sh=1.099073858325304  rho_rim=  48.70  gpec_min=+2.25e-04  out=1.0  gtot_max=-3.62e-05  H_in/H=1.3744
+   a=   1.60  1+d(<0.5)=0.1327  d_in=-0.8810  d_lin=   -4.480  x_rim=0.802  x_sh=1.0305510100022135  rho_rim=  81.88  gpec_min=+1.85e-04  out=1.0  gtot_max=-2.50e-05  H_in/H=1.3877
+   a=   1.70  1+d(<0.5)=0.1235  d_in=-0.8891  d_lin=   -4.760  x_rim=0.712  x_sh=0.9776624136374894  rho_rim= 107.66  gpec_min=+1.69e-04  out=1.0  gtot_max=-2.11e-05  H_in/H=1.3935
+   a=   1.72  1+d(<0.5)=0.1213  d_in=-0.8907  d_lin=   -4.816  x_rim=0.697  x_sh=0.9653940368347953  rho_rim=  88.76  gpec_min=+1.67e-04  out=1.0  gtot_max=-2.04e-05  H_in/H=1.3945
+   a=   1.74  1+d(<0.5)=0.1191  d_in=-0.8921  d_lin=   -4.872  x_rim=0.667  x_sh=0.9525119919895072  rho_rim=  89.93  gpec_min=+1.64e-04  out=1.0  gtot_max=-1.98e-05  H_in/H=1.3956
+   a=   1.76  1+d(<0.5)=0.1169  d_in=-0.8936  d_lin=   -4.928  x_rim=0.652  x_sh=0.9390282110063072  rho_rim= 126.60  gpec_min=+1.61e-04  out=1.0  gtot_max=-1.92e-05  H_in/H=1.3966
+   a=   1.78  1+d(<0.5)=0.1169  d_in=-0.8950  d_lin=   -4.984  x_rim=0.637  x_sh=0.924889100511671  rho_rim=  98.14  gpec_min=+1.58e-04  out=1.0  gtot_max=-1.86e-05  H_in/H=1.3977
+   a=   1.80  1+d(<0.5)=0.1148  d_in=-0.8964  d_lin=   -5.040  x_rim=0.607  x_sh=0.9100688211679843  rho_rim= 129.96  gpec_min=+1.56e-04  out=1.0  gtot_max=-1.80e-05  H_in/H=1.3987
+   a=   1.82  1+d(<0.5)=0.1127  d_in=-0.8978  d_lin=   -5.096  x_rim=0.592  x_sh=0.8945641852789948  rho_rim= 125.49  gpec_min=+1.53e-04  out=1.0  gtot_max=-1.75e-05  H_in/H=1.3997
+   a=   1.84  1+d(<0.5)=0.1106  d_in=-0.8991  d_lin=   -5.152  x_rim=0.562  x_sh=0.878337712579311  rho_rim= 146.70  gpec_min=+1.51e-04  out=1.0  gtot_max=-1.69e-05  H_in/H=1.4006
+   a=   1.86  1+d(<0.5)=0.1106  d_in=-0.9004  d_lin=   -5.208  x_rim=0.547  x_sh=0.8613339813646611  rho_rim= 137.67  gpec_min=+1.49e-04  out=1.0  gtot_max=-1.64e-05  H_in/H=1.4016
+   a=   1.88  1+d(<0.5)=0.1085  d_in=-0.9017  d_lin=   -5.264  x_rim=0.517  x_sh=0.8435493933292314  rho_rim= 195.00  gpec_min=+1.46e-04  out=1.0  gtot_max=-1.59e-05  H_in/H=1.4025
+   a=   1.90  1+d(<0.5)=18.6067  d_in=-0.9029  d_lin=   -5.320  x_rim=0.622  x_sh=0.824917878147259  rho_rim= 209.66  gpec_min=-1.48e+00  out=0.2672268907563025  gtot_max=-1.55e-05  H_in/H=1.4035
+   a=   1.92  1+d(<0.5)=35.6538  d_in=-0.9042  d_lin=   -5.376  x_rim=0.472  x_sh=0.8054093840009868  rho_rim= 193.10  gpec_min=+1.42e-04  out=1.0  gtot_max=-1.50e-05  H_in/H=1.4044
+   a=   1.94  1+d(<0.5)=49.3793  d_in=-0.9054  d_lin=   -5.432  x_rim=0.442  x_sh=0.7849456739666375  rho_rim= 283.17  gpec_min=+1.40e-04  out=1.0  gtot_max=-1.46e-05  H_in/H=1.4053
+   a=   1.96  1+d(<0.5)=62.7470  d_in=-0.9065  d_lin=   -5.488  x_rim=0.412  x_sh=0.7634798029920395  rho_rim= 287.26  gpec_min=+1.38e-04  out=1.0  gtot_max=-1.42e-05  H_in/H=1.4061
+   a=   1.98  1+d(<0.5)=77.4865  d_in=-0.9077  d_lin=   -5.544  x_rim=0.517  x_sh=0.7409435626423208  rho_rim= 313.78  gpec_min=-2.11e+00  out=0.2113676731793961  gtot_max=-1.38e-05  H_in/H=1.4070
+   a=   2.00  1+d(<0.5)=124.6989  d_in=-0.9088  d_lin=   -5.600  x_rim=0.352  x_sh=0.7172367015468063  rho_rim= 348.13  gpec_min=+1.34e-04  out=1.0  gtot_max=-1.34e-05  H_in/H=1.4079
+   a=   2.02  1+d(<0.5)=131.8193  d_in=-0.9099  d_lin=   -5.656  x_rim=0.322  x_sh=0.6922806876110122  rho_rim= 438.06  gpec_min=+1.32e-04  out=1.0  gtot_max=-1.30e-05  H_in/H=1.4087
+   a=   2.04  1+d(<0.5)=138.2033  d_in=-0.9110  d_lin=   -5.712  x_rim=0.412  x_sh=0.665949182454519  rho_rim= 432.35  gpec_min=-3.00e+00  out=0.17718940936863545  gtot_max=-1.27e-05  H_in/H=1.4095
+   a=   2.06  1+d(<0.5)=144.1913  d_in=-0.9121  d_lin=   -5.768  x_rim=0.367  x_sh=0.6380999476815025  rho_rim= 523.53  gpec_min=-3.48e+00  out=0.1726457399103139  gtot_max=-1.23e-05  H_in/H=1.4103
+   a=   2.08  1+d(<0.5)=149.8921  d_in=-0.9131  d_lin=   -5.824  x_rim=0.337  x_sh=0.6085875126678468  rho_rim= 705.36  gpec_min=-4.92e+00  out=0.10110584518167456  gtot_max=-1.20e-05  H_in/H=1.4111
+   a=   2.10  1+d(<0.5)=155.8886  d_in=-0.9141  d_lin=   -5.880  x_rim=0.307  x_sh=0.5771826436785764  rho_rim= 268.15  gpec_min=-7.92e+00  out=0.055734190782422297  gtot_max=-1.17e-05  H_in/H=1.4119
+   a=   2.12  1+d(<0.5)=161.4813  d_in=-0.9151  d_lin=   -5.936  x_rim=0.307  x_sh=0.5436704744893798  rho_rim=  47.64  gpec_min=-1.31e+01  out=0.0333889816360601  gtot_max=-1.14e-05  H_in/H=1.4127
+   a=   2.14  1+d(<0.5)=167.5655  d_in=-0.9161  d_lin=   -5.992  x_rim=0.307  x_sh=0.5077127436465249  rho_rim=  46.38  gpec_min=-2.21e+01  out=0.019638648860958365  gtot_max=-1.11e-05  H_in/H=1.4134
+   a=   2.16  1+d(<0.5)=173.1813  d_in=-0.9171  d_lin=   -6.048  x_rim=0.307  x_sh=0.4688861495926933  rho_rim=  46.96  gpec_min=-6.44e+01  out=0.005904059040590406  gtot_max=-1.08e-05  H_in/H=1.4142
+   a=   2.16  1+d(<0.5)=173.7411  d_in=-0.9172  d_lin=   -6.054  x_rim=0.322  x_sh=0.46486108953386235  rho_rim=  42.66  gpec_min=-9.92e+01  out=0.004329004329004329  gtot_max=-1.08e-05  H_in/H=1.4142
+sign test tophat: 1+delta(<0.5) monotonically decreasing over all snapshots: True; minimum 0.0003 at a = 299.9999999999999; last 0.0003 at a = 300.000
+sign test gauss: 1+delta(<0.5) monotonically decreasing over all snapshots: True; minimum 0.0001 at a = 299.9999999999999; last 0.0001 at a = 300.000
+sign test compensated: 1+delta(<0.5) monotonically decreasing over all snapshots: True; minimum 0.0001 at a = 299.9999999999999; last 0.0001 at a = 300.000
+sign test void_in_cloud: 1+delta(<0.5) monotonically decreasing over all snapshots: False; minimum 0.1085 at a = 1.88; last 173.7411 at a = 2.162
+slope dln x/dln a (tophat_density_peak): {'5-30': 0.3393981277712369, '30-300': 0.3370707211380021, '100-300': 0.3357472015314145}   (self-similar uncompensated prediction 1/3; physical r ~ t^(8/9))
+slope dln x/dln a (tophat_outer_caustic): {'5-30': 0.37579430604628217, '30-300': 0.3460602455533906, '100-300': 0.3405566170067232}   (self-similar uncompensated prediction 1/3; physical r ~ t^(8/9))
+slope dln x/dln a (gauss_outer_caustic): {'5-30': 0.4063216028510844, '30-300': 0.34606234037326294, '100-300': 0.3397144429860367}   (self-similar uncompensated prediction 1/3; physical r ~ t^(8/9))
+slope dln x/dln a (compensated_outer_caustic): {'5-30': 0.2624955616968101, '30-300': 0.20213953677921814, '100-300': 0.1995420429074917}   (self-similar uncompensated prediction 1/3; physical r ~ t^(8/9))

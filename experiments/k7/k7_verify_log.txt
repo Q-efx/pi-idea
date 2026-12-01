@@ -1,0 +1,101 @@
+
+=== A1: gas into vacuum, refilling the cube, Torricelli ===
+  [PASS] A1 c0 [m/s]: 343.2319777 vs 343.23 (rel err 5.76e-06, tol 0.0001) 
+  [PASS] A1 escape front 2c0/(g-1) [m/s]: 1716.159888 vs 1716.16 (rel err 6.50e-08, tol 1e-05) 
+  [PASS] A1 exact fan: int rho u dx / (p0 t): 1 vs 1 (rel err 6.66e-16, tol 1e-10) 
+  [PASS] A1 exact fan: KE/(p0 c0 t) = 2/(3g-1) (sa1 closed form): 0.625 vs 0.625 (rel err 3.55e-16, tol 1e-09) 
+  [PASS] A1 Du/Dt = -(1/rho)dp/dx = 2c/((g+1)t) (max err / head value, 200 pts): 2.559193385e-09 vs 0 (abs err 2.56e-09, tol 1e-06) 
+    at the vacuum edge c = 0, so Du/Dt = 0; at the fan head Du/Dt = 2c0/((g+1)t)
+  [PASS] A1 quiet reservoir: T_mean / (g T0): 1 vs 1 (rel err 1.11e-16, tol 1e-09) 
+  [PASS] A1 quiet reservoir: m / (rho0 V / g): 1 vs 1 (rel err 1.00e-12, tol 1e-09) 
+  [PASS] A1 work p0V0 = p0V/g [kJ]: 72.375 vs 72.375 (rel err 0.00e+00, tol 0.0001) 
+    fill time with A = 10 cm^2: 4.56 s; T_mean = 137.26 C
+    own 1D Euler (MUSCL-HLL, dx = 1 cm, 3100 cells, t = 0.12 s, 5 s wall): cube p/p0 = 0.9996, max|u| = 0.00 m/s
+      t =    0.0 ms  m_cube = 0.0022 kg  T_mean = 248.6 K  p/p0 = 0.0015
+      t =   20.1 ms  m_cube = 1.0121 kg  T_mean = 345.9 K  p/p0 = 0.9916
+      t =   40.1 ms  m_cube = 1.0169 kg  T_mean = 346.2 K  p/p0 = 0.9974
+      t =   60.2 ms  m_cube = 1.0179 kg  T_mean = 346.3 K  p/p0 = 0.9987
+      t =   80.2 ms  m_cube = 1.0183 kg  T_mean = 346.3 K  p/p0 = 0.9992
+      t =  100.2 ms  m_cube = 1.0186 kg  T_mean = 346.3 K  p/p0 = 0.9994
+  [PASS] A1 uniform tube: T_mean/(g T0) (sa1: 0.844): 0.8439096768 vs 0.844 (rel err 1.07e-04, tol 0.0236967) 
+  [PASS] A1 uniform tube: m/(rho0 V/g) (sa1: 1.18): 1.184435652 vs 1.18 (rel err 3.76e-03, tol 0.0254237) 
+  [PASS] A1 effusion first-in T [C]: 78.62996146 vs 78.63 (rel err 4.90e-07, tol 0.001) 
+  [PASS] A1 effusion: T monotone decreasing (max increase): 0 vs 0 (abs err 0.00e+00, tol 1e-12) 
+  [PASS] A1 effusion end T [C]: 20 vs 20 (rel err 1.58e-10, tol 0.0001) 
+  [PASS] A1 effusion surplus peak / (N0 k T0) (sa1: 0.157): 0.1573562274 vs 0.157 (rel err 2.27e-03, tol 0.01) 
+  [PASS] A1 water column 20 C [m]: 10.35080246 vs 10.351 (rel err 1.91e-05, tol 0.0001) 
+  [PASS] A1 water column 700 hPa [m]: 7.150813447 vs 7.151 (rel err 2.61e-05, tol 0.0002) 
+  [PASS] A1 mercury column [mm]: 759.9998917 vs 760 (rel err 1.42e-07, tol 0.0001) 
+  (A1: 5 s)
+
+=== A2: Le Sage push gravity ===
+  [PASS] A2 NR drag <|u|u_z> / (w v) = -4/3: -1.333333333 vs -1.333333333 (rel err 1.90e-11, tol 1e-08) 
+  [PASS] A2 massless drag integral / beta = -8/3 (=> 16 pi/3 coefficient): -2.666666667 vs -2.666666667 (rel err 1.49e-11, tol 1e-08) 
+  [PASS] A2 kappa* [m^2/kg] (heating + orbit decay window): 131101.0017 vs 131000 (rel err 7.71e-04, tol 0.01) 
+    massless flux at kappa = 1/Sigma_earth(uniform) = 1.42e-11: P/m = 1.77e+10 W/kg, drag e-time = 0.121 yr
+  [PASS] A2 m_eff closed form vs quadrature (kappa rho R = 0.1): 3.890711224 vs 3.890711224 (rel err 1.45e-14, tol 1e-10) 
+  [PASS] A2 m_eff closed form vs quadrature (kappa rho R = 0.5): 2.962633491 vs 2.962633491 (rel err 1.50e-16, tol 1e-10) 
+  [PASS] A2 m_eff closed form vs quadrature (kappa rho R = 2.0): 1.392428122 vs 1.392428122 (rel err 0.00e+00, tol 1e-10) 
+    closed form at kappa rho R = 1e-5: 4.194479 vs quadrature 4.188758789 vs 4pi/3 = 4.188790205
+  [PASS] A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 1e-05, d/R = 2.5: 1.000000978 vs 1 (rel err 9.78e-07, tol 0.0001) 
+  [PASS] A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 0.5, d/R = 2.5: 1.000001258 vs 1 (rel err 1.26e-06, tol 0.0001) 
+  [PASS] A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 0.5, d/R = 5.0: 1.000004005 vs 1 (rel err 4.01e-06, tol 0.0001) 
+  [PASS] A2 two-sphere shadow force / (kappa^2 J m_eff^2/d^2), kappa rho R = 2.0, d/R = 3.0: 1.000000867 vs 1 (rel err 8.67e-07, tol 0.0001) 
+    (for comparison m_eff/m at kappa rho R = 0.5, 2.0: 0.7073, 0.3324)
+  (A2: 1 s)
+
+=== A3: voids (exact top-hat shell crossing) and Lambda ===
+  [PASS] A3 eta at shell crossing: 3.487522417 vs 3.4875 (rel err 6.43e-06, tol 0.0001) 
+  [PASS] A3 delta_lin at shell crossing: -2.717180344 vs -2.7172 (rel err 7.23e-06, tol 0.0001) 
+  [PASS] A3 1 + delta_NL at shell crossing: 0.204722334 vs 0.2047 (rel err 1.09e-04, tol 0.001) 
+  [PASS] A3 comoving radius factor: 1.69672552 vs 1.6967 (rel err 1.50e-05, tol 0.0001) 
+  [PASS] A3 H_in/H at shell crossing: 1.333333333 vs 1.333333333 (rel err 0.00e+00, tol 1e-12) 
+    (delta_lin = -2.81 would correspond to eta = 3.5298; there s(s-eta)/(C-1)^2 = 0.8916 != 8/9 = 0.8889)
+    two-shell ODE crossing, gap eps = 0.01: delta_lin = -2.75465
+    two-shell ODE crossing, gap eps = 0.003: delta_lin = -2.72600
+    two-shell ODE crossing, gap eps = 0.001: delta_lin = -2.71784
+  [PASS] A3 two-shell ODE crossing (eps -> 0, d0 = -1e-3): -2.713754166 vs -2.7172 (rel err 1.27e-03, tol 0.003) 
+  [PASS] A3 Lambda [m^-2]: 1.090910503e-52 vs 1.091e-52 (rel err 8.20e-05, tol 0.002) 
+  [PASS] A3 Lambda c^2/3 * 1 m [m/s^2]: 3.26820488e-36 vs 3.27e-36 (rel err 5.49e-04, tol 0.002) 
+  [PASS] A3 Sun zero-gravity radius [pc]: 111.3910356 vs 111.4 (rel err 8.05e-05, tol 0.002) 
+  [PASS] A3 Lambda push at 1 m / G*1kg/1m^2: 4.896700598e-26 vs 4.9e-26 (rel err 6.73e-04, tol 0.01) 
+  (A3: 0 s)
+
+=== A4: wires (Maxwell stress), loops (energy ledger), magnetic pressure ===
+  [PASS] A4 parallel: mid-plane tension integral / (mu0 I^2/(2 pi d)): 1 vs 1 (rel err 0.00e+00, tol 1e-10) 
+  [PASS] A4 antiparallel: mid-plane pressure integral / (mu0 I^2/(2 pi d)): 1 vs 1 (rel err 2.22e-16, tol 1e-10) 
+  [PASS] A4 F/l at 1 A, 1 m [N/m]: 2e-07 vs 2e-07 (rel err 1.32e-10, tol 1e-09) 
+  [PASS] A4 B^2/2mu0 at 1 T [atm]: 3.926842909 vs 3.927 (rel err 4.00e-05, tol 0.001) 
+  [PASS] A4 coaxial-loop M: elliptic vs own Neumann sum (max rel): 4.884981308e-15 vs 0 (abs err 4.88e-15, tol 1e-09) 
+  [PASS] A4 constant flux: KE + W_field conserved (max rel drift): 2.341255764e-09 vs 0 (abs err 2.34e-09, tol 1e-06) (z: 0.05 -> -0.0452 m; Delta W = -9.7454e-03 J)
+    constant current (algebra): dW = I1 I2 dM = 9.2931e-02 J, source = 2 I1 I2 dM, mechanical = I1 I2 dM
+  (A4: 2 s)
+
+=== B2: Lifshitz, Au, 293 K, Drude and plasma (own code) ===
+  [PASS] B2 own Matsubara code, ideal mirrors, 293 K, 0.1 um vs low-T closed form: 1 vs 1 (rel err 8.99e-15, tol 1e-08) 
+  [PASS] B2 P/P_id plasma at d = 0.1 um: 0.4424520224 vs 0.4425 (rel err 1.08e-04, tol 0.0002) 
+  [PASS] B2 P/P_id drude at d = 0.1 um: 0.4333035842 vs 0.4333 (rel err 8.27e-06, tol 0.0002) 
+  [PASS] B2 P/P_id plasma at d = 1 um: 0.8955952412 vs 0.8956 (rel err 5.31e-06, tol 0.0002) 
+  [PASS] B2 P/P_id drude at d = 1 um: 0.7591236126 vs 0.7591 (rel err 3.11e-05, tol 0.0002) 
+  [PASS] B2 P/P_id plasma at d = 10 um: 2.956991093 vs 2.957 (rel err 3.01e-06, tol 0.0002) 
+  [PASS] B2 P/P_id drude at d = 10 um: 1.488233368 vs 1.488 (rel err 1.57e-04, tol 0.0002) 
+  [PASS] B2 gravity beats Casimir beyond d (R = 1 cm, drude) [um]: 0.201419352 vs 0.2014 (rel err 9.61e-05, tol 0.01) 
+  [PASS] B2 gravity beats Casimir beyond d (R = 1 cm, plasma) [um]: 0.2055841948 vs 0.2056 (rel err 7.69e-05, tol 0.01) 
+  (B2: 0 s)
+
+=== B1: own 2D split-step Dirac (Dirac rep., q = -1, B = b z, symmetric gauge) ===
+    <x> oscillation amplitude for (x + i y)G: 1.125e+00, (x - i y)G: 1.691e-02 -> cyclotron sign +1
+    dt = 0.02: omega_s = 0.0954505, omega_orbit = 0.0954470, ratio = 1.0000360   [25 s]
+    dt = 0.2: omega_s = 0.0954781, omega_orbit = 0.0951321, ratio = 1.0036371   [28 s]
+    dt = 0.3: omega_s = 0.0955170, omega_orbit = 0.0947307, ratio = 1.0083000   [31 s]
+    dt = 0.4: omega_s = 0.0955603, omega_orbit = 0.0941430, ratio = 1.0150550   [33 s]
+  [PASS] B1 omega_s at rest (dt = 0.02) vs sqrt(1+2b) - 1: 0.09545047418 vs 0.09544511501 (rel err 5.61e-05, tol 0.0001) 
+  [PASS] B1 omega_orbit (dt = 0.02) vs sqrt(1+2b) - 1: 0.09544704237 vs 0.09544511501 (rel err 2.02e-05, tol 0.001) 
+    g = 2 omega_s/omega_orbit at dt = 0.02: 2.000072
+  [PASS] B1 split-step fake anomaly: ratio shift at dt = 0.2 vs (b/omega)(dt^2/12): 0.003600977423 vs 0.00345748444 (rel err 4.15e-02, tol 0.15) 
+  [PASS] B1 split-step fake anomaly: ratio shift at dt = 0.3 vs (b/omega)(dt^2/12): 0.008263796082 vs 0.007822995096 (rel err 5.63e-02, tol 0.15) 
+  [PASS] B1 split-step fake anomaly: ratio shift at dt = 0.4 vs (b/omega)(dt^2/12): 0.01501846418 vs 0.01393471001 (rel err 7.78e-02, tol 0.15) 
+  [PASS] B1 g_c = 2 omega_s/b at b = 0.05 (exact LL) : 1.952353927 vs 1.952354 (rel err 3.75e-08, tol 1e-06) 
+  (B1: 33 s)
+
+TOTAL: 58/58 PASS   (41 s)

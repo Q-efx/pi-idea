@@ -1,0 +1,6 @@
+  rest_b0.02_s0.5: omega_s = 0.019619606 +- 2.6e-05 (LL same fit 0.019619606; LLL exact 0.019803903; LL mean line 0.019607322);  g_c = 2w/b = 1.961961;  max|Sigma_sim - Sigma_LL| = 8.3e-14
+  rest_b0.02_s1.0: omega_s = 0.019803903 +- 3.5e-18 (LL same fit 0.019803903; LLL exact 0.019803903; LL mean line 0.019803903);  g_c = 2w/b = 1.980390;  max|Sigma_sim - Sigma_LL| = 7.7e-14
+  rest_b0.02_s2.0: omega_s = 0.019619606 +- 2.6e-05 (LL same fit 0.019619606; LLL exact 0.019803903; LL mean line 0.019607322);  g_c = 2w/b = 1.961961;  max|Sigma_sim - Sigma_LL| = 8.3e-14
+  orbit_b0.02: omega_orbit = 0.019803677 +- 1.3e-08 (LL same fit 0.019803677; E1-E0 = 0.019803903); pencil top line 0.019803903; max|pi_sim - pi_LL| = 5.5e-16
+  b = 0.02: omega_s / omega_orbit = 1.0000000057 +- 5.7e-09  ->  g = 2 w_s / w_orbit = 2.00000001;  g_c = 2 w_s/(eB/m) = 1.980390
+  json -> /home/rene/GIT/idea-pi/experiments/k7/sa4_rest_0.02.json

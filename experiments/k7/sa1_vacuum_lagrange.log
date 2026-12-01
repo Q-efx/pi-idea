@@ -1,0 +1,29 @@
+==============================================================================
+K7.sa1 A1.1b  Lagrangian parcel chain: what pushes each parcel of air into vacuum
+==============================================================================
+  edge zone 1e-03 of the column, ratio 1.05: 81 zones, 637 steps, 0.5s
+     edge-node speed at 2 ms =  1321.82 m/s = 0.7702 x 2c0/(g-1); exact parcel law at mu = m_last/2:  1201.39
+     fan interior: max |u/u_exact - 1| = 1.6e-03, max |a/a_exact - 1| = 8.8e-03
+     momentum: sum M u (2 ms) = 202.650000 N s/m^2 vs p0 t = 202.650000;  |sum M u - wall impulse| / max = 3.5e-16 (t <= 10 ms); energy drift 6.2e-06
+  edge zone 1e-06 of the column, ratio 1.05: 222 zones, 1329 steps, 0.0s
+     edge-node speed at 2 ms =  1592.19 m/s = 0.9278 x 2c0/(g-1); exact parcel law at mu = m_last/2:  1553.37
+     fan interior: max |u/u_exact - 1| = 4.4e-04, max |a/a_exact - 1| = 1.2e-03
+     momentum: sum M u (2 ms) = 202.650000 N s/m^2 vs p0 t = 202.650000;  |sum M u - wall impulse| / max = 4.6e-16 (t <= 10 ms); energy drift 5.7e-06
+  edge zone 1e-09 of the column, ratio 1.05: 364 zones, 2232 steps, 0.0s
+     edge-node speed at 2 ms =  1676.87 m/s = 0.9771 x 2c0/(g-1); exact parcel law at mu = m_last/2:  1664.68
+     fan interior: max |u/u_exact - 1| = 4.4e-04, max |a/a_exact - 1| = 1.3e-03
+     momentum: sum M u (2 ms) = 202.650000 N s/m^2 vs p0 t = 202.650000;  |sum M u - wall impulse| / max = 2.3e-16 (t <= 10 ms); energy drift 2.7e-06
+  edge zone 1e-12 of the column, ratio 1.05: 505 zones, 2756 steps, 0.0s
+     edge-node speed at 2 ms =  1703.63 m/s = 0.9927 x 2c0/(g-1); exact parcel law at mu = m_last/2:  1699.88
+     fan interior: max |u/u_exact - 1| = 4.5e-04, max |a/a_exact - 1| = 9.9e-04
+     momentum: sum M u (2 ms) = 202.650000 N s/m^2 vs p0 t = 202.650000;  |sum M u - wall impulse| / max = 4.6e-16 (t <= 10 ms); energy drift 5.6e-06
+  edge zone 1e-12 of the column, ratio 1.025: 970 zones, 5278 steps, 0.1s
+     edge-node speed at 2 ms =  1703.76 m/s = 0.9928 x 2c0/(g-1); exact parcel law at mu = m_last/2:  1699.88
+     fan interior: max |u/u_exact - 1| = 1.1e-04, max |a/a_exact - 1| = 8.8e-04
+     momentum: sum M u (2 ms) = 202.650000 N s/m^2 vs p0 t = 202.650000;  |sum M u - wall impulse| / max = 4.6e-16 (t <= 10 ms); energy drift 1.5e-06
+
+  exact fan: (1/t) int rho u dx = 101325.0000000000 Pa  vs p0 = 101325.0000000000  (rel 2.2e-16)
+  exact fan: kinetic energy grows at 2.173624e+07 W/m^2 = 0.625000 p0 c0; the gas's internal energy falls at the same rate (no energy crosses a plane in the still gas)
+  mass moving faster than 90% of 2c0/(g-1) at time t: rho0 c0 t (1-0.9)^6 = 1.0e-06 rho0 c0 t
+  mass moving faster than 99% of 2c0/(g-1) at time t: rho0 c0 t (1-0.99)^6 = 1.0e-12 rho0 c0 t
+  figure -> /home/rene/GIT/idea-pi/figures/k7/sa1_vacuum_lagrange.png
