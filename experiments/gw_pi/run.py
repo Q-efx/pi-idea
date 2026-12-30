@@ -9,7 +9,7 @@ os.environ["OPENBLAS_NUM_THREADS"] = "1"
 os.environ["MKL_NUM_THREADS"] = "1"
 if __name__ == "__main__" and "--hdf" not in sys.argv:
     subprocess.run(["uv", "run", "--no-project", "--python", "3.12",
-                    "--with", "numpy==2.5.4", "--with", "h5py",
+                    "--with", "numpy==2.5.4", "--with", "h5py==3.16.0",
                     "python", "-u", __file__, "--hdf"], check=True)
     sys.exit()
 
@@ -35,20 +35,21 @@ COLS = [robust.METHODS.index(m) for m in METHODS]
 
 
 def prepare(site):
-    path = Path(os.getenv("GW_DATA", "~/.local/share/openresearch/files/pi-idea/strain")).expanduser() / f"GW170817_{site}_4096Hz.hdf5"
+    path = Path(os.getenv("GW_DATA", "~/.local/share/openresearch/files/pi-idea/strain")).expanduser() / f"GW150914_{site}_4096Hz.hdf5"
     with h5py.File(path) as f:
         s = f["strain/Strain"]
-        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] == 1187007040
+        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] <= 1126259462 < s.attrs["Xstart"]+len(s)/FS
         assert f["meta/Detector"][()].decode() == site
-        good = (f["quality/simple/DQmask"][:] == 127).reshape(64,32).all(axis=1)
+        good = (f["quality/simple/DQmask"][:] == 127).reshape(-1,32).all(axis=1)
         inj = f["quality/injections/Injmask"][:]
-        assert np.all(inj & 3 == 3)
+        good &= ((inj & 3)==3).reshape(-1,32).all(1)
+        good &= abs(s.attrs["Xstart"]+32*np.arange(len(good))+16-1126259462)>96
         print("INPUT", path.name, s.shape, "DQ 127, injection masks", np.unique(inj))
-        raw = s[:].reshape(64, SIZE)
-    assert np.isfinite(raw).all()
-    ids = np.random.default_rng(20261230).permutation(np.flatnonzero(good[:46]))
-    assert len(ids)>=44
-    ids = ids[:44]
+        raw = s[:].reshape(-1, SIZE)
+    good &= np.isfinite(raw).all(1)
+    ids = np.random.default_rng(20261230).permutation(np.flatnonzero(good))
+    assert len(ids)>=76
+    ids = ids[:76]
     print("SPLIT 32s blocks PSD/test", ids[:12], ids[12:])
     # Median periodogram, estimated only on reserved blocks. Suppress drift.
     win = np.hanning(SIZE)
@@ -111,7 +112,7 @@ import csv
 import time
 from collections import defaultdict
 
-DEST = Path.home()/".local/share/openresearch/files/pi-idea/phase-dev"
+DEST = Path.home()/".local/share/openresearch/files/pi-idea/phase-final"
 TIMES = defaultdict(float)
 R = 5.25/11.25
 A = 3.0
@@ -179,7 +180,11 @@ def statistics(x):
     def lc(t):
         return np.logaddexp(t,-t)-np.log(2)
     def li(t):
-        return np.log(np.i0(t))
+        out = np.log(np.i0(np.minimum(t,600)))
+        big = t>600
+        y = t[big]
+        out[big] = y-.5*np.log(2*np.pi*y)+np.log1p(1/(8*y)+9/(128*y**2))
+        return out
     first = A*R*a
     uniform = li(A*R*one)+li(A*three)
     add("uniform",uniform)
@@ -190,6 +195,14 @@ def statistics(x):
     add("circular",concentrated)
     mixture = np.logaddexp(coherent,np.logaddexp(anchor,uniform)-np.log(2))-np.log(2)
     add("mixture",mixture)
+    # Simple alternative averaged over the six prespecified laws. All
+    # components share the same signal norm, so its penalty cancels.
+    fixed = [A*b,A*(b+e)/np.sqrt(2),A*e,-A*b]
+    population = np.logaddexp.reduce([lc(first+t) for t in fixed]+[anchor,uniform])-np.log(6)
+    add("population",population)
+    add("third_prior",np.logaddexp.reduce([lc(t) for t in fixed]+[li(A*three)]*2)-np.log(6))
+    # General first-phase uncertainty with an independent third.
+    add("partial_anchor",np.logaddexp(anchor+np.log(5),uniform)-np.log(6))
     # Confidence from relative evidence under tight vs independent priors.
     prob = np.exp(coherent-np.logaddexp(coherent,uniform))
     add("soft",prob*coherent+(1-prob)*uniform)
@@ -206,9 +219,10 @@ def statistics(x):
         add(f"max{n}",np.max(abs(t),axis=1))
         weights = np.exp(K*np.cos(theta))
         add(f"mean{n}",(t**2)@(weights/weights.sum()))
-        like = np.cosh(t)
-        add(f"bank{n}",np.log(like.mean(1)))
-        add(f"vm{n}",np.log(like@(weights/weights.sum())))
+        shift = abs(t).max(axis=1)
+        like = np.exp(lc(t)-shift[:,None])
+        add(f"bank{n}",shift+np.log(like.mean(1)))
+        add(f"vm{n}",shift+np.log(like@(weights/weights.sum())))
     return scores
 
 
@@ -226,7 +240,7 @@ def check():
     TIMES.clear()
 
 B = 500
-CAL = 12
+CAL = 24
 LEVELS = [.01,.05]
 LABELS = CASES+["mixed"]
 
@@ -288,12 +302,14 @@ def evaluate(site,records,files,p):
                     mask = (params[sub]==point).all(2)
                     counts = passed.transpose(0,2,1)[mask].sum(0)
                     files["cells"].writerow([site,mode,level,name,*point,mask.sum(),*counts])
+                if level==.01 and name in ("population","weighted_energy","third_prior","anchor","free"):
+                    print("FPR",site,mode,name,r[0,0],np.quantile(r[1:,0],[.025,.975]))
                 for j,label in enumerate(LABELS):
                     fp = (r if j else r0)[:,0]
                     files["rates"].writerow([site,mode,level,name,label,c if j else c0,
                         fp[0],*np.quantile(fp[1:],[.025,.975]),hit[0,j],
                         *np.quantile(hit[1:,j],[.025,.975])])
-            for baseline in ["free","energy","joint","weighted_energy","uniform","anchor","mixture","free_ratio"]:
+            for baseline in ["free","energy","joint","weighted_energy","uniform","anchor","mixture","free_ratio","population","third_prior","partial_anchor"]:
                 for name,h in res.items():
                     delta = h-res[baseline]
                     limits = np.quantile(delta[1:],[.025,.975],axis=0)
@@ -302,11 +318,14 @@ def evaluate(site,records,files,p):
             if level==.01:
                 for name,h in res.items():
                     print("RATE",site,mode,name,h[0].round(5).tolist())
+                for base in ["third_prior","weighted_energy","anchor","uniform","free","partial_anchor"]:
+                    diff = res["population"][:,-1]-res[base][:,-1]
+                    print("PAIRED",site,mode,"population minus",base,diff[0],np.quantile(diff[1:],[.025,.975]))
                 if not held:
-                    for name in ["joint","free","energy","uniform","mixture","soft","anchor","weighted_energy"]:
+                    for name in ["joint","free","energy","uniform","mixture","population","anchor","weighted_energy","third_prior","partial_anchor"]:
                         p.row("population",sample=site+"_"+name,mixed=hval(res,name),
                               aligned=res[name][0,1],random=res[name][0,6])
-                    headline = hval(res,"mixture")
+                    headline = hval(res,"population")
             p.step(evaluate.step+1)
             evaluate.step += 1
     return headline
@@ -321,9 +340,9 @@ if __name__ == "__main__":
     import platform
     from contextlib import ExitStack
     start = time.perf_counter()
-    print("CONFIG dev",platform.platform(),np.__version__,h5py.__version__,
+    print("CONFIG validation",platform.platform(),np.__version__,h5py.__version__,
           "A,R,K",A,R,K,"cases",LABELS,"equal mixture excluding reference",
-          "bootstrap",B,"cal blocks",CAL,"seed 57000+100*site+block")
+          "bootstrap",B,"cal blocks",CAL,"seed 67000+100*site+block")
     DEST.mkdir(parents=True,exist_ok=True)
     p = orx.progress(total=2,phase="setup",unit="recordings")
     check()
@@ -333,12 +352,12 @@ if __name__ == "__main__":
         data[site] = prepare(site)
         p.step(i+1)
     records = {}
-    with p.phase("recovery",total=64,unit="blocks") as r:
+    with p.phase("recovery",total=128,unit="blocks") as r:
         for i,(site,noise) in enumerate(data.items()):
             records[site] = []
             for b,block in enumerate(noise):
-                records[site].append(trials(block,ops,57000+100*i+b))
-                r.step(32*i+b+1)
+                records[site].append(trials(block,ops,67000+100*i+b))
+                r.step(64*i+b+1)
     print("SETUP AND FEATURES seconds",time.perf_counter()-start)
     summary = {}
     with p.phase("analysis",total=8,unit="comparisons") as r, ExitStack() as stack:
@@ -352,11 +371,15 @@ if __name__ == "__main__":
         for site in records:
             summary[site+"_mixed"] = evaluate(site,records[site],files,r)
         r.step(8,**summary)
+    with open(DEST/"timing.csv","w",newline="") as stream:
+        writer = csv.writer(stream)
+        writer.writerow(["method","incremental_seconds"])
+        writer.writerows(TIMES.items())
     print("INCREMENTAL SCORE SECONDS",dict(TIMES))
     if os.name=="nt":
         import ctypes
-        mem = (ctypes.c_size_t*12)()
-        ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),
-                                                ctypes.byref(mem),ctypes.sizeof(mem))
-        print("Peak working set bytes",mem[1])
+        mem = (ctypes.c_size_t*9)()
+        ok = ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1),
+                                                      ctypes.byref(mem),ctypes.sizeof(mem))
+        print("Peak working set bytes",mem[1] if ok else "unavailable")
     print("SUMMARY",summary,"seconds",time.perf_counter()-start)

@@ -1,8 +1,8 @@
-<signal name="H1_mixed" label="Hanford mixture" scale="100" unit="%" better="higher"/>
-<signal name="L1_mixed" label="Livingston mixture" scale="100" unit="%" better="higher"/>
+<signal name="H1_mixed" label="Hanford population prior" scale="100" unit="%" better="higher"/>
+<signal name="L1_mixed" label="Livingston population prior" scale="100" unit="%" better="higher"/>
 <signal name="mixed" label="Mixed" scale="100" unit="%" better="higher"/>
 <signal name="aligned" label="Aligned" scale="100" unit="%" better="higher"/>
 <signal name="random" label="Both random" scale="100" unit="%" better="higher"/>
 <view headline="H1_mixed L1_mixed">
- <table name="population" columns="sample mixed aligned random" last="16"/>
+ <table name="population" columns="sample mixed aligned random" last="20"/>
 </view>
