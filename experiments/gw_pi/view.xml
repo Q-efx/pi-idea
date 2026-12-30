@@ -1,12 +1,9 @@
-<signal name="stress_matched" label="Matched" scale="100" unit="%" better="higher"/>
-<signal name="stress_locked" label="Phase locked" scale="100" unit="%" better="higher"/>
-<signal name="stress_joint" label="Joint" scale="100" unit="%" better="higher"/>
-<signal name="stress_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
-<signal name="stress_adjacent" label="Neighbors" scale="100" unit="%" better="higher"/>
-<signal name="stress_random_pairs" label="Random pairs" scale="100" unit="%" better="higher"/>
-<signal name="stress_single_clip" label="Unpaired" scale="100" unit="%" better="higher"/>
-<view headline="stress_locked">
- <stats of="stress_matched stress_locked stress_joint stress_joint_clip" title="Phase estimates in the combined stress test"/>
- <stats of="stress_single_clip stress_adjacent stress_random_pairs" title="Clipped phase sums"/>
- <table name="robust" columns="condition method rate false_alarm first_only third_only low high"/>
+<signal name="aligned_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
+<signal name="aligned_joint" label="Joint" scale="100" unit="%" better="higher"/>
+<signal name="aligned_matched" label="Matched" scale="100" unit="%" better="higher"/>
+<signal name="rate" label="Recovery" scale="100" unit="%" better="higher"/>
+<signal name="false_alarm" label="False alarms" scale="100" unit="%" better="lower"/>
+<view headline="aligned_joint_clip">
+ <stats of="aligned_matched aligned_joint aligned_joint_clip" title="Aligned injections"/>
+ <table name="recovery" columns="case method rate false_alarm hits false trials"/>
 </view>

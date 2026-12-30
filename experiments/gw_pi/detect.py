@@ -109,7 +109,7 @@ def score(y, rng, bank, readers):
     return np.abs(np.column_stack(vals)), GRID[fitted], np.abs(folded@unit(MASK).T/2)
 
 
-def batch(seed, n, condition, injection, ops, scorer=score):
+def batch(seed, n, condition, injection, ops, scorer=score, real_noise=None):
     # Identical noise, populations, and draws across methods. Null and
     # injected trials can be paired within a split. Calibration never reused.
     rng = np.random.default_rng(seed)
@@ -117,7 +117,7 @@ def batch(seed, n, condition, injection, ops, scorer=score):
     phi,v = track(beta)
     phi += rng.uniform(0,2*np.pi,size=(n,1))
     rho2 = 30.
-    noise = rng.normal(size=(n,N))
+    noise = rng.normal(size=(n,N)) if real_noise is None else real_noise.copy()
     if condition in ('stress','modulation','bursts'):
         shift = rng.uniform(-.35,.35,size=(n,1))*np.sin(2*np.pi*T)
         if condition != 'bursts':
