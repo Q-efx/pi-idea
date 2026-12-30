@@ -109,7 +109,7 @@ def score(y, rng, bank, readers):
     return np.abs(np.column_stack(vals)), GRID[fitted], np.abs(folded@unit(MASK).T/2)
 
 
-def batch(seed, n, condition, injection, ops, scorer=score):
+def batch(seed, n, condition, injection, ops, scorer=score, offset=0):
     # Identical noise, populations, and draws across methods. Null and
     # injected trials can be paired within a split. Calibration never reused.
     rng = np.random.default_rng(seed)
@@ -132,7 +132,9 @@ def batch(seed, n, condition, injection, ops, scorer=score):
     a1,a2,a3 = amplitudes(3,60,v0*v)
     h2 = a2*np.cos(2*phi)
     scale = rho2/np.linalg.norm(h2,axis=1,keepdims=True)
-    h3 = scale*a3*np.cos(3*phi)
+    phase_error = (rng.uniform(0,2*np.pi,(n,1)) if offset=='uniform'
+                   else np.deg2rad(offset))
+    h3 = scale*a3*np.cos(3*phi+phase_error)
     h1 = scale*a1*np.cos(phi)
     if injection=='q3':
         add = h1+h3

@@ -1,2 +1,2 @@
-{"plan":[{"phase":"setup","of":1,"unit":"environment"},{"phase":"robustness","of":4,"unit":"conditions"}],
-"brief":{"question":"Do clipping, opposite-phase pairing or phase locking improve odd-mode readout?","healthy":"Nulls calibrated separately per condition at 1%. White-only thresholds may fail on glitches.","worth_a_flag":"NaN or failed projection check."}}
+{"plan":[{"phase":"setup","of":1,"unit":"environment"},{"phase":"calibrate","of":1,"unit":"suite"},{"phase":"offsets","of":8,"unit":"cases"}],
+"brief":{"question":"When does phase locking fail?","healthy":"Locked projection should fall to approximately 1% at 90 degrees.","worth_a_flag":"A locked projection greater than the unconstrained magnitude."}}
