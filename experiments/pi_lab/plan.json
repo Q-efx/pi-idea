@@ -3,8 +3,10 @@
            {"phase":"masks","of":1,"unit":"suite"},
            {"phase":"vibration","of":1,"unit":"suite"},
            {"phase":"integration","of":1,"unit":"suite"},
-           {"phase":"preparation","of":1,"unit":"suite"}],
-  "brief":{"question":"How robust are phase reversals to drift, detuning or higher harmonics?",
-           "healthy":"All three suites pass analytic checks. Near-zero errors are expected on tuned examples.",
+           {"phase":"preparation","of":1,"unit":"suite"},
+           {"phase":"randomize","of":1,"unit":"suite"}],
+  "brief":{"question":"Does randomization lower worst expected return over 70 assignments of weight errors?",
+           "healthy":"All five suites pass analytic checks. Near-zero errors are expected on tuned examples.",
+           "noise":"The grid alias stress case at exactly 128 cycles has expected RMSE 0.707. An observed 0.716 is normal.",
            "worth_a_flag":"An assertion failure or nonfinite value invalidates the suite."}
 }

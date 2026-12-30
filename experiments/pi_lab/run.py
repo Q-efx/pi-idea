@@ -20,6 +20,7 @@ def main():
     import vibration
     import integration
     import preparation
+    import randomize
     print("Half-turn tests", sys.version, "NumPy", np.__version__)
     print("Oscillators", vibration.FREQUENCIES, "damping", vibration.ZETA)
     print("Integration", integration.CASES, "pilot", integration.ANGLES,
@@ -54,6 +55,14 @@ def main():
             stage.row('preparation', **row)
             if row['model']=='shared' and row['rms']==.1:
                 summary[row['scenario']+'_return'] = row['parity']
+        stage.step(1, **summary)
+    with progress.phase("randomize", total=1, unit="suite") as stage:
+        rows = randomize.run()
+        print("DATA randomize", json.dumps(rows, allow_nan=False, separators=(',', ':')))
+        for row in rows:
+            stage.row('randomize', **row)
+            if row['model']=='shared' and row['rms']==.1:
+                summary[row['method']+'_worst_return'] = row['worst']
         stage.step(1, **summary)
     print("SUMMARY", json.dumps(summary, allow_nan=False))
 
