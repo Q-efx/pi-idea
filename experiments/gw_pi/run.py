@@ -95,7 +95,7 @@ def trials(noise, ops, seed):
         return noise[:n]+scale*base, scale*a1, scale*a3
 
     def score(y):
-        return robust.score(y,rng,*ops)[0][:,COLS]
+        return features(y,ops)
 
     ref,b1,b3 = waves(3.,60.,30.)
     main,a1,a3 = waves(*params.T[:,:,None])
@@ -106,71 +106,257 @@ def trials(noise, ops, seed):
     return params,np.stack(result)
 
 
-def report(site, records, p):
-    params = np.stack([r[0] for r in records])
-    values = np.stack([r[1] for r in records])
-    assert np.isfinite(values).all()
-    # Null has dominant mode only. Two operating points: reference and
-    # pooled mixed population. Never retune by phase, strength, q or angle.
-    def measure(x):
-        null = x[:,:2].transpose(1,0,2,3).reshape(2,-1,4)
-        cut = np.partition(null,-47,axis=1)[:,-47]
-        # Broadcast each case's four thresholds across blocks and trials.
-        by_case = cut[[0] + [1]*(len(CASES)-1)]
-        hits = x[:,2:] > by_case[None,:,None,:]
-        assert hits.shape == x[:,2:].shape
-        return (null>cut[:,None]).sum(1),hits
 
-    fp,hits = measure(values)
-    assert (fp==46).all()
-    print("FALSE",site,fp.tolist(),"per 4608 nulls")
+import csv
+import time
+from collections import defaultdict
+
+DEST = Path.home()/".local/share/openresearch/files/pi-idea/phase-dev"
+TIMES = defaultdict(float)
+R = 5.25/11.25
+A = 3.0
+K = 4.0
+
+
+def operators():
+    bank = d.build_bank()[0]
+    ops = []
+    for j,beta in enumerate(d.GRID):
+        q = bank[2*j:2*j+2]
+        t,v = d.track(beta)
+        fit = np.linalg.pinv((v**2*np.array([-np.cos(2*t),np.sin(2*t)])).T)
+        # Sign of first mode absorbed here. Positive sine coefficient in
+        # complex output corresponds to a positive injected phase shift.
+        b = v**3*np.array([-np.cos(t),np.sin(t),np.cos(3*t),-np.sin(3*t)])
+        b -= (b@q.T)@q
+        g = b@b.T
+        lam,u = np.linalg.eigh(g)
+        white = (u/np.sqrt(lam))@u.T@b
+        np.testing.assert_allclose(white@white.T,np.eye(4),atol=1e-10)
+        ops.append((fit,b,g,white,np.linalg.qr(b[2:].T)[0]))
+    return bank,ops
+
+
+def features(y,ops):
+    bank,models = ops
+    jbest = ((y@bank.T).reshape(len(y),-1,2)**2).sum(2).argmax(1)
+    out = np.empty((len(y),8))
+    for j in np.unique(jbest):
+        ix = np.flatnonzero(jbest==j)
+        x = y[ix]
+        fit,b,g,white,third = models[j]
+        a,c = (x@fit.T).T
+        t = .5*np.arctan2(c,a)
+        raw = x@b.T
+        z = (x@white.T).reshape(-1,2,2)
+        z = (z[:,:,0]+1j*z[:,:,1])*np.exp(-1j*t[:,None]*[1,3])
+        def locked(r):
+            h = np.column_stack([r*np.cos(t),r*np.sin(t),np.cos(3*t),np.sin(3*t)])
+            return abs((raw*h).sum(1))/np.sqrt(((h@g)*h).sum(1))
+        out[ix] = np.column_stack([locked(0),locked(R),np.linalg.norm(x@third,axis=1),
+                                   z.real,z.imag,np.linalg.norm(x@fit.T,axis=1)])
+    return out
+
+
+def statistics(x):
+    locked,joint,free,a,b,c,e,_ = x.T
+    z,w = a+1j*c,b+1j*e
+    one,three = abs(z),abs(w)
+    scores = dict(locked=locked,joint=joint,free=free)
+    last = time.perf_counter()
+    def add(name,value):
+        nonlocal last
+        scores[name] = value
+        now = time.perf_counter()
+        TIMES[name] += now-last
+        last = now
+
+    energy = one**2+three**2
+    add("energy",energy)
+    add("weighted_energy",R**2*one**2+three**2)
+    add("free_ratio",R*one+three)
+    # Sign mixture accounts for the two possible orbital phases.
+    def lc(t):
+        return np.logaddexp(t,-t)-np.log(2)
+    def li(t):
+        return np.log(np.i0(t))
+    first = A*R*a
+    uniform = li(A*R*one)+li(A*three)
+    add("uniform",uniform)
+    anchor = lc(first)+li(A*three)
+    add("anchor",anchor)
+    coherent = lc(first+A*b)
+    concentrated = np.logaddexp(first+li(abs(K+A*w)),-first+li(abs(K-A*w)))-np.log(2)-li(K)
+    add("circular",concentrated)
+    mixture = np.logaddexp(coherent,np.logaddexp(anchor,uniform)-np.log(2))-np.log(2)
+    add("mixture",mixture)
+    # Confidence from relative evidence under tight vs independent priors.
+    prob = np.exp(coherent-np.logaddexp(coherent,uniform))
+    add("soft",prob*coherent+(1-prob)*uniform)
+    add("switch",np.maximum(coherent,uniform))
+    # Under orbital rotation h_m -> exp(i*m*alpha) h_m.
+    # In the dominant frame the bispectrum reduces to z*conj(w).
+    bis = (z*w.conj()).real
+    add("bispectrum",bis)
+    add("closure",(z**3*w.conj()).real)
+    add("bounded",three**2+2*R*bis/np.sqrt(1+one**2/4))
+    for n in (4,8,16,32,64):
+        theta = 2*np.pi*np.arange(n)/n
+        t = first[:,None]+A*(b[:,None]*np.cos(theta)+e[:,None]*np.sin(theta))
+        add(f"max{n}",np.max(abs(t),axis=1))
+        weights = np.exp(K*np.cos(theta))
+        add(f"mean{n}",(t**2)@(weights/weights.sum()))
+        like = np.cosh(t)
+        add(f"bank{n}",np.log(like.mean(1)))
+        add(f"vm{n}",np.log(like@(weights/weights.sum())))
+    return scores
+
+
+def check():
+    rng = np.random.default_rng(42)
+    x = rng.normal(size=(500,8))
+    s = statistics(x)
+    for exact,bank in [("anchor","bank64"),("circular","vm64")]:
+        err = abs(s[exact]-s[bank]).max()
+        print("INTEGRATION",exact,err)
+        assert err<1e-10
+    x[:,3:7] *= -1
+    for name,value in statistics(x).items():
+        np.testing.assert_allclose(value,s[name],atol=1e-10)
+    TIMES.clear()
+
+B = 500
+CAL = 12
+LEVELS = [.01,.05]
+LABELS = CASES+["mixed"]
+
+
+def measure(values,ref,held,level):
+    # Each bootstrap draw resamples whole 32 s blocks, with identical
+    # multiplicities across all scores, phases and null/injection pairs.
+    n = len(values)
+    start = CAL if held else 0
+    test = values[start:]
+    train = values[:CAL] if held else values
     rng = np.random.default_rng(815)
-    boot = []
-    for _ in range(500):
-        _,h = measure(values[rng.integers(32,size=32)])
-        rates = h.mean((0,2))
-        boot.append(rates[:,1,None]-rates[:,[0,3]])
-    intervals = np.quantile(boot,[.025,.975],axis=0)
-    summary = {}
-    for j,name in enumerate(CASES):
-        h = hits[:,j]
-        rates = h.mean((0,1))
-        row = dict(sample=site+"_"+name,locked=rates[0],joint=rates[1],
-                   clipped=rates[2],free=rates[3],gain=rates[1]-rates[0],
-                   low=intervals[0,j,0],high=intervals[1,j,0])
-        print("RESULT",json.dumps(row),"joint minus free CI",intervals[:,j,1].tolist())
-        p.row("population",**row)
-        summary[site+"_"+name] = rates[1]
-        if j==0:
-            continue
-        for axis,label in enumerate(["q","inclination","rho2"]):
-            for level in np.unique(GRID[:,axis]):
-                selected = h[params[:,:,axis]==level]
-                print("MARGINAL",site,name,label,level,len(selected),selected.mean(0).tolist())
-        for point in GRID[:36]:
-            selected = h[(params==point).all(2)]
-            assert len(selected)==128
-            print("CELL",site,name,point.tolist(),len(selected),selected.sum(0).tolist())
-    return summary
+    def draws(m):
+        return np.vstack([np.ones(m,int),rng.multinomial(m,np.full(m,1/m),size=B)])
+    wt = draws(len(test))
+    wc = draws(len(train)) if held else wt
+    null = train[:,int(not ref)]
+    target = null.size-round(level*null.size)
+    order = null.ravel().argsort()
+    # Find weighted empirical null quantiles for all replicates.
+    ranks = np.cumsum(wc[:,order//null.shape[1]],axis=1,dtype=np.int32)
+    cuts = null.ravel()[order[(ranks<target).sum(1)]]
+    idx = [0,2] if ref else [1,3,4,5,6,7,8]
+    rates = np.zeros((B+1,len(idx)))
+    for i,block in enumerate(test):
+        for j,k in enumerate(idx):
+            rates[:,j] += wt[:,i]*np.searchsorted(np.sort(block[k]),cuts,side="right")
+    rates = 1-rates/(len(test)*null.shape[1])
+    if not held:
+        assert abs(rates[0,0]-(null.size-target)/null.size)<1e-10
+    return cuts[0],rates
 
 
+def evaluate(site,records,files,p):
+    params = np.stack([r[0] for r in records])
+    x = np.stack([r[1] for r in records])
+    np.savez_compressed(DEST/f"{site}.npz",params=params,x=x)
+    scores = statistics(x.reshape(-1,8))
+    scores = {k:v.reshape(x.shape[:-1]) for k,v in scores.items()}
+    for name,v in scores.items():
+        assert np.isfinite(v).all(),name
+        for level in [.002,.005,.01,.02,.05,.1,.2,.4,.6,.8]:
+            null = v[:,1].ravel()
+            cut = np.sort(null)[-round(level*len(null))-1]
+            rates = (v[:,3:]>cut).mean((0,2))
+            files["roc"].writerow([site,name,(null>cut).mean(),*rates,rates.mean()])
+    for held in [False,True]:
+        mode = "held" if held else "equal"
+        for level in LEVELS:
+            res = {}
+            for name,v in scores.items():
+                c0,r0 = measure(v,True,held,level)
+                c,r = measure(v,False,held,level)
+                hit = np.column_stack([r0[:,1],r[:,1:],r[:,1:].mean(1)])
+                res[name] = hit
+                sub = slice(CAL if held else 0,None)
+                passed = v[sub,3:]>c
+                for point in GRID[:36]:
+                    mask = (params[sub]==point).all(2)
+                    counts = passed.transpose(0,2,1)[mask].sum(0)
+                    files["cells"].writerow([site,mode,level,name,*point,mask.sum(),*counts])
+                for j,label in enumerate(LABELS):
+                    fp = (r if j else r0)[:,0]
+                    files["rates"].writerow([site,mode,level,name,label,c if j else c0,
+                        fp[0],*np.quantile(fp[1:],[.025,.975]),hit[0,j],
+                        *np.quantile(hit[1:,j],[.025,.975])])
+            for baseline in ["free","energy","joint","weighted_energy","uniform","anchor","mixture","free_ratio"]:
+                for name,h in res.items():
+                    delta = h-res[baseline]
+                    limits = np.quantile(delta[1:],[.025,.975],axis=0)
+                    for j,label in enumerate(LABELS):
+                        files["contrasts"].writerow([site,mode,level,name,baseline,label,delta[0,j],*limits[:,j]])
+            if level==.01:
+                for name,h in res.items():
+                    print("RATE",site,mode,name,h[0].round(5).tolist())
+                if not held:
+                    for name in ["joint","free","energy","uniform","mixture","soft","anchor","weighted_energy"]:
+                        p.row("population",sample=site+"_"+name,mixed=hval(res,name),
+                              aligned=res[name][0,1],random=res[name][0,6])
+                    headline = hval(res,"mixture")
+            p.step(evaluate.step+1)
+            evaluate.step += 1
+    return headline
+
+
+def hval(res,name):
+    return float(res[name][0,-1])
+
+
+evaluate.step = 0
 if __name__ == "__main__":
-    print("CONFIG post-whitening blind fixed joint q3 i60, methods",METHODS,
-          "q x inc x rho2",GRID[:36].tolist(),"cases",CASES,
-          "third offsets in degrees, random phases uniform 0..2pi, paired 500 block bootstrap")
+    import platform
+    from contextlib import ExitStack
+    start = time.perf_counter()
+    print("CONFIG dev",platform.platform(),np.__version__,h5py.__version__,
+          "A,R,K",A,R,K,"cases",LABELS,"equal mixture excluding reference",
+          "bootstrap",B,"cal blocks",CAL,"seed 57000+100*site+block")
+    DEST.mkdir(parents=True,exist_ok=True)
     p = orx.progress(total=2,phase="setup",unit="recordings")
-    sites = {}
+    check()
+    ops = operators()
+    data = {}
     for i,site in enumerate(["H1","L1"]):
-        sites[site] = prepare(site)
+        data[site] = prepare(site)
         p.step(i+1)
-    ops = d.build_bank()
-    summary = {}
+    records = {}
     with p.phase("recovery",total=64,unit="blocks") as r:
-        for i,(site,noise) in enumerate(sites.items()):
-            records = []
+        for i,(site,noise) in enumerate(data.items()):
+            records[site] = []
             for b,block in enumerate(noise):
-                records.append(trials(block,ops,57000+100*i+b))
+                records[site].append(trials(block,ops,57000+100*i+b))
                 r.step(32*i+b+1)
-            summary.update(report(site,records,r))
-        r.step(64,**summary)
-    print("SUMMARY",json.dumps(summary))
+    print("SETUP AND FEATURES seconds",time.perf_counter()-start)
+    summary = {}
+    with p.phase("analysis",total=8,unit="comparisons") as r, ExitStack() as stack:
+        files = {}
+        for name,cols in dict(rates="site mode level method case cut fpr fpr_lo fpr_hi rate lo hi",
+                contrasts="site mode level method baseline case delta lo hi",
+                cells="site mode level method q inc snr trials "+" ".join(CASES[1:]),
+                roc="site method fpr "+" ".join(LABELS[1:])).items():
+            files[name] = csv.writer(stack.enter_context(open(DEST/(name+".csv"),"w",newline="")))
+            files[name].writerow(cols.split())
+        for site in records:
+            summary[site+"_mixed"] = evaluate(site,records[site],files,r)
+        r.step(8,**summary)
+    print("INCREMENTAL SCORE SECONDS",dict(TIMES))
+    if os.name=="nt":
+        import ctypes
+        mem = (ctypes.c_size_t*12)()
+        ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.windll.kernel32.GetCurrentProcess(),
+                                                ctypes.byref(mem),ctypes.sizeof(mem))
+        print("Peak working set bytes",mem[1])
+    print("SUMMARY",summary,"seconds",time.perf_counter()-start)
