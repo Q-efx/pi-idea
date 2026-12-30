@@ -182,6 +182,7 @@ def statistics(x):
     def li(t):
         out = np.log(np.i0(np.minimum(t,600)))
         big = t>600
+        if not np.any(big): return out
         y = t[big]
         out[big] = y-.5*np.log(2*np.pi*y)+np.log1p(1/(8*y)+9/(128*y**2))
         return out
