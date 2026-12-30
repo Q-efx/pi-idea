@@ -1,0 +1,7 @@
+{"plan":[{"phase":"setup","of":1,"unit":"environment"},
+         {"phase":"symmetry","of":2,"unit":"models"},
+         {"phase":"leakage","of":1,"unit":"suite"},
+         {"phase":"detection","of":1,"unit":"suite"}],
+ "brief":{"question":"Does phase differencing or randomization outperform coherent odd-mode readout?",
+          "healthy":"Near-zero odd fractions for symmetric sources, distinct thresholds calibrated at 1%.",
+          "worth_a_flag":"Nonfinite entries or a failed symmetry or linearity assertion."}}
