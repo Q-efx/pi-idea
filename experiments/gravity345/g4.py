@@ -198,8 +198,10 @@ def subdivisions(sys):
     rows = []
     for per_orbit in (16,24,32):
         for rule in ("midpoint","gauss2"):
-            # Compatible with both rules, including two evaluations per Gauss panel.
-            ks = [k for k in (1,2,3,4,6,8) if per_orbit%(2*k)==0]
+            # At 24 calls, eighths permit three midpoints but no integer
+            # number of two-node Gauss panels. Filter each rule separately.
+            nodes = 2 if rule=="gauss2" else 1
+            ks = [k for k in (1,2,3,4,6,8) if per_orbit%(nodes*k)==0]
             tests = [(k,"time") for k in ks]+[(2,"phase"),(2,"uniform_time"),(2,"log_x")]
             ref = {}
             for k,mode in tests:
@@ -399,6 +401,7 @@ def run(out: Path) -> dict[str, float]:
                          if r["variable"]=="time" and r["rule"]=="midpoint"
                          and r["phase_bins_per_orbit"]==k])
     full, half, quarter, eighth = [by_k(k) for k in (1,2,4,8)]
+    assert len(full)==len(half)==len(quarter)==len(eighth)==3*len(systems)
     print("G4 midpoint strict full > half > quarter > eighth",
           int(np.sum((full>half)&(half>quarter)&(quarter>eighth))),"of",len(full),
           "half to eighth relative reduction (%)",100*(1-eighth/half))
