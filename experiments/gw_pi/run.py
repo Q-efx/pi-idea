@@ -115,7 +115,10 @@ def report(site, records, p):
     def measure(x):
         null = x[:,:2].transpose(1,0,2,3).reshape(2,-1,4)
         cut = np.partition(null,-47,axis=1)[:,-47]
-        hits = x[:,2:] > cut[[0,1,1,1,1,1,1]]
+        # Broadcast each case's four thresholds across blocks and trials.
+        by_case = cut[[0] + [1]*(len(CASES)-1)]
+        hits = x[:,2:] > by_case[None,:,None,:]
+        assert hits.shape == x[:,2:].shape
         return (null>cut[:,None]).sum(1),hits
 
     fp,hits = measure(values)
