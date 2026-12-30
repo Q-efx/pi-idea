@@ -1,0 +1,29 @@
+{
+  "plan": [
+    {
+      "phase": "setup",
+      "of": 1,
+      "unit": "environment"
+    },
+    {
+      "phase": "rotors",
+      "of": 1,
+      "unit": "suite"
+    },
+    {
+      "phase": "energy",
+      "of": 1,
+      "unit": "suite"
+    },
+    {
+      "phase": "clocks",
+      "of": 1,
+      "unit": "suite"
+    }
+  ],
+  "brief": {
+    "question": "Do gravity harmonics cancel, do half-orbit bins improve accuracy and do binary clocks improve held-out waveforms?",
+    "healthy": "Three short deterministic checks. Perfect 2f suppression is a symmetry result.",
+    "worth_a_flag": "Any assertion failure, runtime warning or missing PASS line."
+  }
+}

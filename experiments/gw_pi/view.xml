@@ -1,0 +1,11 @@
+<signal name="matched_0" label="Matched" scale="100" unit="%" better="higher"/>
+<signal name="locked_0" label="Locked" scale="100" unit="%" better="higher"/>
+<signal name="partial_0" label="Partial" scale="100" unit="%" better="higher"/>
+<signal name="matched_uniform" label="Matched" scale="100" unit="%" better="higher"/>
+<signal name="locked_uniform" label="Locked" scale="100" unit="%" better="higher"/>
+<signal name="partial_uniform" label="Partial" scale="100" unit="%" better="higher"/>
+<view headline="locked_0">
+ <stats of="matched_0 locked_0 partial_0" title="Expected phase"/>
+ <stats of="matched_uniform locked_uniform partial_uniform" title="Random relative phase"/>
+ <table name="offsets" columns="angle method rate false_alarm delta low high"/>
+</view>

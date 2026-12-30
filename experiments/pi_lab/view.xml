@@ -1,0 +1,25 @@
+<signal name="two_sums" label="Two sums" digits="7" better="lower"/>
+<signal name="nominal" label="Best at zero drift" digits="7" better="lower"/>
+<signal name="oracle" label="Exhaustive at target drift" digits="7" better="lower"/>
+<signal name="greedy" label="Greedy" digits="7" better="lower"/>
+<signal name="dual_worst" label="Worst dual-mode ratio" digits="4" better="lower"/>
+<signal name="grid_alias" label="Grid error at harmonic 128" digits="4" better="lower"/>
+<signal name="jitter" label="Mean return" digits="7" better="lower"/>
+<signal name="residual_vs_step" label="Amplitude / step" digits="5" better="lower"/>
+<signal name="rmse" label="RMSE" digits="6" better="lower"/>
+<signal name="shuffled_return" label="Scrambled weights" digits="7" better="lower"/>
+<signal name="tilt_return" label="Linear tilt" digits="7" better="lower"/>
+<signal name="aligned_return" label="Aligned error" digits="7" better="lower"/>
+<signal name="fixed_worst_return" label="Best fixed" digits="7" better="lower"/>
+<signal name="seven_worst_return" label="Seven masks" digits="7" better="lower"/>
+<signal name="minimax_worst_return" label="Optimized mix" digits="7" better="lower"/>
+<view headline="minimax_worst_return shuffled_return two_sums">
+  <stats of="minimax_worst_return seven_worst_return fixed_worst_return" title="Worst expected return at 10% high/low error"/>
+  <table name="randomize" columns="model rms method worst average revealed continuous tail95"/>
+  <stats of="shuffled_return tilt_return aligned_return" title="Parity mask return at 10% RMS population error"/>
+  <table name="preparation" columns="model scenario rms parity alternating block rank ties"/>
+  <stats of="two_sums nominal oracle greedy" title="Return probability under timing noise over 1,000 states"/>
+  <table name="masks" columns="case method jitter ideal heavy independent optimal"/>
+  <table name="vibration" columns="budget method mode case residual_vs_step"/>
+  <table name="integration" columns="case method rmse rmse_ratio_iid"/>
+</view>

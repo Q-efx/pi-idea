@@ -1,0 +1,2 @@
+{"plan":[{"phase":"setup","of":1,"unit":"environment"},{"phase":"calibrate","of":1,"unit":"suite"},{"phase":"offsets","of":8,"unit":"cases"}],
+"brief":{"question":"When does phase locking fail?","healthy":"Locked projection should fall to approximately 1% at 90 degrees.","worth_a_flag":"A locked projection greater than the unconstrained magnitude."}}
