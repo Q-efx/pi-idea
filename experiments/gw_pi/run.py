@@ -30,7 +30,7 @@ import robust
 
 FS = 4096
 SIZE = FS * 32
-METHODS = ["matched", "joint", "joint_clip"]
+METHODS = ["matched", "locked", "joint", "joint_clip", "full_locked", "full_joint", "full_joint_clip"]
 COLS = [robust.METHODS.index(m) for m in METHODS]
 
 
@@ -85,27 +85,38 @@ def evaluate(noise, progress):
         test = np.array(test)
         assert np.isfinite(null).all() and np.isfinite(test).all()
 
-        def measure(c,b,t):
-            k = int(d.FAR*54*160)
-            cut = np.partition(c.reshape(-1,3),-k-1,axis=0)[-k-1]
-            return cut, (b>cut).sum((0,1)), (t>cut).sum((0,1))
+        # Empirical ROC at exactly 86 false positives. A separate
+        # calibration-only threshold audits transfer to held-out blocks.
+        k = 86
+        def threshold(x):
+            return np.partition(x.reshape(-1,len(METHODS)),-k-1,axis=0)[-k-1]
 
-        cut, false, hits = measure(cal,blank,test)
+        cut = threshold(blank)
+        false = (blank>cut).sum((0,1))
+        assert np.all(false==k)
+        hits = (test>cut).sum((0,1))
+        fixed = threshold(cal)
+        audit_hits = (test>fixed).sum((0,1))
+        audit_false = (blank>fixed).sum((0,1))
         rng = np.random.default_rng(413)
-        differences = []
+        # Re-estimate the ROC point within each paired block resample.
+        pairs = [(2,1),(3,2),(5,4),(3,5),(6,5),(3,1)]
+        boot = []
         for _ in range(1000):
-            a,z = rng.integers(54,size=(2,54))
-            _,f,h = measure(cal[a],blank[z],test[z])
-            differences.append((h[2]-h[:2])/8640)
-        ci = np.quantile(differences,[.025,.975],axis=0)
-        print("CLIPPED minus matched/joint 95% block intervals",label,ci.tolist())
+            z = rng.integers(54,size=54)
+            h = (test[z]>threshold(blank[z])).mean((0,1))
+            boot.append([h[a]-h[b] for a,b in pairs])
+        for (a,b),bounds in zip(pairs,np.quantile(boot,[.025,.975],axis=0).T):
+            print("CONTRAST", label, METHODS[a], "minus", METHODS[b],
+                  (hits[a]-hits[b])/8640, "95% block CI", bounds.tolist())
         for m,name in enumerate(METHODS):
             row = dict(case=label,method=name,trials=8640,threshold=float(cut[m]),
                        hits=int(hits[m]),false=int(false[m]),rate=float(hits[m]/8640),
-                       false_alarm=float(false[m]/8640))
+                       false_alarm=float(false[m]/8640),fixed_hits=int(audit_hits[m]),
+                       fixed_false=int(audit_false[m]))
             print("RESULT",json.dumps(row,allow_nan=False))
             progress.row("recovery",**row)
-            summary[label+"_"+name] = row["rate"]
+            summary["roc_"+label+"_"+name] = row["rate"]
     progress.step(216,**summary)
     print("SUMMARY",json.dumps(summary))
 

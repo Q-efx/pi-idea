@@ -1,9 +1,11 @@
-<signal name="aligned_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
-<signal name="aligned_joint" label="Joint" scale="100" unit="%" better="higher"/>
-<signal name="aligned_matched" label="Matched" scale="100" unit="%" better="higher"/>
+<signal name="roc_aligned_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
+<signal name="roc_aligned_joint" label="Joint" scale="100" unit="%" better="higher"/>
+<signal name="roc_aligned_locked" label="Phase-aware third" scale="100" unit="%" better="higher"/>
+<signal name="roc_aligned_full_joint" label="Full joint" scale="100" unit="%" better="higher"/>
 <signal name="rate" label="Recovery" scale="100" unit="%" better="higher"/>
-<signal name="false_alarm" label="False alarms" scale="100" unit="%" better="lower"/>
-<view headline="aligned_joint_clip">
- <stats of="aligned_matched aligned_joint aligned_joint_clip" title="Aligned injections"/>
- <table name="recovery" columns="case method rate false_alarm hits false trials"/>
+<signal name="fixed_hits" label="Calibration hits"/>
+<signal name="fixed_false" label="Calibration false alarms on test"/>
+<view headline="roc_aligned_joint_clip">
+ <stats of="roc_aligned_locked roc_aligned_joint roc_aligned_joint_clip roc_aligned_full_joint" title="Aligned recovery at 86 false alarms"/>
+ <table name="recovery" columns="case method rate hits false fixed_hits fixed_false" last="14"/>
 </view>

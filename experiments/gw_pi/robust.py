@@ -9,7 +9,7 @@ import detect as d
 SEEDS = (9107, 9199, 9311, 9451)
 METHODS = ('matched','time_clip','plain','single_clip','adjacent','same_parity',
            'random_pairs','balanced_pairs','all_pairs','all_unrestricted',
-           'locked','locked_clip','joint','joint_clip')
+           'locked','locked_clip','joint','joint_clip','full_locked','full_locked_clip','full_joint','full_joint_clip')
 
 
 def clip(z):
@@ -22,7 +22,7 @@ def score(y,rng,bank,readers):
     fit = np.sum((y@bank.T).reshape(n,-1,2)**2,axis=2).argmax(axis=1)
     out = np.empty((n,2+2*d.HALF))
     timed = np.empty((n,2))
-    locked = np.empty((n,4))
+    locked = np.empty((n,8))
     for j in np.unique(fit):
         idx = np.flatnonzero(fit==j)
         q = bank[2*j:2*j+2]
@@ -40,6 +40,11 @@ def score(y,rng,bank,readers):
         third = np.cos(3*theta)
         for col,wave in [(0,third),(2,third-5.25/11.25*np.cos(theta))]:
             temp = wave*(gate*v**3)
+            # Same fitted phase and projection, using the whole injection.
+            full = wave*v**3
+            full = d.unit(full-(full@q.T)@q)
+            locked[idx,col+4] = (full*residual).sum(axis=1)
+            locked[idx,col+5] = (full*np.clip(residual,-2.,2.)).sum(axis=1)
             temp = d.unit(temp-(temp@q.T)@q)
             locked[idx,col] = (temp*residual).sum(axis=1)
             locked[idx,col+1] = (temp*np.clip(residual,-2.,2.)).sum(axis=1)
