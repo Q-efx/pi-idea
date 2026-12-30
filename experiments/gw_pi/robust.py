@@ -9,7 +9,7 @@ import detect as d
 SEEDS = (9107, 9199, 9311, 9451)
 METHODS = ('matched','time_clip','plain','single_clip','adjacent','same_parity',
            'random_pairs','balanced_pairs','all_pairs','all_unrestricted',
-           'locked','locked_clip','joint','joint_clip','full_locked','full_locked_clip','full_joint','full_joint_clip')
+           'locked','locked_clip','joint','joint_clip','full_locked','full_locked_clip','full_joint','full_joint_clip','free_third')
 
 
 def clip(z):
@@ -22,7 +22,7 @@ def score(y,rng,bank,readers):
     fit = np.sum((y@bank.T).reshape(n,-1,2)**2,axis=2).argmax(axis=1)
     out = np.empty((n,2+2*d.HALF))
     timed = np.empty((n,2))
-    locked = np.empty((n,8))
+    locked = np.empty((n,9))
     for j in np.unique(fit):
         idx = np.flatnonzero(fit==j)
         q = bank[2*j:2*j+2]
@@ -37,6 +37,10 @@ def score(y,rng,bank,readers):
         offset = .5*np.arctan2(b,a)
         theta = p+offset[:,None]
         gate = np.abs(p-(p[0]+p[-1])/2) < d.HALF*np.pi/2
+        # Full-window third harmonic with both phase quadratures.
+        basis = v**3*np.array([np.cos(3*p),np.sin(3*p)])
+        orth = np.linalg.qr((basis-(basis@q.T)@q).T)[0]
+        locked[idx,8] = np.linalg.norm(residual@orth,axis=1)
         third = np.cos(3*theta)
         for col,wave in [(0,third),(2,third-5.25/11.25*np.cos(theta))]:
             temp = wave*(gate*v**3)

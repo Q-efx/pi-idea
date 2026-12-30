@@ -1,4 +1,4 @@
-"""Conditional odd-mode recovery in Livingston strain, post-whitening injections."""
+"""Conditional odd-mode recovery in H1 and L1 strain, post-whitening injections."""
 import os
 import subprocess
 import sys
@@ -30,26 +30,29 @@ import robust
 
 FS = 4096
 SIZE = FS * 32
-METHODS = ["matched", "locked", "joint", "joint_clip", "full_locked", "full_joint", "full_joint_clip"]
+METHODS = ["full_locked", "full_joint", "full_joint_clip", "free_third"]
 COLS = [robust.METHODS.index(m) for m in METHODS]
 
 
-def prepare():
-    path = Path(os.getenv("GW_DATA", "D:/pi-idea")) / "L-L1_LOSC_4_V2-1126257414-4096.hdf5"
+def prepare(site):
+    path = Path(os.getenv("GW_DATA", "~/.local/share/openresearch/files/pi-idea/strain")).expanduser() / f"GW170817_{site}_4096Hz.hdf5"
     with h5py.File(path) as f:
         s = f["strain/Strain"]
-        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] == 1126257414
-        assert np.all(f["quality/simple/DQmask"][:] & 127 == 127)
+        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] == 1187007040
+        assert f["meta/Detector"][()].decode() == site
+        good = (f["quality/simple/DQmask"][:] == 127).reshape(64,32).all(axis=1)
         inj = f["quality/injections/Injmask"][:]
         assert np.all(inj & 3 == 3)
         print("INPUT", path.name, s.shape, "DQ 127, injection masks", np.unique(inj))
-        raw = s[:].reshape(128, SIZE)
+        raw = s[:].reshape(64, SIZE)
     assert np.isfinite(raw).all()
-    ids = np.random.default_rng(20261230).permutation(np.r_[0:63,65:128])
-    print("SPLIT 32s blocks PSD/cal/test", ids[:18], ids[18:72], ids[72:])
+    ids = np.random.default_rng(20261230).permutation(np.flatnonzero(good[:46]))
+    assert len(ids)>=44
+    ids = ids[:44]
+    print("SPLIT 32s blocks PSD/test", ids[:12], ids[12:])
     # Median periodogram, estimated only on reserved blocks. Suppress drift.
     win = np.hanning(SIZE)
-    power = abs(np.fft.rfft(raw[ids[:18]] * win))**2 / (win @ win)
+    power = abs(np.fft.rfft(raw[ids[:12]] * win))**2 / (win @ win)
     gain = np.sqrt(np.log(2) / np.median(power, axis=0))
     gain[:32*30] = 0
     taper = np.ones(SIZE)
@@ -60,71 +63,111 @@ def prepare():
         y = np.fft.irfft(np.fft.rfft(raw[i]*taper)*gain)
         return y[FS:-FS].reshape(160,d.N)
 
-    scale = np.median(abs(np.stack([whiten(i) for i in ids[:18]]))) / .67448975
-    noise = np.stack([whiten(i) for i in ids[18:]]) / scale
+    scale = np.median(abs(np.stack([whiten(i) for i in ids[:12]]))) / .67448975
+    noise = np.stack([whiten(i) for i in ids[12:]]) / scale
     print("NOISE robust sigma, RMS, max", np.median(abs(noise))/.67448975,
           noise.std(), abs(noise).max())
     return noise
 
 
-def evaluate(noise, progress):
-    ops = d.build_bank()
-    def scores(i, condition, injection):
-        return d.batch(23000+i,160,condition,injection,ops,robust.score,
-                       real_noise=noise[i])[0][:,COLS]
+
+from itertools import product
+
+GRID = np.array(list(product([1.5,2,3,5],[20,60,90],[12,20,30]))*4)
+CASES = ["reference","aligned","third45","third90","third180","random3","random_both"]
+
+
+def trials(noise, ops, seed):
+    rng = np.random.default_rng(seed)
+    n = len(GRID)
+    params = rng.permutation(GRID)
+    beta = rng.uniform(.45,.8,(n,1))
+    phi,v = d.track(beta)
+    phi += rng.uniform(0,2*np.pi,(n,1))
+    random1,random3 = rng.uniform(0,2*np.pi,(2,n,1))
+
+    def waves(q,inc,rho):
+        eta = q/(1+q)**2
+        speed = (5*beta/(512*np.pi*eta*d.L))**.2*v
+        a1,a2,a3 = d.amplitudes(q,inc,speed)
+        base = a2*np.cos(2*phi)
+        scale = rho/np.linalg.norm(base,axis=1,keepdims=True)
+        return noise[:n]+scale*base, scale*a1, scale*a3
+
+    def score(y):
+        return robust.score(y,rng,*ops)[0][:,COLS]
+
+    ref,b1,b3 = waves(3.,60.,30.)
+    main,a1,a3 = waves(*params.T[:,:,None])
+    result = [score(ref),score(main),score(ref+b1*np.cos(phi)+b3*np.cos(3*phi))]
+    for first,third in [(0,0),(0,np.pi/4),(0,np.pi/2),(0,np.pi),
+                        (0,random3),(random1,random3)]:
+        result.append(score(main+a1*np.cos(phi+first)+a3*np.cos(3*phi+third)))
+    return params,np.stack(result)
+
+
+def report(site, records, p):
+    params = np.stack([r[0] for r in records])
+    values = np.stack([r[1] for r in records])
+    assert np.isfinite(values).all()
+    # Null has dominant mode only. Two operating points: reference and
+    # pooled mixed population. Never retune by phase, strength, q or angle.
+    def measure(x):
+        null = x[:,:2].transpose(1,0,2,3).reshape(2,-1,4)
+        cut = np.partition(null,-47,axis=1)[:,-47]
+        hits = x[:,2:] > cut[[0,1,1,1,1,1,1]]
+        return (null>cut[:,None]).sum(1),hits
+
+    fp,hits = measure(values)
+    assert (fp==46).all()
+    print("FALSE",site,fp.tolist(),"per 4608 nulls")
+    rng = np.random.default_rng(815)
+    boot = []
+    for _ in range(500):
+        _,h = measure(values[rng.integers(32,size=32)])
+        rates = h.mean((0,2))
+        boot.append(rates[:,1,None]-rates[:,[0,3]])
+    intervals = np.quantile(boot,[.025,.975],axis=0)
     summary = {}
-    for j, condition in enumerate(("white","modulation")):
-        label = ("aligned","modulated")[j]
-        null, test = [], []
-        for i in range(108):
-            null.append(scores(i,condition,"0"))
-            if i >= 54:
-                test.append(scores(i,condition,"q3"))
-            progress.step(108*j+i+1)
-        cal, blank = np.split(np.array(null),2)
-        test = np.array(test)
-        assert np.isfinite(null).all() and np.isfinite(test).all()
-
-        # Empirical ROC at exactly 86 false positives. A separate
-        # calibration-only threshold audits transfer to held-out blocks.
-        k = 86
-        def threshold(x):
-            return np.partition(x.reshape(-1,len(METHODS)),-k-1,axis=0)[-k-1]
-
-        cut = threshold(blank)
-        false = (blank>cut).sum((0,1))
-        assert np.all(false==k)
-        hits = (test>cut).sum((0,1))
-        fixed = threshold(cal)
-        audit_hits = (test>fixed).sum((0,1))
-        audit_false = (blank>fixed).sum((0,1))
-        rng = np.random.default_rng(413)
-        # Re-estimate the ROC point within each paired block resample.
-        pairs = [(2,1),(3,2),(5,4),(3,5),(6,5),(3,1)]
-        boot = []
-        for _ in range(1000):
-            z = rng.integers(54,size=54)
-            h = (test[z]>threshold(blank[z])).mean((0,1))
-            boot.append([h[a]-h[b] for a,b in pairs])
-        for (a,b),bounds in zip(pairs,np.quantile(boot,[.025,.975],axis=0).T):
-            print("CONTRAST", label, METHODS[a], "minus", METHODS[b],
-                  (hits[a]-hits[b])/8640, "95% block CI", bounds.tolist())
-        for m,name in enumerate(METHODS):
-            row = dict(case=label,method=name,trials=8640,threshold=float(cut[m]),
-                       hits=int(hits[m]),false=int(false[m]),rate=float(hits[m]/8640),
-                       false_alarm=float(false[m]/8640),fixed_hits=int(audit_hits[m]),
-                       fixed_false=int(audit_false[m]))
-            print("RESULT",json.dumps(row,allow_nan=False))
-            progress.row("recovery",**row)
-            summary["roc_"+label+"_"+name] = row["rate"]
-    progress.step(216,**summary)
-    print("SUMMARY",json.dumps(summary))
+    for j,name in enumerate(CASES):
+        h = hits[:,j]
+        rates = h.mean((0,1))
+        row = dict(sample=site+"_"+name,locked=rates[0],joint=rates[1],
+                   clipped=rates[2],free=rates[3],gain=rates[1]-rates[0],
+                   low=intervals[0,j,0],high=intervals[1,j,0])
+        print("RESULT",json.dumps(row),"joint minus free CI",intervals[:,j,1].tolist())
+        p.row("population",**row)
+        summary[site+"_"+name] = rates[1]
+        if j==0:
+            continue
+        for axis,label in enumerate(["q","inclination","rho2"]):
+            for level in np.unique(GRID[:,axis]):
+                selected = h[params[:,:,axis]==level]
+                print("MARGINAL",site,name,label,level,len(selected),selected.mean(0).tolist())
+        for point in GRID[:36]:
+            selected = h[(params==point).all(2)]
+            assert len(selected)==128
+            print("CELL",site,name,point.tolist(),len(selected),selected.sum(0).tolist())
+    return summary
 
 
 if __name__ == "__main__":
-    print("L1 real noise, q3 post-whitening, rho2=30, clip=2, no synthetic bursts, FAR=1%, h5py",h5py.__version__)
-    p = orx.progress(total=1,phase="setup",unit="recording")
-    data = prepare()
-    p.step(1)
-    with p.phase("recovery",total=216,unit="blocks") as r:
-        evaluate(data,r)
+    print("CONFIG post-whitening blind fixed joint q3 i60, methods",METHODS,
+          "q x inc x rho2",GRID[:36].tolist(),"cases",CASES,
+          "third offsets in degrees, random phases uniform 0..2pi, paired 500 block bootstrap")
+    p = orx.progress(total=2,phase="setup",unit="recordings")
+    sites = {}
+    for i,site in enumerate(["H1","L1"]):
+        sites[site] = prepare(site)
+        p.step(i+1)
+    ops = d.build_bank()
+    summary = {}
+    with p.phase("recovery",total=64,unit="blocks") as r:
+        for i,(site,noise) in enumerate(sites.items()):
+            records = []
+            for b,block in enumerate(noise):
+                records.append(trials(block,ops,57000+100*i+b))
+                r.step(32*i+b+1)
+            summary.update(report(site,records,r))
+        r.step(64,**summary)
+    print("SUMMARY",json.dumps(summary))

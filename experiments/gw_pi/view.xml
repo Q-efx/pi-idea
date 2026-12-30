@@ -1,11 +1,12 @@
-<signal name="roc_aligned_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
-<signal name="roc_aligned_joint" label="Joint" scale="100" unit="%" better="higher"/>
-<signal name="roc_aligned_locked" label="Phase-aware third" scale="100" unit="%" better="higher"/>
-<signal name="roc_aligned_full_joint" label="Full joint" scale="100" unit="%" better="higher"/>
-<signal name="rate" label="Recovery" scale="100" unit="%" better="higher"/>
-<signal name="fixed_hits" label="Calibration hits"/>
-<signal name="fixed_false" label="Calibration false alarms on test"/>
-<view headline="roc_aligned_joint_clip">
- <stats of="roc_aligned_locked roc_aligned_joint roc_aligned_joint_clip roc_aligned_full_joint" title="Aligned recovery at 86 false alarms"/>
- <table name="recovery" columns="case method rate hits false fixed_hits fixed_false" last="14"/>
+<signal name="H1_random_both" label="Hanford random phases" scale="100" unit="%" better="higher"/>
+<signal name="L1_random_both" label="Livingston random phases" scale="100" unit="%" better="higher"/>
+<signal name="locked" label="Locked third" scale="100" unit="%" better="higher"/>
+<signal name="joint" label="Joint" scale="100" unit="%" better="higher"/>
+<signal name="clipped" label="Clipped" scale="100" unit="%" better="higher"/>
+<signal name="free" label="Free phase third" scale="100" unit="%" better="higher"/>
+<signal name="gain" label="Joint minus locked" scale="100" unit="pp" better="higher"/>
+<signal name="low" label="Lower 95%" scale="100" unit="pp"/>
+<signal name="high" label="Upper 95%" scale="100" unit="pp"/>
+<view headline="H1_random_both L1_random_both">
+ <table name="population" columns="sample joint locked free clipped gain low high" last="14"/>
 </view>
