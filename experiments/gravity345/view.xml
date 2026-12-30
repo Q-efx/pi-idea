@@ -8,9 +8,11 @@
 <signal name="T4_mass" label="Scaled time" better="lower"/>
 <signal name="T4_gw" label="Cycles" better="lower"/>
 <signal name="T4_aligned" label="Aligned phase" better="lower"/>
+<signal name="T4_eta_time" label="Mass ratio scaled time" better="lower"/>
+<signal name="export_discrepancy" label="Bin export error" better="lower"/>
 <view headline="one_degree">
   <chart from="angle" x="degrees" y="f2 f4" title="Rotating pairs at one fifth of the observing range"/>
   <stats of="one_degree mismatch"/>
-  <stats of="pair_error ode_flux_error" title="Circular energy checks"/>
-  <stats of="T4_mass T4_gw T4_aligned" title="Held-out relative waveform errors, T4"/>
+  <stats of="pair_error ode_flux_error export_discrepancy" title="Circular energy checks"/>
+  <stats of="T4_mass T4_gw T4_aligned T4_eta_time" title="Held-out relative waveform errors, T4"/>
 </view>

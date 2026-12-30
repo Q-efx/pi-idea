@@ -77,7 +77,9 @@ def _intervals(sys, mode: str):
         return t_edges, t_edges, "time"
     if mode == "log_x":
         u_edges = np.linspace(math.log(sys["x0"]), math.log(sys["x1"]), 2*n+1)
-        return u_edges, sys["time_x"](np.exp(u_edges)), "log_x"
+        t_edges = sys["time_x"](np.exp(u_edges))
+        t_edges[0], t_edges[-1] = 0., duration
+        return u_edges, t_edges, "log_x"
     if mode in ("phase_pi", "time_pi"):
         phase_edges = np.arange(2 * n + 1, dtype=float) * math.pi
     elif mode in ("phase_2pi", "time_2pi"):
@@ -208,9 +210,12 @@ def run(out: Path) -> dict[str, float]:
             elif parameter == "time":
                 x_edges = sys["x_time"](edges)
             else:
-                # Use exact physical endpoints for reference energy and phase
-                # bookkeeping; the quadrature itself integrates in log(x).
-                x_edges = np.array([sys["x0"], sys["x1"]])
+                x_edges = np.exp(edges)
+            x_edges[0], x_edges[-1] = sys["x0"], sys["x1"]
+            assert len(x_edges)==len(edges)==len(t_edges)
+            assert t_edges[0]==0. and t_edges[-1]==sys["duration"]
+            assert np.all(np.diff(t_edges)>0)
+            np.testing.assert_allclose(sys["x_time"](t_edges),x_edges,rtol=1e-13,atol=0.)
             actual = -np.diff(sys["energy"](x_edges))
             if np.any(actual <= 0.0):
                 raise AssertionError("inspiral bin energy must be positive")
@@ -230,6 +235,7 @@ def run(out: Path) -> dict[str, float]:
                 estimates = {}
                 for rule in rules:
                     estimate, used = _integrate_intervals(sys, edges, parameter, rule, budget)
+                    assert estimate.shape == actual.shape == (len(t_edges)-1,)
                     if used != budget:
                         raise AssertionError("mode did not use the exact common evaluation budget")
                     estimates[rule] = estimate
@@ -255,6 +261,7 @@ def run(out: Path) -> dict[str, float]:
                     # Save actual bin energies and both rules at final budget.
                     phase_edges = (edges if parameter == "phase" else
                                    sys["phase_x"](x_edges))
+                    phase_edges[0],phase_edges[-1] = 0.,sys["phase_total"]
                     for j, actual_j in enumerate(actual):
                         bin_rows.append({
                             "m1_msun": m1, "m2_msun": m2, "eta": sys["eta"],
@@ -300,8 +307,35 @@ def run(out: Path) -> dict[str, float]:
         writer.writeheader()
         writer.writerows(bin_rows)
 
+    # Re-open both exports. Every stored bin belongs to exactly one complete
+    # partition and its integral must add up to the corresponding final total.
+    from collections import defaultdict
+    groups = defaultdict(list)
+    key = lambda r: (r["m1_msun"],r["m2_msun"],r["mode"])
+    with (out / "g4_bins.csv").open(encoding="utf-8",newline="") as stream:
+        for r in csv.DictReader(stream):
+            groups[key(r)].append(r)
+    assert len(groups) == len(systems)*len(modes)
+    export_error = 0.
+    with (out / "g4_convergence.csv").open(encoding="utf-8",newline="") as stream:
+        for r in csv.DictReader(stream):
+            if int(r["used_evaluations"])!=32*int(r["n_orbits"]):
+                continue
+            block = groups[key(r)]
+            assert len(block)==int(r["bin_count"])==(int(r["n_orbits"])*
+                (1 if r["mode"] in ("phase_2pi","time_2pi","equal_time_n") else 2))
+            for col in ("time_s","phase_rad"):
+                assert float(block[0]["start_"+col])==0.
+                assert all(a["end_"+col]==b["start_"+col] for a,b in zip(block,block[1:]))
+            assert block[-1]["end_phase_rad"]==r["end_phase_rad"]
+            for col,target in (("actual_binding_decrease_J","total_exact_J"),
+                               (r["rule"]+"_integral_J","total_integrated_J")):
+                ratio = math.fsum(float(b[col]) for b in block)/float(r[target])
+                export_error = max(export_error,abs(ratio-1))
+                assert abs(ratio-1)<2e-13
     lowest = 2  # budgets are 2*n*(2, 4, 8, 16)
     summary = {
+        "export_discrepancy": export_error,
         "pair_error": max_pair_error,
         "ode_flux_error": max(r["flux_error"] for r in ode if r["steps"]==1024),
         "ode_balance_error": max(r["balance_error"] for r in ode if r["steps"]==1024),

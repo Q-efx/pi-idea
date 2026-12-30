@@ -16,7 +16,7 @@ SOLAR_TIME = 1.3271244e20 / 299792458.**3
 ISCO = 2*np.pi*6**1.5                   # reference in total-mass units only
 V0, V1 = .19, .245
 TAU = np.linspace(0, 21000., 4097)      # scoring grid common to every method
-METHODS = ("seconds", "mass", "isco", "orbital", "gw", "aligned", "frequency")
+METHODS = ("seconds", "mass", "isco", "orbital", "gw", "aligned", "eta_time", "frequency")
 M_GRID = [20., 40., 80.]
 Q_GRID = [1., 2.5, 5.]
 CHI_GRID = [-.6, 0., .6]
@@ -79,7 +79,8 @@ def predict(model, target, method, size):
     """Use only the training corners, known parameters and fixed grid limits.
 
     The strong alignment registers phases by eta*phi before interpolating
-    eta*tau and A. A separate frequency control registers by the PN velocity
+    eta*tau and A. The matched time control interpolates eta*phi and A
+    at common eta*tau. A separate frequency control registers by the PN velocity
     and interpolates eta*tau and eta*phi (bilinear for analytic T2).
     """
     mt, qt, _ = target
@@ -90,12 +91,12 @@ def predict(model, target, method, size):
         e = eta(q)
         coord = {"seconds":t*m*SOLAR_TIME, "mass":t, "isco":t/ISCO,
                  "orbital":phi/(2*np.pi), "gw":phi/np.pi,
-                 "aligned":e*phi, "frequency":v}[method]
-        scale = e/et if method in ("aligned","frequency") else 1.
+                 "aligned":e*phi, "eta_time":e*t, "frequency":v}[method]
+        scale = e/et if method in ("aligned","eta_time","frequency") else 1.
         library.append((coord, t, phi, amp, w, scale))
     assert abs(sum(a[4] for a in library)-1)<1e-12
     # All corners have coverage, including the seconds baseline.
-    end = {"seconds":TAU[-1]*mt*SOLAR_TIME,"mass":TAU[-1],
+    end = {"seconds":TAU[-1]*mt*SOLAR_TIME,"mass":TAU[-1],"eta_time":TAU[-1]*et,
            "isco":TAU[-1]/ISCO}.get(method, min(a[0][-1] for a in library))
     axis = np.linspace(library[0][0][0], end, size)
     phase, amplitude, tau = np.zeros((3,size))
@@ -106,6 +107,8 @@ def predict(model, target, method, size):
     # Seconds and scaled-time predictions already have a physical time.
     if method == "seconds":
         tau = axis/(mt*SOLAR_TIME)
+    elif method == "eta_time":
+        tau = axis/et
     elif method in ("mass", "isco"):
         tau = axis if method == "mass" else axis*ISCO
     # Phase-indexed approaches must predict time, then invert it. No oracle.
@@ -189,6 +192,8 @@ def run(out):
                     summary[model+"_"+key] = med[key]
                 summary[model+"_cycle_wins_vs_aligned"] = int(np.sum(np.less(vals["gw"],vals["aligned"])))
                 summary[model+"_cycle_wins_vs_mass"] = int(np.sum(np.less(vals["gw"],vals["mass"])))
+                summary[model+"_aligned_wins_vs_eta_time"] = int(np.sum(np.less(vals["aligned"],vals["eta_time"])))
+                summary[model+"_cycle_wins_vs_eta_time"] = int(np.sum(np.less(vals["gw"],vals["eta_time"])))
             else:
                 summary[model+"_"+group+"_scaled"] = med["mass"]
     return summary

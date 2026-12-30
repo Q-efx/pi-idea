@@ -15,3 +15,7 @@ With those dependencies installed, `python experiments/gravity345/run.py` also w
 3. **G5**. Seconds should lose to mass units on mass-only holdouts. Test whether counting cycles beats both mass-scaled time and a control aligned by symmetric-mass-ratio times phase, by median fractional waveform RMS on joint holdouts. Require agreement in direction for both 1.5PN implementations at the finer grid. Count paired wins too. Test two resolutions, isolate mass ratio and spin, and include a frequency-aligned interpolation whose exactness for T2 is by construction.
 
 All three tests use synthetic, idealized systems. Simulation errors quantify the numerical procedure inside a model. They do not measure its physical accuracy.
+
+## Follow-up fixed before rerunning
+
+The original log-x control used global endpoints when exporting per-bin reference energies. The corrected version checks all exported sums and boundaries against the requested grids. For G5, test whether aligning by ηφ still lowers the median error compared with interpolation at equal ητ, scaling both phase and time by η in both methods. Check both models. The 48 joint systems represent 24 dimensionless shapes at two masses, so they are paired deterministic tests, never independent random draws.
