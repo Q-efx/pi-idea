@@ -1,0 +1,16 @@
+<signal name="one_degree" label="Residual 2f for 1° error" better="lower" scale="100" digits="3" unit="%" />
+<signal name="mismatch" label="Residual 2f for 0.9 mass ratio" scale="100" digits="3" unit="%" />
+<signal name="degrees" label="Mechanical offset" unit="°"/>
+<signal name="f2" label="2f / monopole" />
+<signal name="f4" label="4f / monopole" />
+<signal name="ode_flux_error" label="Integrated flux error" better="lower"/>
+<signal name="pair_error" label="Largest π vs 2π discrepancy" better="lower"/>
+<signal name="T4_mass" label="Scaled time" better="lower"/>
+<signal name="T4_gw" label="Cycles" better="lower"/>
+<signal name="T4_aligned" label="Aligned phase" better="lower"/>
+<view headline="one_degree">
+  <chart from="angle" x="degrees" y="f2 f4" title="Rotating pairs at one fifth of the observing range"/>
+  <stats of="one_degree mismatch"/>
+  <stats of="pair_error ode_flux_error" title="Circular energy checks"/>
+  <stats of="T4_mass T4_gw T4_aligned" title="Held-out relative waveform errors, T4"/>
+</view>

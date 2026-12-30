@@ -1,0 +1,17 @@
+# Gravity tests G3, G4 and G5
+
+Run from the repository root with Python 3.12 and NumPy 2.5.4. No random data, optional plotting packages, network data or GPUs are needed. All tests run by default and write CSVs and a checksummed summary to `gravity345_data` in the current directory.
+
+```sh
+uv run --no-project --python 3.12 --with numpy==2.5.4 python -u experiments/gravity345/run.py
+```
+
+With those dependencies installed, `python experiments/gravity345/run.py` also works. Leave Python assertions enabled. Use a fresh output directory for comparisons.
+
+## Predictions and tests fixed before the full simulation
+
+1. **G3**. Matched coplanar rotors at 90 degrees will have a vector 2f residual below 1e-10 of in-phase at radius/range 0.2 in the plane. DC, 4f and the tidal tensor will survive. Sweep phase for the harmonic law, check the radial component separately against Ross et al. (2107.00141), vary geometry and perturb masses, and test a different midpoint null. Acceleration harmonics are in units of total GM/R² and tidal harmonics in GM/R³. Midpoint data instead use G = 1, pair mass 1 and center distances 0.45.
+2. **G4**. At the same luminosity evaluation budget, a uniform phase grid should improve on uniform time for this accelerating chirp. Regrouping the same phase nodes into full orbits should leave energies unchanged within 5e-13 relative per orbit. Compare total errors and per-bin errors, using analytic endpoints, two rules and a logarithmic x control. Separately integrate the shrinking orbit numerically and perturb the flux by 1 percent.
+3. **G5**. Seconds should lose to mass units on mass-only holdouts. Test whether counting cycles beats both mass-scaled time and a control aligned by symmetric-mass-ratio times phase, by median fractional waveform RMS on joint holdouts. Require agreement in direction for both 1.5PN implementations at the finer grid. Count paired wins too. Test two resolutions, isolate mass ratio and spin, and include a frequency-aligned interpolation whose exactness for T2 is by construction.
+
+All three tests use synthetic, idealized systems. Simulation errors quantify the numerical procedure inside a model. They do not measure its physical accuracy.
