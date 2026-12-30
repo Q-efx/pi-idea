@@ -35,21 +35,21 @@ COLS = [robust.METHODS.index(m) for m in METHODS]
 
 
 def prepare(site):
-    path = Path(os.getenv("GW_DATA", "~/.local/share/openresearch/files/pi-idea/strain")).expanduser() / f"GW150914_{site}_4096Hz.hdf5"
+    path = Path(os.getenv("GW_DATA", "~/.local/share/openresearch/files/pi-idea/strain")).expanduser() / f"GW170104_{site}_4096Hz.hdf5"
     with h5py.File(path) as f:
         s = f["strain/Strain"]
-        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] <= 1126259462 < s.attrs["Xstart"]+len(s)/FS
+        assert s.attrs["Xspacing"] == 1/FS and s.attrs["Xstart"] <= 1167559936 < s.attrs["Xstart"]+len(s)/FS
         assert f["meta/Detector"][()].decode() == site
         good = (f["quality/simple/DQmask"][:] == 127).reshape(-1,32).all(axis=1)
         inj = f["quality/injections/Injmask"][:]
         good &= ((inj & 3)==3).reshape(-1,32).all(1)
-        good &= abs(s.attrs["Xstart"]+32*np.arange(len(good))+16-1126259462)>96
+        good &= abs(s.attrs["Xstart"]+32*np.arange(len(good))+16-1167559936)>96
         print("INPUT", path.name, s.shape, "DQ 127, injection masks", np.unique(inj))
         raw = s[:].reshape(-1, SIZE)
     good &= np.isfinite(raw).all(1)
     ids = np.random.default_rng(20261230).permutation(np.flatnonzero(good))
-    assert len(ids)>=76
-    ids = ids[:76]
+    assert len(ids)>=108
+    ids = ids[:44]
     print("SPLIT 32s blocks PSD/test", ids[:12], ids[12:])
     # Median periodogram, estimated only on reserved blocks. Suppress drift.
     win = np.hanning(SIZE)
@@ -112,7 +112,7 @@ import csv
 import time
 from collections import defaultdict
 
-DEST = Path.home()/".local/share/openresearch/files/pi-idea/phase-final"
+DEST = Path.home()/".local/share/openresearch/files/pi-idea/phase-repeat"
 TIMES = defaultdict(float)
 R = 5.25/11.25
 A = 3.0
@@ -241,7 +241,7 @@ def check():
     TIMES.clear()
 
 B = 500
-CAL = 24
+CAL = 12
 LEVELS = [.01,.05]
 LABELS = CASES+["mixed"]
 
@@ -337,50 +337,3 @@ def hval(res,name):
 
 
 evaluate.step = 0
-if __name__ == "__main__":
-    import platform
-    from contextlib import ExitStack
-    start = time.perf_counter()
-    print("CONFIG validation",platform.platform(),np.__version__,h5py.__version__,
-          "A,R,K",A,R,K,"cases",LABELS,"equal mixture excluding reference",
-          "bootstrap",B,"cal blocks",CAL,"seed 67000+100*site+block")
-    DEST.mkdir(parents=True,exist_ok=True)
-    p = orx.progress(total=2,phase="setup",unit="recordings")
-    check()
-    ops = operators()
-    data = {}
-    for i,site in enumerate(["H1","L1"]):
-        data[site] = prepare(site)
-        p.step(i+1)
-    records = {}
-    with p.phase("recovery",total=128,unit="blocks") as r:
-        for i,(site,noise) in enumerate(data.items()):
-            records[site] = []
-            for b,block in enumerate(noise):
-                records[site].append(trials(block,ops,67000+100*i+b))
-                r.step(64*i+b+1)
-    print("SETUP AND FEATURES seconds",time.perf_counter()-start)
-    summary = {}
-    with p.phase("analysis",total=8,unit="comparisons") as r, ExitStack() as stack:
-        files = {}
-        for name,cols in dict(rates="site mode level method case cut fpr fpr_lo fpr_hi rate lo hi",
-                contrasts="site mode level method baseline case delta lo hi",
-                cells="site mode level method q inc snr trials "+" ".join(CASES[1:]),
-                roc="site method fpr "+" ".join(LABELS[1:])).items():
-            files[name] = csv.writer(stack.enter_context(open(DEST/(name+".csv"),"w",newline="")))
-            files[name].writerow(cols.split())
-        for site in records:
-            summary[site+"_mixed"] = evaluate(site,records[site],files,r)
-        r.step(8,**summary)
-    with open(DEST/"timing.csv","w",newline="") as stream:
-        writer = csv.writer(stream)
-        writer.writerow(["method","incremental_seconds"])
-        writer.writerows(TIMES.items())
-    print("INCREMENTAL SCORE SECONDS",dict(TIMES))
-    if os.name=="nt":
-        import ctypes
-        mem = (ctypes.c_size_t*9)()
-        ok = ctypes.windll.psapi.GetProcessMemoryInfo(ctypes.c_void_p(-1),
-                                                      ctypes.byref(mem),ctypes.sizeof(mem))
-        print("Peak working set bytes",mem[1] if ok else "unavailable")
-    print("SUMMARY",summary,"seconds",time.perf_counter()-start)
