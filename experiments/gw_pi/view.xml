@@ -1,9 +1,9 @@
-<signal name="H1_average" label="Hanford average" scale="100" unit="%" better="higher"/>
-<signal name="L1_average" label="Livingston average" scale="100" unit="%" better="higher"/>
+<signal name="H1_gain" label="Hanford gain" scale="100" unit="pp" better="higher"/>
+<signal name="L1_gain" label="Livingston gain" scale="100" unit="pp" better="higher"/>
 <signal name="aligned" label="Unperturbed" scale="100" unit="%" better="higher"/>
 <signal name="random" label="Both random" scale="100" unit="%" better="higher"/>
 <signal name="mixed" label="Mixed" scale="100" unit="%" better="higher"/>
-<view headline="H1_average L1_average">
+<view headline="H1_gain L1_gain">
  <table name="power" columns="sample mixed aligned random" last="18"/>
- <table name="population" columns="sample mixed aligned random" last="20"/>
+
 </view>

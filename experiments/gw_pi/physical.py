@@ -29,8 +29,9 @@ def mode(q,spin,inc,l,m,phase):
 
 params = list(product([2.,4.],[-.2,.3],[60.]))
 params += list(product([2.15,4.15],[-.2,.3],[30.,85.]))
+params += list(product([2.,4.],[-.2,.3],[30.,85.]))
 out = dict(params=params)
-gmst = lal.GreenwichMeanSiderealTime(lal.LIGOTimeGPS(1167559936))
+gmst = lal.GreenwichMeanSiderealTime(lal.LIGOTimeGPS(1186741861))
 for site,det in [("H1",lal.LHO_4K_DETECTOR),("L1",lal.LLO_4K_DETECTOR)]:
     out[site] = lal.ComputeDetAMResponse(lal.CachedDetectors[det].response,1.3,-.4,.6,gmst)
     print("ANTENNA",site,out[site])

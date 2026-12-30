@@ -6,7 +6,7 @@ if "--hdf" not in sys.argv:
     subprocess.run(["uv","run","--no-project","--python","3.12","--with","numpy==2.5.4",
                     "--with","h5py==3.16.0","--with","psutil==7.1.3","python","-u",__file__,"--hdf"],check=True)
     sys.exit()
-import phase_scores as base
+
 import numpy as np
 import h5py,psutil,time,csv
 from pathlib import Path
@@ -14,27 +14,28 @@ import orx_run as orx
 
 FS = 4096
 ART = Path.home()/".local/share/openresearch/files/pi-idea"
-DEST = ART/"phase-matched"
+DEST = ART/"phase-calibration"
 DEST.mkdir(parents=True,exist_ok=True)
-base.CAL = 12
-N = 64
-METHODS = ["physical","free33","energy","coherent","anchor","uniform","average","switch","third_only"]
+
+N = 108
+CAL = 72
+METHODS = ["physical","free33","energy","fixed_average","coherent","anchor","uniform","average","third_only"]
 CASES = ["unperturbed","jitter","random3","random_both","mixed"]
 
 
 def strain(site):
-    with h5py.File(ART/f"strain/GW170104_{site}_4096Hz.hdf5") as f:
+    with h5py.File(ART/f"strain/GW170814_{site}_4096Hz.hdf5") as f:
         s = f["strain/Strain"]
         raw = s[:].reshape(-1,32,FS)
         good = (f["quality/simple/DQmask"][:]==127)&((f["quality/injections/Injmask"][:]&3)==3)
         ok = good.reshape(-1,32).all(1)&np.isfinite(raw).all((1,2))
-        ok &= abs(s.attrs["Xstart"]+32*np.arange(len(ok))+16-1167559936)>96
+        ok &= abs(s.attrs["Xstart"]+32*np.arange(len(ok))+16-1186741861)>96
     ids = np.random.default_rng(20261230).permutation(np.flatnonzero(ok))
-    # Exactly the same PSD block allocation as the previous experiment.
-    # Skip the first 32 scoring blocks. None of those enter this test.
-    selected = ids[44:44+N]
+    # Independent PSD blocks.
+
+    selected = ids[12:12+N]
     assert len(selected)==N
-    print("SPLIT",site,"PSD",ids[:12],"calibration",selected[:28],"test",selected[28:])
+    print("SPLIT",site,"PSD",ids[:12],"calibration",selected[:CAL],"test",selected[CAL:])
     window = np.ones(FS)
     window[:256] = np.hanning(512)[:256]
     window[-256:] = window[:256][::-1]
@@ -98,22 +99,24 @@ def score(y,bank,n=256,k=64):
                                            np.linalg.norm(y@sub,axis=1),((y@white.T)**2).sum(1)]))
     locked,anchor,uniform,third_only = (lmean(np.stack(numer),0)-lmean(np.stack(denom),0)[:,None]).T
     pool = np.column_stack([locked,anchor,uniform])
-    best = np.argmax(fit_rank,axis=0)
+    fixed = lmean(np.stack(numer[:4]),0)-lmean(np.stack(denom[:4]),0)[:,None]
+    best = np.argmax(fit_rank[:4],axis=0)
+    measured = np.sqrt(np.max(fit_rank[:4],axis=0))
     old = np.stack(fit_scores)[best,np.arange(len(y))]
-    return np.column_stack([old,pool,lmean(pool),pool.max(1),third_only])
+    return np.column_stack([old,lmean(fixed[:,:3]),pool,lmean(pool),third_only,measured])
 
 
 def evaluate(site,lib,seed,p,offset):
     noise,whiten = strain(site)
     fd = np.einsum("i,abif->abf",lib[site],lib["waves"])
     basis = np.roll(np.fft.irfft(fd)*FS,int(.68*FS),axis=-1)
-    bank = operators(whiten(basis[:4]))
+    bank = operators(whiten(np.concatenate([basis[:4],basis[12:]])))
     rng = np.random.default_rng(seed)
     values,meta = [],[]
     for blockid,block in enumerate(noise):
         phase = rng.uniform(0,2*np.pi,len(block))
         snr = rng.permutation(np.repeat([8,12,16],10))
-        idx = rng.integers(len(basis),size=len(block))
+        idx = rng.integers(12,size=len(block))
         wave = basis[idx]
         def component(m,k,delta=0):
             arg = (m*phase+delta)[:,None]
@@ -136,97 +139,118 @@ def evaluate(site,lib,seed,p,offset):
         p.step(offset+blockid+1)
     v = np.stack(values)
     assert np.isfinite(v).all()
-    np.savez(DEST/f"{site}.npz",values=v,meta=meta,params=lib["params"],methods=METHODS)
+    np.savez(DEST/f"{site}.npz",values=v,meta=meta,params=lib["params"],methods=METHODS+["measured"])
     return v
 
 
-def measure(v,level,held):
-    cal,test = (v[:28],v[28:]) if held else (v,v)
+def measure(x,binid,held,level):
+    # Quantiles are fitted on nulls only. Membership is measured separately
+    # for real and injected data. Resample blocks, never individual phases.
     rng = np.random.default_rng(815)
     def draw(n):
-        return np.vstack([np.arange(n),rng.integers(n,size=(1000,n))])
-    ix = draw(len(cal))
-    iy = draw(len(test)) if held else ix
-    null = cal[:,0][ix].reshape(len(ix),-1)
-    k = round(level*null.shape[1])
-    cuts = np.partition(null,-k-1,axis=1)[:,-k-1]
-    rates = (test[iy]>cuts[:,None,None,None]).mean((1,3))
-    return cuts[0],rates[:,0],np.column_stack([rates[:,1:],rates[:,1:].mean(1)])
+        return np.vstack([np.ones(n,int),rng.multinomial(n,np.full(n,1/n),size=1000)])
+    nc = CAL if held else N
+    begin = CAL if held else 0
+    wc = draw(nc)
+    wt = draw(N-begin) if held else wc
+    counts = np.zeros((len(wt),5))
+    decisions = np.zeros_like(x[begin:],bool)
+    cuts = []
+    remaining = None
+    ids = np.unique(binid)
+    for group in ids:
+        mask = binid[:nc,0]==group
+        vals = x[:nc,0][mask]
+        order = np.argsort(vals)
+        cum = np.cumsum(wc[:,np.nonzero(mask)[0][order]],axis=1,dtype=np.int32)
+        total = cum[:,-1]
+        k = np.rint(total*level).astype(int) if remaining is None else remaining
+        remaining = round(nc*30*level)-k
+        assert np.all((k>=0)&(k<total))
+        cuts_j = vals[order[(cum<(total-k)[:,None]).sum(1)]]
+        cuts.append(cuts_j[0])
+        decisions |= (binid[begin:]==group)&(x[begin:]>cuts_j[0])
+        for i,block in enumerate(x[begin:]):
+            for j,row in enumerate(block):
+                data = np.sort(row[binid[i+begin,j]==group])
+                counts[:,j] += wt[:,i]*(len(data)-np.searchsorted(data,cuts_j,side="right"))
+    rates = counts/((N-begin)*30)
+    np.testing.assert_allclose(rates[0],decisions.mean((0,2)))
+    if not held:
+        assert decisions[:,0].sum()==round(nc*30*level)
+    return cuts,rates[:,0],np.column_stack([rates[:,1:],rates[:,1:].mean(1)]),decisions
 
 
 def report(site,v,files,r):
-    meta = np.load(DEST/f"{site}.npz")["meta"]
-    for j,name in enumerate(METHODS):
-        x = v[...,j]
-        for level in (.005,.01,.02,.05,.1,.2,.4,.6,.8):
-            cut = np.sort(x[:,0].ravel())[-round(x[:,0].size*level)-1]
-            hits = (x>cut).transpose(1,0,2)
-            files["roc"].writerow([site,name,*hits.mean((1,2))])
-            if level==.01:
-                for rho in [8,12,16]:
-                    mask = meta[:,:,1]==rho
-                    files["snr"].writerow([site,name,rho,mask.sum(),*hits[:,mask].mean(1)])
-    for held in (False,True):
-        for level in (.01,.05):
-            results = [measure(v[...,j],level,held) for j in range(len(METHODS))]
-            mode = "held" if held else "equal"
-            for name,(cut,fp,h) in zip(METHODS,results):
-                for j,label in enumerate(CASES):
-                    files["rates"].writerow([site,mode,level,name,label,cut,fp[0],*np.quantile(fp[1:],[.025,.975]),
-                                     h[0,j],*np.quantile(h[1:,j],[.025,.975])])
+    metadata = np.load(DEST/f"{site}.npz")["meta"]
+    for conditional in [False,True]:
+        bins = v[...,-1]>=12 if conditional else np.zeros(v.shape[:-1],bool)
+        policy = "conditional" if conditional else "pooled"
+        # Record empirical ROC curves without bootstrap for ancillary points.
+        for j,name in enumerate(METHODS):
+            for target in [.005,.01,.02,.05,.1,.2,.4,.6,.8]:
+                hits = np.zeros_like(bins)
+                left = round(target*N*30)
+                for pos,group in enumerate(np.unique(bins)):
+                    vals = v[:,0,:,j][bins[:,0]==group]
+                    k = left if pos else round(target*len(vals))
+                    left -= k
+                    cut = np.sort(vals)[-1-k]
+                    hits |= (bins==group)&(v[...,j]>cut)
+                assert hits[:,0].sum()==round(target*N*30)
+                files["roc"].writerow([site,policy,name,*hits.mean((0,2))])
+        for held in [False,True]:
+            for level in (.01,.05):
+                mode = "held" if held else "equal"
+                res = [measure(v[...,j],bins,held,level) for j in range(len(METHODS))]
+                for name,(cuts,fp,h,decisions) in zip(METHODS,res):
+                    fields = [site,policy,mode,level,name]
+                    for j,label in enumerate(CASES):
+                        files["rates"].writerow([*fields,label,cuts[0],cuts[-1],fp[0],*np.quantile(fp[1:],[.025,.975]),
+                                                 h[0,j],*np.quantile(h[1:,j],[.025,.975])])
+                        for b in (1,7):
+                            diff = h[:,j]-res[b][2][:,j]
+                            files["contrasts"].writerow([*fields,METHODS[b],label,diff[0],*np.quantile(diff[1:],[.025,.975])])
+                    meta = metadata[CAL if held else 0:]
+                    for key,mask in [(str(s),meta[:,:,1]==s) for s in (8,12,16)]+[
+                            ("on_grid",meta[:,:,2]<4),("off_grid",meta[:,:,2]>=4)]:
+                        files["strata"].writerow([*fields,key,mask.sum(),*decisions.transpose(0,2,1)[mask].mean(0)])
+                    if level==.01:
+                        print("FINAL",site,policy,mode,name,"fp",fp[0],"power",h[0])
+                        if conditional and not held:
+                            r.row("power",sample=site+"_"+name,aligned=h[0,0],random=h[0,3],mixed=h[0,4])
                 if level==.01:
-                    print("POWER",site,mode,name,"fp",fp[0],"power",h[0])
-                    if not held:
-                        r.row("power",sample=site+"_"+name,aligned=h[0,0],random=h[0,3],mixed=h[0,4])
-                delta = results[6][2]-h
-                for j,label in enumerate(CASES):
-                    ci = np.quantile(delta[1:,j],[.025,.975])
-                    files["contrasts"].writerow([site,mode,level,"average",name,label,delta[0,j],*ci])
-                    if level==.01 and label=="mixed":
-                        print("DIFF",site,mode,"average minus",name,delta[0,j],ci)
-            if not held and level==.01:
-                headline = results[6][2][0,4]
+                    delta = res[7][2][:,-1]-res[1][2][:,-1]
+                    print("PRIMARY",site,policy,mode,"average minus free33",delta[0],np.quantile(delta[1:],[.025,.975]))
+                    if conditional and not held: headline = delta[0]
     return headline
-
-
-def writers(stack,dest,columns):
-    files = {}
-    for name,cols in columns.items():
-        files[name] = csv.writer(stack.enter_context(open(dest/(name+".csv"),"w",newline="")))
-        files[name].writerow(cols.split())
-    return files
 
 
 if __name__=="__main__":
     from contextlib import ExitStack
     start = time.perf_counter()
-    print("CONFIG GW170104 IMRPhenomXHM 120Msun 22/21/33 H1 L1 8/12/16 equal phase stress",CASES,
-          "seed 921/922 1000 bootstrap. Separate toy replication 32 blocks seeds 77000+100*i+b")
+    print("CONFIG GW170814 equal inclination prior 30/60/85, measured rho split 12, 72 cal 36 test",
+          "primary conditional empirical 1% mixed average minus free33",CASES,
+          "site seeds 1121/1122 1000 block draws 815")
     p = orx.progress(total=1,phase="waveforms",unit="banks")
     work = Path(__file__).parent
     subprocess.run(["wsl.exe","-d","Ubuntu","--","python3","physical.py"],cwd=work,check=True)
     lib = np.load(work/"physical.npz")
     p.step(1)
     summary = {}
-    rates = "site mode level method case cut fpr fpr_lo fpr_hi rate lo hi"
-    contrasts = "site mode level method baseline case delta lo hi"
-    with p.phase("replication",total=8,unit="comparisons") as r, ExitStack() as stack:
-        base.DEST.mkdir(parents=True,exist_ok=True)
-        base.check()
-        ops = base.operators()
-        files = writers(stack,base.DEST,dict(rates=rates,contrasts=contrasts,
-            cells="site mode level method q inc snr trials "+" ".join(base.CASES[1:]),
-            roc="site method fpr "+" ".join(base.LABELS[1:])))
-        for i,site in enumerate(["H1","L1"]):
-            records = [base.trials(block,ops,77000+100*i+b) for b,block in enumerate(base.prepare(site))]
-            summary[site+"_toy"] = base.evaluate(site,records,files,r)
     with p.phase("physical",total=2*N,unit="blocks") as r, ExitStack() as stack:
-        cols = "fpr "+" ".join(CASES[:-1])
-        files = writers(stack,DEST,dict(rates=rates,contrasts=contrasts,
-            roc="site method "+cols,snr="site method rho windows "+cols))
+        files = {}
+        for name,cols in dict(rates="case cut_low cut_high fpr fpr_lo fpr_hi rate lo hi",
+                contrasts="baseline case delta lo hi",strata="stratum windows fpr unperturbed jitter random3 random_both").items():
+            files[name] = csv.writer(stack.enter_context(open(DEST/(name+".csv"),"w",newline="")))
+            files[name].writerow(("site policy mode level method "+cols).split())
+        files["roc"] = csv.writer(stack.enter_context(open(DEST/"roc.csv","w",newline="")))
+        files["roc"].writerow("site policy method fpr unperturbed jitter random3 random_both".split())
         for i,site in enumerate(["H1","L1"]):
-            values = evaluate(site,lib,921+i,r,N*i)
-            summary[site+"_average"] = report(site,values,files,r)
+            before = time.perf_counter()
+            values = evaluate(site,lib,1121+i,r,N*i)
+            print("FEATURES_AND_SCORING",site,time.perf_counter()-before)
+            summary[site+"_gain"] = report(site,values,files,r)
         r.step(2*N,**summary)
     print("SUMMARY",summary,"seconds",time.perf_counter()-start,
           "peak bytes",psutil.Process().memory_info().peak_wset)
