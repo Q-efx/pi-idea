@@ -19,3 +19,7 @@ All three tests use synthetic, idealized systems. Simulation errors quantify the
 ## Follow-up fixed before rerunning
 
 The original log-x control used global endpoints when exporting per-bin reference energies. The corrected version checks all exported sums and boundaries against the requested grids. For G5, test whether aligning by ηφ still lowers the median error compared with interpolation at equal ητ, scaling both phase and time by η in both methods. Check both models. The 48 joint systems represent 24 dimensionless shapes at two masses, so they are paired deterministic tests, never independent random draws.
+
+## Fractional-orbit follow-up
+
+When integrating in time inside phase bins, predict that quarter and eighth orbits will successively lower midpoint error beyond the half-orbit result at 16, 24 and 32 flux calls per orbit. At 24 calls also test thirds and sixths. Compare two-node Gauss as a roundoff-sensitive diagnostic. Per-case timings include grid construction and integration, one warmup and nine timed calls, with order alternated. Timings vary across runs, so the hash of the subdivision CSV will also change.

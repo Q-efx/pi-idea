@@ -14,6 +14,7 @@ from __future__ import annotations
 
 import csv
 import math
+import time
 from pathlib import Path
 
 import numpy as np
@@ -171,6 +172,60 @@ def evolution_check(sys, steps):
                 balance_error=abs(radiated/drop-1),biased_flux_error=abs(1.01*radiated/drop-1))
 
 
+def subdivisions(sys):
+    """Keep N orbits, endpoints, rule and flux calls fixed. Vary phase
+    boundaries independently of the quadrature coordinate. Timings include
+    boundary construction and reduction, excluding all file I/O and checks.
+    """
+    n = sys["n"]
+    target = sys["energy"](sys["x0"])-sys["energy"](sys["x1"])
+    def evaluate(k, per_orbit, rule, variable):
+        if variable == "uniform_time":
+            edges = np.linspace(0.,sys["duration"],2*n+1)
+            parameter = "time"
+        elif variable == "log_x":
+            edges = np.linspace(math.log(sys["x0"]),math.log(sys["x1"]),2*n+1)
+            parameter = variable
+        else:
+            edges = np.linspace(0.,sys["phase_total"],n*k+1)
+            parameter = variable
+            if variable == "time":
+                edges = sys["time_x"](sys["x_phase"](edges))
+                edges[0],edges[-1] = 0.,sys["duration"]
+        vals, used = _integrate_intervals(sys,edges,parameter,rule,n*per_orbit)
+        return float(np.sum(vals)), used
+
+    rows = []
+    for per_orbit in (16,24,32):
+        for rule in ("midpoint","gauss2"):
+            # Compatible with both rules, including two evaluations per Gauss panel.
+            ks = [k for k in (1,2,3,4,6,8) if per_orbit%(2*k)==0]
+            tests = [(k,"time") for k in ks]+[(2,"phase"),(2,"uniform_time"),(2,"log_x")]
+            ref = {}
+            for k,mode in tests:
+                total, used = evaluate(k,per_orbit,rule,mode)
+                assert used == per_orbit*n and math.isfinite(total)
+                ref[k,mode] = abs(total-target)/target
+            timings = {case:[] for case in tests}
+            for iteration in range(9):
+                # Alternate traversal after one untimed warmup above.
+                for k,mode in (tests if iteration%2==0 else tests[::-1]):
+                    start = time.perf_counter_ns()
+                    evaluate(k,per_orbit,rule,mode)
+                    timings[k,mode].append((time.perf_counter_ns()-start)/1000)
+            for k,mode in tests:
+                error = ref[k,mode]
+                times = timings[k,mode]
+                rows.append(dict(m1=sys["m1"],m2=sys["m2"],rule=rule,
+                    variable=mode,phase_bins_per_orbit=k if mode in ("time","phase") else "",
+                    calls_per_orbit=per_orbit,calls=n*per_orbit,relative_error=error,
+                    improvement_vs_full_pct=100*(1-error/ref[1,"time"]),
+                    median_us=float(np.median(times)),min_us=min(times),max_us=max(times)))
+            print("G4 subdivisions",sys["m1"],sys["m2"],rule,per_orbit,
+                  "time errors", [ref[k,"time"] for k in ks], "phase",ref[2,"phase"])
+    return rows
+
+
 def run(out: Path) -> dict[str, float]:
     """Compute deterministic inspiral bin comparisons and write two CSVs."""
     out = Path(out)
@@ -187,9 +242,11 @@ def run(out: Path) -> dict[str, float]:
     max_boundary_roundtrip_error = 0.0
     max_pair_error = 0.
     ode = []
+    fraction_rows = []
 
     for m1, m2 in systems:
         sys = _system(m1, m2, x0, x_cap)
+        fraction_rows.extend(subdivisions(sys))
         n = sys["n"]
         assert x0 < sys["x1"] <= x_cap
         for steps in (64,128,256,512,1024):
@@ -333,6 +390,18 @@ def run(out: Path) -> dict[str, float]:
                 ratio = math.fsum(float(b[col]) for b in block)/float(r[target])
                 export_error = max(export_error,abs(ratio-1))
                 assert abs(ratio-1)<2e-13
+    with (out / "g4_subdivisions.csv").open("w", newline="", encoding="utf-8") as f:
+        writer = csv.DictWriter(f, fieldnames=list(fraction_rows[0]))
+        writer.writeheader()
+        writer.writerows(fraction_rows)
+    def by_k(k):
+        return np.array([r["relative_error"] for r in fraction_rows
+                         if r["variable"]=="time" and r["rule"]=="midpoint"
+                         and r["phase_bins_per_orbit"]==k])
+    full, half, quarter, eighth = [by_k(k) for k in (1,2,4,8)]
+    print("G4 midpoint strict full > half > quarter > eighth",
+          int(np.sum((full>half)&(half>quarter)&(quarter>eighth))),"of",len(full),
+          "half to eighth relative reduction (%)",100*(1-eighth/half))
     lowest = 2  # budgets are 2*n*(2, 4, 8, 16)
     summary = {
         "export_discrepancy": export_error,
