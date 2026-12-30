@@ -7,7 +7,12 @@
 <signal name="jitter" label="Mean return" digits="7" better="lower"/>
 <signal name="residual_vs_step" label="Amplitude / step" digits="5" better="lower"/>
 <signal name="rmse" label="RMSE" digits="6" better="lower"/>
-<view headline="two_sums">
+<signal name="shuffled_return" label="Scrambled weights" digits="7" better="lower"/>
+<signal name="tilt_return" label="Linear tilt" digits="7" better="lower"/>
+<signal name="aligned_return" label="Aligned error" digits="7" better="lower"/>
+<view headline="shuffled_return two_sums">
+  <stats of="shuffled_return tilt_return aligned_return" title="Parity mask return at 10% RMS population error"/>
+  <table name="preparation" columns="model scenario rms parity alternating block rank ties"/>
   <stats of="two_sums nominal oracle greedy" title="Return probability under timing noise over 1,000 states"/>
   <table name="masks" columns="case method jitter ideal heavy independent optimal"/>
   <table name="vibration" columns="budget method mode case residual_vs_step"/>

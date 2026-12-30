@@ -2,7 +2,8 @@
   "plan": [{"phase":"setup","of":1,"unit":"environment"},
            {"phase":"masks","of":1,"unit":"suite"},
            {"phase":"vibration","of":1,"unit":"suite"},
-           {"phase":"integration","of":1,"unit":"suite"}],
+           {"phase":"integration","of":1,"unit":"suite"},
+           {"phase":"preparation","of":1,"unit":"suite"}],
   "brief":{"question":"How robust are phase reversals to drift, detuning or higher harmonics?",
            "healthy":"All three suites pass analytic checks. Near-zero errors are expected on tuned examples.",
            "worth_a_flag":"An assertion failure or nonfinite value invalidates the suite."}
