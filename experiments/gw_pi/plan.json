@@ -1,7 +1,2 @@
-{"plan":[{"phase":"setup","of":1,"unit":"environment"},
-         {"phase":"symmetry","of":2,"unit":"models"},
-         {"phase":"leakage","of":1,"unit":"suite"},
-         {"phase":"detection","of":1,"unit":"suite"}],
- "brief":{"question":"Does phase differencing or randomization outperform coherent odd-mode readout?",
-          "healthy":"Near-zero odd fractions for symmetric sources, distinct thresholds calibrated at 1%.",
-          "worth_a_flag":"Nonfinite entries or a failed symmetry or linearity assertion."}}
+{"plan":[{"phase":"setup","of":1,"unit":"environment"},{"phase":"robustness","of":4,"unit":"conditions"}],
+"brief":{"question":"Do clipping, opposite-phase pairing or phase locking improve odd-mode readout?","healthy":"Nulls calibrated separately per condition at 1%. White-only thresholds may fail on glitches.","worth_a_flag":"NaN or failed projection check."}}

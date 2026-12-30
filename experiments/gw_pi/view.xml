@@ -1,21 +1,12 @@
-<signal name="white_matched" label="Matched" scale="100" unit="%" better="higher"/>
-<signal name="white_triple" label="Three samples" scale="100" unit="%" better="higher"/>
-<signal name="white_random_four" label="Random four" scale="100" unit="%" better="higher"/>
-<signal name="white_balanced_four" label="Balanced four" scale="100" unit="%" better="higher"/>
 <signal name="stress_matched" label="Matched" scale="100" unit="%" better="higher"/>
-<signal name="stress_triple" label="Three samples" scale="100" unit="%" better="higher"/>
-<signal name="stress_random_four" label="Random four" scale="100" unit="%" better="higher"/>
-<signal name="stress_balanced_four" label="Balanced four" scale="100" unit="%" better="higher"/>
-<signal name="odd_q3" label="3 to 1 mass ratio" scale="100" unit="%"/>
-<signal name="odd_e05" label="Eccentricity 0.05" scale="100" unit="%"/>
-<signal name="triple_leak" label="Worst three-sample leakage" digits="7" better="lower"/>
-<view headline="white_triple odd_q3">
- <stats of="white_matched white_triple white_random_four white_balanced_four" title="3 to 1 inspiral detection in white noise"/>
- <stats of="stress_matched stress_triple stress_random_four stress_balanced_four" title="3 to 1 inspiral detection under model error and glitches"/>
- <stats of="odd_q3 odd_e05 triple_leak" title="Symmetry tests"/>
- <table name="detection" columns="condition injection method rate delta paired_se"/>
- <table name="intervals" columns="condition method low high"/>
- <table name="leakage" columns="beta method leak distortion"/>
- <table name="circular" columns="q inclination spin_contrast odd_fraction"/>
- <table name="kepler" columns="eccentricity odd_harmonic_power_fraction"/>
+<signal name="stress_locked" label="Phase locked" scale="100" unit="%" better="higher"/>
+<signal name="stress_joint" label="Joint" scale="100" unit="%" better="higher"/>
+<signal name="stress_joint_clip" label="Clipped joint" scale="100" unit="%" better="higher"/>
+<signal name="stress_adjacent" label="Neighbors" scale="100" unit="%" better="higher"/>
+<signal name="stress_random_pairs" label="Random pairs" scale="100" unit="%" better="higher"/>
+<signal name="stress_single_clip" label="Unpaired" scale="100" unit="%" better="higher"/>
+<view headline="stress_locked">
+ <stats of="stress_matched stress_locked stress_joint stress_joint_clip" title="Phase estimates in the combined stress test"/>
+ <stats of="stress_single_clip stress_adjacent stress_random_pairs" title="Clipped phase sums"/>
+ <table name="robust" columns="condition method rate false_alarm first_only third_only low high"/>
 </view>

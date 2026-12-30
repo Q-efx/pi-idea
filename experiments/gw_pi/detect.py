@@ -109,7 +109,7 @@ def score(y, rng, bank, readers):
     return np.abs(np.column_stack(vals)), GRID[fitted], np.abs(folded@unit(MASK).T/2)
 
 
-def batch(seed, n, condition, injection, ops):
+def batch(seed, n, condition, injection, ops, scorer=score):
     # Identical noise, populations, and draws across methods. Null and
     # injected trials can be paired within a split. Calibration never reused.
     rng = np.random.default_rng(seed)
@@ -118,12 +118,15 @@ def batch(seed, n, condition, injection, ops):
     phi += rng.uniform(0,2*np.pi,size=(n,1))
     rho2 = 30.
     noise = rng.normal(size=(n,N))
-    if condition=='stress':
-        # Unmodeled phase curvature and a localized sine packet in 30%.
-        phi += rng.uniform(-.35,.35,size=(n,1))*np.sin(2*np.pi*T)
+    if condition in ('stress','modulation','bursts'):
+        shift = rng.uniform(-.35,.35,size=(n,1))*np.sin(2*np.pi*T)
+        if condition != 'bursts':
+            phi += shift
         d = T-rng.uniform(.1,.9,size=(n,1))
         glitch = np.cos(2*np.pi*rng.uniform(40,78,size=(n,1))*d)*np.exp(-.5*(d/.012)**2)
-        noise += (rng.random((n,1))<.30)*rng.uniform(6,14,(n,1))*unit(glitch)
+        packet = (rng.random((n,1))<.30)*rng.uniform(6,14,(n,1))*unit(glitch)
+        if condition != 'modulation':
+            noise += packet
     # Initial speed v0 follows Newtonian t_c for q=3.
     v0 = (5*beta/(512*np.pi*(3/16)*L))**.2
     a1,a2,a3 = amplitudes(3,60,v0*v)
@@ -140,7 +143,7 @@ def batch(seed, n, condition, injection, ops):
         amp = float(injection)
         h3 = amp*unit(h3)
         add = h3
-    scores, estimate, draws = score(noise+scale*h2+add,rng,*ops)
+    scores, estimate, draws = scorer(noise+scale*h2+add,rng,*ops)
     err = np.abs(estimate-beta[:,0])
     return scores,err,np.linalg.norm(h3,axis=1),draws
 

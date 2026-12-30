@@ -19,42 +19,23 @@ except Exception:
 def main():
     progress = orx.progress(total=1, phase="setup", unit="environment", interval=0)
     import numpy as np
+    import robust
     import detect
-    import eccentric
-    import symmetry
-    print("G1 G2 G6", sys.version, "NumPy", np.__version__)
-    print("CONFIG",json.dumps(dict(N=detect.N, initial_cycles=detect.L,
-          bank=detect.GRID.tolist(), cal=detect.CAL, test_per_seed=detect.TEST,
-          seeds=detect.SEEDS, false_alarm=detect.FAR, snr2=30, bootstrap=300,
-          conditions=['white','phase modulation plus 30% localized glitches'])))
+    print("G2 G6 robustness",sys.version,"NumPy",np.__version__)
+    print("CONFIG",json.dumps(dict(N=detect.N, initial_cycles=detect.L, bank=detect.GRID.tolist(),
+          calibration=detect.CAL,calibration_start=92001,test_per_seed=detect.TEST,
+          seeds=robust.SEEDS,false_alarm=detect.FAR, snr2=30, bootstrap=300,
+          ablations=['white','modulation','bursts','stress'], clip_time=2, clip_radius_sq=3)))
     progress.step(1)
-    def report(name, rows):
-        for r in rows:
-            print("RECORD",name,json.dumps(r,allow_nan=False))
-            progress.row(name,**r)
     summary = {}
-    with progress.phase('symmetry',total=2,unit='models') as p:
-        circular = symmetry.run()
-        report('circular',circular)
-        summary['odd_q3'] = next(r['odd_fraction'] for r in circular if r['q']==3 and r['inclination']==60)
-        p.step(1,**summary)
-        ecc = eccentric.run()
-        report('kepler',ecc)
-        summary['odd_e05'] = next(r['odd_harmonic_power_fraction'] for r in ecc if r['eccentricity']==.05)
-        p.step(2,**summary)
-    with progress.phase('leakage',total=1,unit='suite') as p:
-        leak = symmetry.leakage()
-        report('leakage',leak)
-        summary['triple_leak'] = max(r['leak'] for r in leak if r['method']=='triple')
-        p.step(1,**summary)
-    with progress.phase('detection',total=1,unit='suite') as p:
-        rows, intervals = detect.run()
-        report('detection', rows)
-        report('intervals', intervals)
+    with progress.phase('robustness',total=4,unit='conditions') as p:
+        rows = robust.run(p)
         for r in rows:
-            if r['injection']=='q3' and r['method'] in ('matched','triple','random_four','balanced_four'):
-                summary[r['condition']+'_'+r['method']] = r['rate']
-        p.step(1,**summary)
+            print("RECORD robust",json.dumps(r,allow_nan=False))
+            p.row('robust',**r)
+            if r['condition']=='stress' and r['method'] in ('matched','adjacent','random_pairs','single_clip','locked','joint','joint_clip'):
+                summary['stress_'+r['method']] = r['rate']
+        p.step(4,**summary)
     print("SUMMARY",json.dumps(summary,allow_nan=False))
 
 
